@@ -757,15 +757,19 @@ experienceEntries.forEach((entry) => {
 });
 
 if (portrait && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  portrait.classList.add("is-loading");
   const portraitLayers = [...portrait.querySelectorAll("image")].map((layer) => {
     const artwork = new Image();
     artwork.src = layer.getAttribute("href");
     return artwork.decode();
   });
+  const finishDrawing = () => portrait.classList.remove("is-loading", "is-drawing");
   Promise.all(portraitLayers).then(() => {
-    portrait.classList.add("is-drawing");
-    portrait.addEventListener("animationend", () => portrait.classList.remove("is-drawing"), { once: true });
-  }, () => {});
+    portrait.classList.replace("is-loading", "is-drawing");
+    const [lastPass] = portrait.querySelector(".portrait-last-pass").getAnimations();
+    if (lastPass) lastPass.finished.then(finishDrawing, finishDrawing);
+    else finishDrawing();
+  }, finishDrawing);
 }
 
 const projectGrid = document.getElementById("selected-projects-grid");

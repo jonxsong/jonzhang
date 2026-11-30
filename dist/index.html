@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261130-6" />
+    <link rel="stylesheet" href="/styles.css?v=20261130-9" />
   </head>
   <body class="home-page" data-page-title-en="Jon Zhang — GenAI / Full-Stack Engineer" data-page-title-zh="张凯淞 — 生成式 AI / 全栈工程师">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
@@ -86,11 +86,50 @@
               <feFlood class="portrait-ink-color" flood-color="#101318" result="ink-color" />
               <feComposite in="ink-color" in2="SourceAlpha" operator="in" />
             </filter>
+            <filter id="portrait-brush" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="9" />
+            </filter>
+            <linearGradient id="portrait-shading-edge" x2="0%" y2="100%">
+              <stop offset="76%" stop-color="white" />
+              <stop offset="100%" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+            <mask id="portrait-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="1086" height="1448" mask-type="alpha">
+              <rect width="1086" height="1448" fill="white" opacity=".075" />
+              <g class="portrait-traces" fill="none" stroke="white" stroke-linecap="round" filter="url(#portrait-brush)">
+                <!-- Brows, eyes, nose and mouth. -->
+                <path class="portrait-feature" d="M 452 226 Q 483 199 534 220 Q 544 254 491 251" pathLength="1" stroke-width="45" style="--start:40ms; --duration:510ms" />
+                <path class="portrait-feature" d="M 577 217 Q 621 193 652 221 Q 655 255 592 249" pathLength="1" stroke-width="46" style="--start:140ms; --duration:510ms" />
+                <path class="portrait-feature" d="M 540 245 Q 525 288 529 308 Q 561 330 589 303" pathLength="1" stroke-width="50" style="--start:270ms; --duration:560ms" />
+                <path class="portrait-feature" d="M 501 353 Q 555 338 604 351 Q 573 377 530 367" pathLength="1" stroke-width="52" style="--start:500ms; --duration:470ms" />
+                <!-- Hair, cheeks and jaw. -->
+                <path d="M 424 218 Q 415 136 471 102 Q 542 53 620 93 Q 658 117 669 163" pathLength="1" stroke-width="112" style="--start:290ms; --duration:830ms" />
+                <path d="M 439 193 Q 508 122 586 121 Q 649 117 663 220" pathLength="1" stroke-width="70" style="--start:490ms; --duration:760ms" />
+                <path class="portrait-feature" d="M 435 265 Q 423 334 486 396 Q 544 456 601 420 Q 656 388 676 289" pathLength="1" stroke-width="66" style="--start:530ms; --duration:830ms" />
+                <!-- Collar, shoulders and front opening. -->
+                <path d="M 554 420 Q 572 468 597 502" pathLength="1" stroke-width="135" style="--start:830ms; --duration:540ms" />
+                <path d="M 464 402 Q 425 428 389 486 Q 435 499 504 478 L 556 551" pathLength="1" stroke-width="103" style="--start:990ms; --duration:670ms" />
+                <path d="M 647 423 Q 704 471 736 543 Q 811 561 852 621" pathLength="1" stroke-width="95" style="--start:1100ms; --duration:700ms" />
+                <path d="M 401 484 Q 301 523 228 578 Q 170 627 163 720" pathLength="1" stroke-width="90" style="--start:1210ms; --duration:710ms" />
+                <path d="M 526 510 Q 645 595 639 770 L 632 1080 Q 636 1269 653 1395" pathLength="1" stroke-width="123" style="--start:1380ms; --duration:1170ms" />
+                <!-- Sleeve folds and pocket ends. -->
+                <path d="M 196 642 Q 98 754 102 920 Q 71 1007 120 1101 Q 115 1276 221 1395" pathLength="1" stroke-width="114" style="--start:1550ms; --duration:1120ms" />
+                <path d="M 254 650 Q 329 793 256 886 Q 309 1013 263 1108 Q 352 1252 266 1388" pathLength="1" stroke-width="122" style="--start:1650ms; --duration:1110ms" />
+                <path d="M 843 620 Q 913 728 911 873 Q 951 974 947 1136 Q 993 1252 889 1399" pathLength="1" stroke-width="112" style="--start:1670ms; --duration:1120ms" />
+                <path d="M 832 690 Q 846 811 805 950 Q 769 1040 839 1148 Q 780 1271 834 1383" pathLength="1" stroke-width="119" style="--start:1760ms; --duration:1080ms" />
+                <path d="M 462 762 Q 491 936 371 1074 Q 287 1186 323 1372" pathLength="1" stroke-width="200" style="--start:1700ms; --duration:1040ms" />
+                <path d="M 722 668 Q 719 874 762 1014 Q 718 1233 727 1388" pathLength="1" stroke-width="140" style="--start:1820ms; --duration:1040ms" />
+              </g>
+              <rect class="portrait-shading" x="370" width="360" height="560" fill="url(#portrait-shading-edge)" style="--start:280ms; --duration:1110ms" />
+              <rect class="portrait-shading" y="414" width="1086" height="812" fill="url(#portrait-shading-edge)" style="--start:1570ms; --duration:810ms" />
+              <rect class="portrait-shading portrait-last-pass" width="1086" height="1448" fill="white" style="--start:2420ms; --duration:580ms" />
+            </mask>
           </defs>
-          <g transform="translate(193 21) scale(.596)" clip-path="url(#portrait-face)">
-            <image href="/assets/jon-portrait-ink.webp?v=4" x="326" y="40" width="540" height="1200" />
+          <g class="portrait-art">
+            <g transform="translate(193 21) scale(.596)" clip-path="url(#portrait-face)">
+              <image href="/assets/jon-portrait-ink.webp?v=4" x="326" y="40" width="540" height="1200" />
+            </g>
+            <image href="/assets/jon-portrait-jacket.webp?v=2" y="370" width="1086" height="1078" filter="url(#portrait-ink)" />
           </g>
-          <image href="/assets/jon-portrait-jacket.webp?v=2" y="370" width="1086" height="1078" filter="url(#portrait-ink)" />
         </svg>
       </section>
 
@@ -151,6 +190,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-8"></script>
+    <script src="/app.js?v=20261130-9"></script>
   </body>
 </html>
