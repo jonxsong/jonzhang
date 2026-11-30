@@ -301,8 +301,8 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 
 .contribution-section { padding:48px 0 0; }
 .contribution-group-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; padding:0 0 12px; }
-.contribution-group-heading h3 { margin:0; font:500 11px/1.4 "DM Mono",monospace; letter-spacing:.08em; }
-.contribution-group-heading>span { color:var(--muted); font-size:12px; }
+.contribution-group-heading h2 { margin:0; font:500 .875rem/1.4 "DM Mono",monospace; letter-spacing:.06em; text-transform:uppercase; }
+.contribution-group-heading>span { color:var(--muted); font-size:.8125rem; }
 .contribution-list { list-style:none; margin:0; padding:0; border-block:1px solid var(--line); }
 .contribution { padding:20px 0; }
 .contribution+.contribution { border-top:1px solid var(--line); }
@@ -314,10 +314,10 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .contribution-repo>span,.contribution-meta,.contribution-change { color:var(--muted); }
 .contribution-repo>strong,.contribution-number { font-weight:700; }
 .contribution-number { font:500 12px/1.5 "DM Mono",monospace; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px; }
-.contribution-meta { display:flex; align-items:center; gap:10px; font-size:11px; white-space:nowrap; }
+.contribution-meta { display:flex; align-items:center; gap:10px; font-size:.875rem; white-space:nowrap; }
 .contribution-status { display:inline-flex; align-items:center; gap:5px; }
 .contribution-status::before { content:""; width:6px; height:6px; border:1px solid currentColor; border-radius:50%; }
-.contribution-issue,.contribution-change { max-width:76ch; margin:0; font-size:14px; line-height:1.6; }
+.contribution-issue,.contribution-change { max-width:76ch; margin:0; font-size:1rem; line-height:1.6; }
 .contribution-change { margin-top:2px; }
 .contribution-toggle { display:flex; width:fit-content; min-height:44px; gap:10px; margin:22px auto 0; font-size:13px; font-weight:600; }
 .contribution-toggle[hidden] { display:none; }

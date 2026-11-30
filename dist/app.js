@@ -365,15 +365,32 @@ const translationsZh = {
   "Products I’ve built.": "我构建的产品。",
   "View every project": "查看全部项目",
   "Open source contributions.": "开源贡献。",
-  "Upstream fixes for SDKs, developer tools, and model evaluations. Each pull request explains what broke and what the proposed fix changes.": "面向 SDK、开发者工具和模型评估的上游修复。每条拉取请求都说明原有问题和拟议的解决方案。",
+  "Pull requests and bug reports for SDKs, developer tools, and model evaluations. Each entry explains what I found and links to the upstream discussion.": "为 SDK、开发者工具和模型评估提交的拉取请求及缺陷报告。每项都说明我的发现，并附有上游讨论链接。",
   "See open source contributions": "查看开源贡献",
-  "OPEN PULL REQUESTS": "开放的拉取请求",
-  "14 pull requests in 6 repositories": "6 个仓库 · 14 个拉取请求",
+  "Open pull requests": "开放的拉取请求",
+  "17 pull requests in 8 repositories": "8 个仓库 · 17 个拉取请求",
+  "Issues Found": "发现的问题",
+  "3 issues in 1 repository": "1 个仓库 · 3 个问题",
   "View more": "查看更多",
   "Show fewer": "收起",
+  "View more issues": "查看更多问题",
+  "Show fewer issues": "收起问题",
   "Open": "开放",
+  "Closed": "已关闭",
   "Draft": "草稿",
   "Nov 2026": "2026 年 11 月",
+  "The Sources pane had no way to stop an ingestion run.": "“来源”面板无法停止正在进行的导入任务。",
+  "Adds a Cancel button that lets the active source finish and keeps the rest of the queue ready to resume.": "新增取消按钮，允许正在处理的来源完成，并保留队列中的其余任务以便继续。",
+  "Queued sources were analyzed one at a time, leaving the queue waiting on each model request.": "队列中的来源逐个分析，其余任务必须等待每次模型请求完成。",
+  "Analyzes sources in parallel while still applying the results in queue order.": "并行分析来源，同时按队列顺序应用结果。",
+  "A second setup attempt could interfere with an installation already in progress.": "第二次设置尝试可能干扰正在进行的安装。",
+  "Keeps setup and rollback under the same lock so a failed attempt cannot disrupt the active one.": "让设置和回滚共用同一把锁，防止失败的尝试干扰正在进行的安装。",
+  "Creating two migrations with the same name in the same second can silently overwrite the first file.": "在同一秒内创建两个同名迁移时，第一个文件可能被静默覆盖。",
+  "Expected behavior: preserve the existing migration and report the collision or use a new version.": "预期行为：保留现有迁移，并报告命名冲突或使用新的版本。",
+  "The Supabase CLI’s SSO provider list could wait past its timeout while reading the response body.": "Supabase CLI 列出 SSO 提供商时，读取响应正文可能超出超时时限。",
+  "Expected behavior: apply the same deadline to the response headers and body.": "预期行为：响应头和正文应受同一个超时时限约束。",
+  "Migration versions of different lengths could make the CLI recommend marking the same migration as both applied and reverted.": "长度不同的迁移版本可能导致 CLI 建议将同一个迁移同时标记为已应用和已回滚。",
+  "Expected behavior: suggest repairs only for versions that actually differ between local and remote history.": "预期行为：仅对本地与远程历史中实际不一致的版本建议修复。",
   "Compression profiles could truncate earlier tool results even when a request had not opted into lossy compression.": "即使请求未启用有损压缩，压缩配置也可能截断较早的工具结果。",
   "Applies the request’s compression policy consistently so tool results stay intact unless lossy compression is enabled.": "统一应用请求的压缩策略，仅在启用有损压缩时才允许截断工具结果。",
   "Cancelling a response could leave an upstream recovery stream running.": "取消响应后，上游恢复流可能仍在运行。",
@@ -722,8 +739,7 @@ experienceEntries.forEach((entry) => {
   });
 });
 
-const contributionToggle = document.querySelector(".contribution-toggle");
-if (contributionToggle) {
+document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) => {
   const contributionList = document.getElementById(contributionToggle.getAttribute("aria-controls"));
   const extraContributions = Array.from(contributionList?.children ?? []).slice(3);
   const collapsedLabel = contributionToggle.querySelector("[data-collapsed-label]");
@@ -745,7 +761,7 @@ if (contributionToggle) {
       if (expanded) extraContributions[0].querySelector("a")?.focus();
     });
   }
-}
+});
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
