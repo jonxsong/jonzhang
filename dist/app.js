@@ -765,15 +765,20 @@ if (projectSlots.length > 0) {
   const fadeDuration = 540;
   let nextSlot = 0;
   let inView = false;
-  let pointerOverCards = false;
-  let lastPointerPosition;
   const activePointers = new Set();
   let activeFade;
   let timer;
 
   function canRotateProjects() {
-    return inView && !document.hidden && !motionPreference.matches
-      && !pointerOverCards && activePointers.size === 0 && !projectGrid.contains(document.activeElement);
+    return inView && !document.hidden
+      && activePointers.size === 0 && !projectGrid.contains(document.activeElement);
+  }
+
+  function commitProjectCard(slot, index, incoming, outgoing) {
+    outgoing.hidden = true;
+    incoming.hidden = false;
+    slot.current = index;
+    nextSlot = (nextSlot + 1) % projectSlots.length;
   }
 
   function finishProjectFade(commit) {
@@ -781,9 +786,7 @@ if (projectSlots.length > 0) {
     const { slot, index, incoming, outgoing, animations } = activeFade;
     activeFade = undefined;
     if (commit) {
-      outgoing.hidden = true;
-      slot.current = index;
-      nextSlot = (nextSlot + 1) % projectSlots.length;
+      commitProjectCard(slot, index, incoming, outgoing);
     } else {
       incoming.hidden = true;
     }
@@ -797,6 +800,11 @@ if (projectSlots.length > 0) {
     const index = (slot.current + 1) % slot.cards.length;
     const incoming = slot.cards[index];
     const outgoing = slot.cards[slot.current];
+    if (motionPreference.matches || typeof incoming.animate !== "function") {
+      commitProjectCard(slot, index, incoming, outgoing);
+      timer = setTimeout(rotateProjectSlot, staggerDelay);
+      return;
+    }
     // Keep the outgoing link in place and make the overlaid incoming card non-interactive.
     incoming.inert = true;
     incoming.hidden = false;
@@ -824,22 +832,7 @@ if (projectSlots.length > 0) {
     timer = setTimeout(rotateProjectSlot, cycleDelay);
   }
 
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
-    const { clientX, clientY } = event;
-    const moved = !lastPointerPosition || clientX !== lastPointerPosition.x || clientY !== lastPointerPosition.y;
-    lastPointerPosition = { x: clientX, y: clientY };
-    // Scrolling can put a card under the cursor without the user moving toward it.
-    if (moved && !pointerOverCards && projectGrid.contains(event.target)) {
-      pointerOverCards = true;
-      scheduleRotation();
-    }
-  }, { passive: true });
-  projectGrid.addEventListener("pointerleave", () => {
-    if (!pointerOverCards) return;
-    pointerOverCards = false;
-    scheduleRotation();
-  });
+  // Idle hover must not freeze the carousel. A press keeps the link stable through the click.
   projectGrid.addEventListener("pointerdown", (event) => {
     activePointers.add(event.pointerId);
     scheduleRotation();
@@ -847,17 +840,22 @@ if (projectSlots.length > 0) {
   function releaseProjectPointer(event) {
     if (activePointers.delete(event.pointerId)) scheduleRotation();
   }
-  window.addEventListener("pointerup", releaseProjectPointer);
-  window.addEventListener("pointercancel", releaseProjectPointer);
+  window.addEventListener("pointerup", releaseProjectPointer, true);
+  window.addEventListener("pointercancel", releaseProjectPointer, true);
   window.addEventListener("blur", () => {
     activePointers.clear();
-    pointerOverCards = false;
     scheduleRotation();
   });
   projectGrid.addEventListener("focusin", scheduleRotation);
   projectGrid.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
-  document.addEventListener("visibilitychange", scheduleRotation);
-  motionPreference.addEventListener("change", scheduleRotation);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) activePointers.clear();
+    scheduleRotation();
+  });
+  motionPreference.addEventListener("change", () => {
+    finishProjectFade(false);
+    scheduleRotation();
+  });
   const rotationVisibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     scheduleRotation();
