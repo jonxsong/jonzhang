@@ -65,7 +65,7 @@
         </div>
         <svg class="home-portrait" viewBox="0 0 1189 1323" role="img" aria-label="Hand-drawn portrait of Jon Zhang">
           <defs>
-            <image id="portrait-source" href="/assets/jon-portrait-ink.webp" width="1189" height="1323" />
+            <image id="portrait-source" href="/assets/jon-portrait-ink.webp?v=2" width="1189" height="1323" />
             <path id="portrait-head-and-shirt" d="M 376 412
               C 373 366 366 327 355 299 C 349 276 331 259 344 217
               C 355 183 371 171 385 149 C 401 124 418 116 447 98
@@ -95,7 +95,7 @@
             </filter>
           </defs>
           <g mask="url(#portrait-jacket)">
-            <use href="#portrait-source" filter="url(#portrait-ink)" />
+            <image href="/assets/jon-portrait-jacket.webp" y="664" width="1189" height="659" filter="url(#portrait-ink)" />
           </g>
           <use href="#portrait-source" clip-path="url(#portrait-face)" />
         </svg>
@@ -158,6 +158,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-6"></script>
+    <script src="/app.js?v=20261130-7"></script>
   </body>
 </html>

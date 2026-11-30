@@ -757,9 +757,12 @@ experienceEntries.forEach((entry) => {
 });
 
 if (portrait && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-  const artwork = new Image();
-  artwork.src = portrait.querySelector("image").getAttribute("href");
-  artwork.decode().then(() => {
+  const portraitLayers = [...portrait.querySelectorAll("image")].map((layer) => {
+    const artwork = new Image();
+    artwork.src = layer.getAttribute("href");
+    return artwork.decode();
+  });
+  Promise.all(portraitLayers).then(() => {
     portrait.classList.add("is-drawing");
     portrait.addEventListener("animationend", () => portrait.classList.remove("is-drawing"), { once: true });
   }, () => {});

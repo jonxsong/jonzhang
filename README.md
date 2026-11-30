@@ -87,7 +87,8 @@ jon-portfolio/
 │   ├── CNAME                 # jonzhang.dev custom domain
 │   ├── assets/
 │   │   ├── favicon.svg       # JZ. site mark
-│   │   ├── jon-portrait-ink.webp # Homepage illustration
+│   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
+│   │   ├── jon-portrait-jacket.webp # Jacket linework for the time theme
 │   │   ├── jon-portrait.png  # Social preview source photo
 │   │   └── logos/            # Company and university assets
 │   ├── app.js                # Language, time theme, and preview animations
