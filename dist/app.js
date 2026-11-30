@@ -775,18 +775,15 @@ const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?
 }));
 if (projectSlots.length > 0) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  const initialDelay = 4800;
-  const cycleDelay = 7400;
-  const staggerDelay = 1250;
+  const rotationDelay = 1500;
   const fadeDuration = 950;
   let nextSlot = 0;
-  let inView = false;
   const activePointers = new Set();
   let activeFade;
   let timer;
 
   function canRotateProjects() {
-    return inView && !document.hidden
+    return !document.hidden
       && activePointers.size === 0 && !projectGrid.contains(document.activeElement);
   }
 
@@ -810,21 +807,14 @@ if (projectSlots.length > 0) {
     animations.forEach((animation) => animation.cancel());
   }
 
-  function scheduleNextProject(elapsed = 0) {
-    // Leave a longer hold after all three slots have changed.
-    const delay = nextSlot === 0 ? cycleDelay - staggerDelay * (projectSlots.length - 1) : staggerDelay;
-    timer = setTimeout(rotateProjectSlot, delay - elapsed);
-  }
-
   function rotateProjectSlot() {
-    if (!canRotateProjects()) return;
+    if (activeFade || !canRotateProjects()) return;
     const slot = projectSlots[nextSlot];
     const index = (slot.current + 1) % slot.cards.length;
     const incoming = slot.cards[index];
     const outgoing = slot.cards[slot.current];
     if (motionPreference.matches || typeof incoming.animate !== "function") {
       commitProjectCard(slot, index, incoming, outgoing);
-      scheduleNextProject();
       return;
     }
     // Keep the outgoing link in place and make the overlaid incoming card non-interactive.
@@ -839,19 +829,17 @@ if (projectSlots.length > 0) {
     activeFade = fade;
     Promise.all(animations.map((animation) => animation.finished)).then(() => {
       if (activeFade !== fade) return;
-      const canContinue = canRotateProjects();
-      finishProjectFade(canContinue);
-      if (canContinue) scheduleNextProject(fadeDuration);
+      finishProjectFade(canRotateProjects());
     }, () => {});
   }
 
   function scheduleRotation() {
-    clearTimeout(timer);
-    if (!canRotateProjects()) {
+    clearInterval(timer);
+    if (document.readyState !== "complete" || !canRotateProjects()) {
       finishProjectFade(false);
       return;
     }
-    timer = setTimeout(rotateProjectSlot, initialDelay);
+    timer = setInterval(rotateProjectSlot, rotationDelay);
   }
 
   // Idle hover must not freeze the carousel. A press keeps the link stable through the click.
@@ -878,11 +866,11 @@ if (projectSlots.length > 0) {
     finishProjectFade(false);
     scheduleRotation();
   });
-  const rotationVisibility = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
+  if (document.readyState === "complete") {
     scheduleRotation();
-  }, { threshold: .15 });
-  rotationVisibility.observe(projectGrid);
+  } else {
+    window.addEventListener("load", scheduleRotation, { once: true });
+  }
 }
 
 document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) => {

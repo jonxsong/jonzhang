@@ -63,9 +63,8 @@
             <p>When I'm away from the keyboard, you'll usually find me on a basketball court, following the NBA, or listening to jazz. I'm a lifelong saxophonist, a seasonal snowboarder, and a gamer who loves getting lost in new worlds.</p>
           </div>
         </div>
-        <svg class="home-portrait" viewBox="0 0 1189 1323" role="img" aria-label="Hand-drawn portrait of Jon Zhang">
+        <svg class="home-portrait" viewBox="0 0 1086 1448" role="img" aria-label="Hand-drawn portrait of Jon Zhang">
           <defs>
-            <image id="portrait-source" href="/assets/jon-portrait-ink.webp?v=2" width="1189" height="1323" />
             <path id="portrait-head-and-shirt" d="M 376 412
               C 373 366 366 327 355 299 C 349 276 331 259 344 217
               C 355 183 371 171 385 149 C 401 124 418 116 447 98
@@ -83,21 +82,15 @@
             <clipPath id="portrait-face">
               <use href="#portrait-head-and-shirt" />
             </clipPath>
-            <mask id="portrait-jacket" maskUnits="userSpaceOnUse" x="0" y="0" width="1189" height="1323">
-              <path fill="white" d="M 0 671 H 437 L 486 714 H 753 L 762 729 H 1189 V 1323 H 0 Z" />
-              <use href="#portrait-head-and-shirt" fill="black" />
-            </mask>
-            <filter id="portrait-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 0 1" result="ink-density" />
-              <feComposite in="ink-density" in2="SourceAlpha" operator="in" result="ink-opacity" />
+            <filter id="portrait-ink" x="0%" y="0%" width="100%" height="100%">
               <feFlood class="portrait-ink-color" flood-color="#101318" result="ink-color" />
-              <feComposite in="ink-color" in2="ink-opacity" operator="in" />
+              <feComposite in="ink-color" in2="SourceAlpha" operator="in" />
             </filter>
           </defs>
-          <g mask="url(#portrait-jacket)">
-            <image href="/assets/jon-portrait-jacket.webp" y="664" width="1189" height="659" filter="url(#portrait-ink)" />
+          <g transform="translate(193 21) scale(.596)" clip-path="url(#portrait-face)">
+            <image href="/assets/jon-portrait-ink.webp?v=3" x="326" y="40" width="540" height="1200" />
           </g>
-          <use href="#portrait-source" clip-path="url(#portrait-face)" />
+          <image href="/assets/jon-portrait-jacket.webp?v=2" y="370" width="1086" height="1078" filter="url(#portrait-ink)" />
         </svg>
       </section>
 
@@ -158,6 +151,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-7"></script>
+    <script src="/app.js?v=20261130-8"></script>
   </body>
 </html>

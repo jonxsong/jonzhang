@@ -88,7 +88,7 @@ jon-portfolio/
 │   ├── assets/
 │   │   ├── favicon.svg       # JZ. site mark
 │   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
-│   │   ├── jon-portrait-jacket.webp # Jacket linework for the time theme
+│   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
 │   │   ├── jon-portrait.png  # Social preview source photo
 │   │   └── logos/            # Company and university assets
 │   ├── app.js                # Language, time theme, and preview animations
