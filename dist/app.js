@@ -459,7 +459,22 @@ const translationsZh = {
   "Explore the products": "探索产品",
   "Products, systems,": "产品、系统，",
   "and experiments.": "以及实验。",
-  "Eight public builds spanning market intelligence, sports research, mobile tools, machine learning, databases, and durable infrastructure.": "八个公开产品，涵盖市场情报、体育研究、移动工具、机器学习、数据库与可靠基础设施。",
+  "Nine public builds spanning applied AI, data and developer infrastructure, mobile tools, and music transcription.": "九个公开项目，涵盖应用 AI、数据与开发者基础设施、移动工具及音乐转录。",
+  "AUDIO / JAZZ TRANSCRIPTION": "音频 / 爵士转录",
+  "An account-free jazz studio that turns selected audio into editable sheet music and practice loops.": "无需注册的爵士工作室，将选定音频转录为可编辑的乐谱和练习循环。",
+  "From a recorded phrase to a playable score.": "从录音乐句到可演奏的乐谱。",
+  "Frasi lets musicians isolate a phrase, transcribe it in the browser, and edit the result. The underlying score stays at concert pitch while players can read a transposed part for tenor saxophone.": "Frasi 让乐手在浏览器中选取、转录并编辑乐句。原始乐谱保留实际音高，次中音萨克斯手可查看移调后的分谱。",
+  "Select a region from an uploaded recording or authorized browser-tab audio.": "从上传的录音或经授权的浏览器标签页音频中选取片段。",
+  "Practice with A–B loops, adjustable playback speed, and harmonic guidance.": "使用 A–B 循环、可调播放速度与和声指导进行练习。",
+  "Edit the score and export it as MusicXML.": "编辑乐谱并导出为 MusicXML。",
+  "Jazz transcription and practice": "爵士转录与练习",
+  "User-supplied audio · note and rhythm data": "用户提供的音频 · 音符与节奏数据",
+  "Browser-based Basic Pitch inference · MusicXML": "浏览器内 Basic Pitch 推理 · MusicXML",
+  "Visit Frasi": "访问 Frasi",
+  "Pause rotation": "暂停轮播",
+  "Play rotation": "播放轮播",
+  "PRACTICE STUDIO": "练习室",
+  "TENOR SAX · B♭": "次中音萨克斯 · 降 B 调",
   "GitHub profile": "GitHub 主页",
   "Open source · live": "开源 · 已上线",
   "Start a conversation": "开始交流",
@@ -488,6 +503,12 @@ const attributeTranslationsZh = {
   "Portrait of Jon Zhang": "张凯淞的照片",
   "Professional experience": "职业经历",
   "Selected projects": "精选项目",
+  "Selected work controls": "精选项目轮播控制",
+  "Choose a project set": "选择项目组",
+  "Project set 1": "第 1 组项目",
+  "Project set 2": "第 2 组项目",
+  "Project set 3": "第 3 组项目",
+  "Explore Frasi": "探索 Frasi",
   "Ways to connect": "联系方式",
   "Jon Zhang — go to top": "张凯淞 — 返回顶部",
   "Quick links": "快捷链接",
@@ -738,6 +759,79 @@ experienceEntries.forEach((entry) => {
     });
   });
 });
+
+const projectGrid = document.getElementById("selected-projects-grid");
+const projectRotationControls = document.querySelector(".project-rotation-controls");
+if (projectGrid && projectRotationControls) {
+  const grid = projectGrid;
+  const controls = projectRotationControls;
+  const cards = [...grid.querySelectorAll("[data-project-set]")];
+  const setButtons = [...controls.querySelectorAll("[data-select-project-set]")];
+  const toggle = controls.querySelector(".project-rotation-toggle");
+  const pauseLabel = toggle.querySelector("[data-pause-rotation]");
+  const playLabel = toggle.querySelector("[data-play-rotation]");
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const setDuration = 2000;
+  let currentSet = 0;
+  let playing = !motionPreference.matches;
+  let inView = false;
+  let timer;
+
+  function showSet(nextSet) {
+    currentSet = nextSet;
+    cards.forEach((card) => {
+      card.hidden = Number(card.dataset.projectSet) !== currentSet;
+      if (!card.hidden && !motionPreference.matches) {
+        card.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 250, easing: "ease-out" });
+      }
+    });
+    setButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.selectProjectSet) === currentSet));
+    });
+  }
+
+  function scheduleRotation() {
+    clearTimeout(timer);
+    if (!playing || !inView || document.hidden || grid.matches(":hover") || grid.contains(document.activeElement)) return;
+    timer = setTimeout(() => {
+      showSet((currentSet + 1) % setButtons.length);
+      scheduleRotation();
+    }, setDuration);
+  }
+
+  function setPlaying(nextPlaying) {
+    playing = nextPlaying;
+    pauseLabel.hidden = !playing;
+    playLabel.hidden = playing;
+    scheduleRotation();
+  }
+
+  setButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setPlaying(false);
+      showSet(Number(button.dataset.selectProjectSet));
+    });
+  });
+  toggle.addEventListener("click", () => setPlaying(!playing));
+  grid.addEventListener("pointerenter", scheduleRotation);
+  grid.addEventListener("pointerleave", scheduleRotation);
+  grid.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") setPlaying(false);
+  });
+  grid.addEventListener("focusin", scheduleRotation);
+  grid.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
+  document.addEventListener("visibilitychange", scheduleRotation);
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) setPlaying(false);
+  });
+  const rotationVisibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    scheduleRotation();
+  }, { threshold: .15 });
+  rotationVisibility.observe(grid);
+  controls.hidden = false;
+  setPlaying(playing);
+}
 
 document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) => {
   const contributionList = document.getElementById(contributionToggle.getAttribute("aria-controls"));

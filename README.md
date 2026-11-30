@@ -33,13 +33,13 @@
 
 ## ✦ The experience
 
-The homepage introduces Jon and highlights three projects with animated previews. Dedicated pages cover his experience, the full project catalog, upstream open source contributions, and ways to get in touch.
+The homepage introduces Jon and shows three animated project previews at a time, rotating through all nine projects. Dedicated pages cover his experience, the full project catalog, upstream open source contributions, and ways to get in touch.
 
 | Chapter | What visitors can explore |
 | --- | --- |
-| **Homepage** | Portrait-led About and three selected project previews |
+| **Homepage** | Portrait-led About and a three-card project rotation with pause and set controls |
 | **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
-| **Projects** | Eight vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
+| **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
@@ -94,7 +94,7 @@ jon-portfolio/
 │   ├── experience/index.html # Experience route
 │   ├── opensource/index.html # Upstream contributions
 │   ├── projects/index.html   # Project case-card route
-│   ├── index.html            # About, three selected projects, and next step
+│   ├── index.html            # About, project rotation, and next step
 │   └── styles.css            # Layout and visual system
 ├── docs/
 │   └── readme-hero.svg       # Repository artwork
