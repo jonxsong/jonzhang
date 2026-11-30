@@ -775,6 +775,8 @@ if (projectGrid && projectRotationControls) {
   let currentSet = 0;
   let playing = !motionPreference.matches;
   let inView = false;
+  let pointerOverCards = false;
+  let lastPointerPosition;
   let timer;
 
   function showSet(nextSet) {
@@ -792,7 +794,7 @@ if (projectGrid && projectRotationControls) {
 
   function scheduleRotation() {
     clearTimeout(timer);
-    if (!playing || !inView || document.hidden || grid.matches(":hover") || grid.contains(document.activeElement)) return;
+    if (!playing || !inView || document.hidden || pointerOverCards || grid.contains(document.activeElement)) return;
     timer = setTimeout(() => {
       showSet((currentSet + 1) % setButtons.length);
       scheduleRotation();
@@ -813,8 +815,22 @@ if (projectGrid && projectRotationControls) {
     });
   });
   toggle.addEventListener("click", () => setPlaying(!playing));
-  grid.addEventListener("pointerenter", scheduleRotation);
-  grid.addEventListener("pointerleave", scheduleRotation);
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    const { clientX, clientY } = event;
+    const moved = !lastPointerPosition || clientX !== lastPointerPosition.x || clientY !== lastPointerPosition.y;
+    lastPointerPosition = { x: clientX, y: clientY };
+    // Scrolling can put a card under the cursor without the user moving toward it.
+    if (moved && !pointerOverCards && grid.contains(event.target)) {
+      pointerOverCards = true;
+      scheduleRotation();
+    }
+  }, { passive: true });
+  grid.addEventListener("pointerleave", () => {
+    if (!pointerOverCards) return;
+    pointerOverCards = false;
+    scheduleRotation();
+  });
   grid.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "touch") setPlaying(false);
   });
