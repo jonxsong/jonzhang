@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261130-4" />
+    <link rel="stylesheet" href="/styles.css?v=20261130-6" />
   </head>
   <body class="home-page" data-page-title-en="Jon Zhang — GenAI / Full-Stack Engineer" data-page-title-zh="张凯淞 — 生成式 AI / 全栈工程师">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
@@ -63,10 +63,42 @@
             <p>When I'm away from the keyboard, you'll usually find me on a basketball court, following the NBA, or listening to jazz. I'm a lifelong saxophonist, a seasonal snowboarder, and a gamer who loves getting lost in new worlds.</p>
           </div>
         </div>
-        <figure class="portrait-card">
-          <img src="/assets/jon-portrait.png" alt="Portrait of Jon Zhang" />
-          <figcaption><span>JON ZHANG</span><span>ENGINEER · BUILDER</span></figcaption>
-        </figure>
+        <svg class="home-portrait" viewBox="0 0 1189 1323" role="img" aria-label="Hand-drawn portrait of Jon Zhang">
+          <defs>
+            <image id="portrait-source" href="/assets/jon-portrait-ink.webp" width="1189" height="1323" />
+            <path id="portrait-head-and-shirt" d="M 376 412
+              C 373 366 366 327 355 299 C 349 276 331 259 344 217
+              C 355 183 371 171 385 149 C 401 124 418 116 447 98
+              C 466 75 506 49 547 53 C 590 54 606 63 638 64
+              C 685 48 735 83 758 112 C 773 126 790 146 788 164
+              C 810 185 830 215 828 249 C 829 295 820 332 811 377
+              C 851 369 861 405 856 443 C 852 484 834 522 790 542
+              C 788 578 767 609 758 633 C 755 684 745 750 756 806
+              C 757 830 792 841 787 877 C 785 904 769 925 776 973
+              C 775 1031 789 1089 790 1141 C 785 1185 780 1208 767 1232
+              C 754 1173 739 1115 704 1054 C 676 1006 632 970 605 936
+              C 567 887 554 856 524 816 C 504 784 486 758 472 739
+              C 473 698 470 674 469 641 C 448 615 438 591 438 571
+              C 405 565 381 534 372 497 C 361 459 364 428 376 412 Z" />
+            <clipPath id="portrait-face">
+              <use href="#portrait-head-and-shirt" />
+            </clipPath>
+            <mask id="portrait-jacket" maskUnits="userSpaceOnUse" x="0" y="0" width="1189" height="1323">
+              <path fill="white" d="M 0 671 H 437 L 486 714 H 753 L 762 729 H 1189 V 1323 H 0 Z" />
+              <use href="#portrait-head-and-shirt" fill="black" />
+            </mask>
+            <filter id="portrait-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 0 1" result="ink-density" />
+              <feComposite in="ink-density" in2="SourceAlpha" operator="in" result="ink-opacity" />
+              <feFlood class="portrait-ink-color" flood-color="#101318" result="ink-color" />
+              <feComposite in="ink-color" in2="ink-opacity" operator="in" />
+            </filter>
+          </defs>
+          <g mask="url(#portrait-jacket)">
+            <use href="#portrait-source" filter="url(#portrait-ink)" />
+          </g>
+          <use href="#portrait-source" clip-path="url(#portrait-face)" />
+        </svg>
       </section>
 
       <section class="home-panel home-selected-work" aria-labelledby="selected-work-title">
@@ -126,6 +158,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-5"></script>
+    <script src="/app.js?v=20261130-6"></script>
   </body>
 </html>

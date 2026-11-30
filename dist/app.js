@@ -512,6 +512,7 @@ const attributeTranslationsZh = {
   "Jon Zhang on Facebook": "张凯淞的 Facebook",
   "Jon Zhang on LinkedIn": "张凯淞的 LinkedIn",
   "Jon Zhang on GitHub": "张凯淞的 GitHub",
+  "Hand-drawn portrait of Jon Zhang": "张凯淞的手绘肖像",
   "View Jon Zhang's resume on Overleaf": "在 Overleaf 查看张凯淞的简历",
   "Life milestones": "人生里程碑",
   "Amdocs company image": "Amdocs 公司图片",
@@ -593,6 +594,7 @@ const timeControl = document.querySelector("#time-theme-control");
 const timeButton = document.querySelector("#time-button");
 const timeSlider = document.querySelector("#time-slider");
 const timeOutput = document.querySelector("#time-output");
+const portrait = document.querySelector(".home-portrait");
 
 const skyKeyframes = [
   { hour: 0, top: "#050713", mid: "#111827", base: "#080c15", one: "#26335d", two: "#19245c", three: "#33416f" },
@@ -653,6 +655,7 @@ function setSkyTime(hour) {
   root.style.setProperty("--orb-two", mixColor(current.two, next.two, amount));
   root.style.setProperty("--orb-three", mixColor(current.three, next.three, amount));
   document.body.classList.toggle("night", hour < 6 || hour >= 20);
+  if (portrait) portrait.dataset.lighting = hour < 5 || hour >= 21 ? "night" : "day";
   const label = formatHour(hour);
   timeOutput.textContent = label;
   timeSlider.setAttribute("aria-valuetext", currentLanguage === "zh" ? `${label}，${describeHour(hour)}` : `${label}, ${describeHour(hour)}`);
@@ -753,6 +756,15 @@ experienceEntries.forEach((entry) => {
   });
 });
 
+if (portrait && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const artwork = new Image();
+  artwork.src = portrait.querySelector("image").getAttribute("href");
+  artwork.decode().then(() => {
+    portrait.classList.add("is-drawing");
+    portrait.addEventListener("animationend", () => portrait.classList.remove("is-drawing"), { once: true });
+  }, () => {});
+}
+
 const projectGrid = document.getElementById("selected-projects-grid");
 const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?? [])].map((slot) => ({
   cards: [...slot.querySelectorAll(".project-index-card")],
@@ -760,9 +772,10 @@ const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?
 }));
 if (projectSlots.length > 0) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  const cycleDelay = 2000;
-  const staggerDelay = cycleDelay / projectSlots.length;
-  const fadeDuration = 540;
+  const initialDelay = 4800;
+  const cycleDelay = 7400;
+  const staggerDelay = 1250;
+  const fadeDuration = 950;
   let nextSlot = 0;
   let inView = false;
   const activePointers = new Set();
@@ -794,6 +807,12 @@ if (projectSlots.length > 0) {
     animations.forEach((animation) => animation.cancel());
   }
 
+  function scheduleNextProject(elapsed = 0) {
+    // Leave a longer hold after all three slots have changed.
+    const delay = nextSlot === 0 ? cycleDelay - staggerDelay * (projectSlots.length - 1) : staggerDelay;
+    timer = setTimeout(rotateProjectSlot, delay - elapsed);
+  }
+
   function rotateProjectSlot() {
     if (!canRotateProjects()) return;
     const slot = projectSlots[nextSlot];
@@ -802,7 +821,7 @@ if (projectSlots.length > 0) {
     const outgoing = slot.cards[slot.current];
     if (motionPreference.matches || typeof incoming.animate !== "function") {
       commitProjectCard(slot, index, incoming, outgoing);
-      timer = setTimeout(rotateProjectSlot, staggerDelay);
+      scheduleNextProject();
       return;
     }
     // Keep the outgoing link in place and make the overlaid incoming card non-interactive.
@@ -819,7 +838,7 @@ if (projectSlots.length > 0) {
       if (activeFade !== fade) return;
       const canContinue = canRotateProjects();
       finishProjectFade(canContinue);
-      if (canContinue) timer = setTimeout(rotateProjectSlot, Math.max(0, staggerDelay - fadeDuration));
+      if (canContinue) scheduleNextProject(fadeDuration);
     }, () => {});
   }
 
@@ -829,7 +848,7 @@ if (projectSlots.length > 0) {
       finishProjectFade(false);
       return;
     }
-    timer = setTimeout(rotateProjectSlot, cycleDelay);
+    timer = setTimeout(rotateProjectSlot, initialDelay);
   }
 
   // Idle hover must not freeze the carousel. A press keeps the link stable through the click.

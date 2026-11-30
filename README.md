@@ -87,7 +87,8 @@ jon-portfolio/
 │   ├── CNAME                 # jonzhang.dev custom domain
 │   ├── assets/
 │   │   ├── favicon.svg       # JZ. site mark
-│   │   ├── jon-portrait.png  # Homepage portrait
+│   │   ├── jon-portrait-ink.webp # Homepage illustration
+│   │   ├── jon-portrait.png  # Social preview source photo
 │   │   └── logos/            # Company and university assets
 │   ├── app.js                # Language, time theme, and preview animations
 │   ├── contact/index.html    # Meeting and contact directory
