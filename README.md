@@ -37,7 +37,7 @@ The homepage introduces Jon and shows three animated project previews at a time,
 
 | Chapter | What visitors can explore |
 | --- | --- |
-| **Homepage** | Portrait-led About and a three-card project rotation with pause and set controls |
+| **Homepage** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
 | **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |

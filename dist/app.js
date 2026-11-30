@@ -471,8 +471,6 @@ const translationsZh = {
   "User-supplied audio · note and rhythm data": "用户提供的音频 · 音符与节奏数据",
   "Browser-based Basic Pitch inference · MusicXML": "浏览器内 Basic Pitch 推理 · MusicXML",
   "Visit Frasi": "访问 Frasi",
-  "Pause rotation": "暂停轮播",
-  "Play rotation": "播放轮播",
   "PRACTICE STUDIO": "练习室",
   "TENOR SAX · B♭": "次中音萨克斯 · 降 B 调",
   "GitHub profile": "GitHub 主页",
@@ -503,11 +501,6 @@ const attributeTranslationsZh = {
   "Portrait of Jon Zhang": "张凯淞的照片",
   "Professional experience": "职业经历",
   "Selected projects": "精选项目",
-  "Selected work controls": "精选项目轮播控制",
-  "Choose a project set": "选择项目组",
-  "Project set 1": "第 1 组项目",
-  "Project set 2": "第 2 组项目",
-  "Project set 3": "第 3 组项目",
   "Explore Frasi": "探索 Frasi",
   "Ways to connect": "联系方式",
   "Jon Zhang — go to top": "张凯淞 — 返回顶部",
@@ -761,92 +754,115 @@ experienceEntries.forEach((entry) => {
 });
 
 const projectGrid = document.getElementById("selected-projects-grid");
-const projectRotationControls = document.querySelector(".project-rotation-controls");
-if (projectGrid && projectRotationControls) {
-  const grid = projectGrid;
-  const controls = projectRotationControls;
-  const cards = [...grid.querySelectorAll("[data-project-set]")];
-  const setButtons = [...controls.querySelectorAll("[data-select-project-set]")];
-  const toggle = controls.querySelector(".project-rotation-toggle");
-  const pauseLabel = toggle.querySelector("[data-pause-rotation]");
-  const playLabel = toggle.querySelector("[data-play-rotation]");
+const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?? [])].map((slot) => ({
+  cards: [...slot.querySelectorAll(".project-index-card")],
+  current: 0
+}));
+if (projectSlots.length > 0) {
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  const setDuration = 2000;
-  let currentSet = 0;
-  let playing = !motionPreference.matches;
+  const cycleDelay = 2000;
+  const staggerDelay = cycleDelay / projectSlots.length;
+  const fadeDuration = 540;
+  let nextSlot = 0;
   let inView = false;
   let pointerOverCards = false;
   let lastPointerPosition;
+  const activePointers = new Set();
+  let activeFade;
   let timer;
 
-  function showSet(nextSet) {
-    currentSet = nextSet;
-    cards.forEach((card) => {
-      card.hidden = Number(card.dataset.projectSet) !== currentSet;
-      if (!card.hidden && !motionPreference.matches) {
-        card.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 250, easing: "ease-out" });
-      }
-    });
-    setButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(Number(button.dataset.selectProjectSet) === currentSet));
-    });
+  function canRotateProjects() {
+    return inView && !document.hidden && !motionPreference.matches
+      && !pointerOverCards && activePointers.size === 0 && !projectGrid.contains(document.activeElement);
+  }
+
+  function finishProjectFade(commit) {
+    if (!activeFade) return;
+    const { slot, index, incoming, outgoing, animations } = activeFade;
+    activeFade = undefined;
+    if (commit) {
+      outgoing.hidden = true;
+      slot.current = index;
+      nextSlot = (nextSlot + 1) % projectSlots.length;
+    } else {
+      incoming.hidden = true;
+    }
+    incoming.inert = false;
+    animations.forEach((animation) => animation.cancel());
+  }
+
+  function rotateProjectSlot() {
+    if (!canRotateProjects()) return;
+    const slot = projectSlots[nextSlot];
+    const index = (slot.current + 1) % slot.cards.length;
+    const incoming = slot.cards[index];
+    const outgoing = slot.cards[slot.current];
+    // Keep the outgoing link in place and make the overlaid incoming card non-interactive.
+    incoming.inert = true;
+    incoming.hidden = false;
+    const options = { duration: fadeDuration, easing: "ease-in-out", fill: "both" };
+    const animations = [
+      incoming.animate([{ opacity: 0 }, { opacity: 1 }], options),
+      outgoing.animate([{ opacity: 1 }, { opacity: .85, offset: .5 }, { opacity: 0 }], options)
+    ];
+    const fade = { slot, index, incoming, outgoing, animations };
+    activeFade = fade;
+    Promise.all(animations.map((animation) => animation.finished)).then(() => {
+      if (activeFade !== fade) return;
+      const canContinue = canRotateProjects();
+      finishProjectFade(canContinue);
+      if (canContinue) timer = setTimeout(rotateProjectSlot, Math.max(0, staggerDelay - fadeDuration));
+    }, () => {});
   }
 
   function scheduleRotation() {
     clearTimeout(timer);
-    if (!playing || !inView || document.hidden || pointerOverCards || grid.contains(document.activeElement)) return;
-    timer = setTimeout(() => {
-      showSet((currentSet + 1) % setButtons.length);
-      scheduleRotation();
-    }, setDuration);
+    if (!canRotateProjects()) {
+      finishProjectFade(false);
+      return;
+    }
+    timer = setTimeout(rotateProjectSlot, cycleDelay);
   }
 
-  function setPlaying(nextPlaying) {
-    playing = nextPlaying;
-    pauseLabel.hidden = !playing;
-    playLabel.hidden = playing;
-    scheduleRotation();
-  }
-
-  setButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      setPlaying(false);
-      showSet(Number(button.dataset.selectProjectSet));
-    });
-  });
-  toggle.addEventListener("click", () => setPlaying(!playing));
   document.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
     const { clientX, clientY } = event;
     const moved = !lastPointerPosition || clientX !== lastPointerPosition.x || clientY !== lastPointerPosition.y;
     lastPointerPosition = { x: clientX, y: clientY };
     // Scrolling can put a card under the cursor without the user moving toward it.
-    if (moved && !pointerOverCards && grid.contains(event.target)) {
+    if (moved && !pointerOverCards && projectGrid.contains(event.target)) {
       pointerOverCards = true;
       scheduleRotation();
     }
   }, { passive: true });
-  grid.addEventListener("pointerleave", () => {
+  projectGrid.addEventListener("pointerleave", () => {
     if (!pointerOverCards) return;
     pointerOverCards = false;
     scheduleRotation();
   });
-  grid.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") setPlaying(false);
+  projectGrid.addEventListener("pointerdown", (event) => {
+    activePointers.add(event.pointerId);
+    scheduleRotation();
   });
-  grid.addEventListener("focusin", scheduleRotation);
-  grid.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
+  function releaseProjectPointer(event) {
+    if (activePointers.delete(event.pointerId)) scheduleRotation();
+  }
+  window.addEventListener("pointerup", releaseProjectPointer);
+  window.addEventListener("pointercancel", releaseProjectPointer);
+  window.addEventListener("blur", () => {
+    activePointers.clear();
+    pointerOverCards = false;
+    scheduleRotation();
+  });
+  projectGrid.addEventListener("focusin", scheduleRotation);
+  projectGrid.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
   document.addEventListener("visibilitychange", scheduleRotation);
-  motionPreference.addEventListener("change", () => {
-    if (motionPreference.matches) setPlaying(false);
-  });
+  motionPreference.addEventListener("change", scheduleRotation);
   const rotationVisibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     scheduleRotation();
   }, { threshold: .15 });
-  rotationVisibility.observe(grid);
-  controls.hidden = false;
-  setPlaying(playing);
+  rotationVisibility.observe(projectGrid);
 }
 
 document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) => {
