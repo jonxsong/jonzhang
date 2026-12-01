@@ -756,19 +756,26 @@ experienceEntries.forEach((entry) => {
   });
 });
 
-if (portrait && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+const portraitPreview = new URLSearchParams(window.location.search).get("portrait") === "play";
+const portraitMotion = matchMedia("(prefers-reduced-motion: reduce)");
+if (portrait && (portraitPreview || !portraitMotion.matches)) {
+  portrait.classList.toggle("portrait-preview", portraitPreview);
   portrait.classList.add("is-loading");
   const portraitLayers = [...portrait.querySelectorAll("image")].map((layer) => {
     const artwork = new Image();
     artwork.src = layer.getAttribute("href");
     return artwork.decode();
   });
-  const finishDrawing = () => portrait.classList.remove("is-loading", "is-drawing");
+  const finishDrawing = () => portrait.classList.remove("is-loading", "is-drawing", "portrait-preview");
   Promise.all(portraitLayers).then(() => {
+    if (portraitMotion.matches && !portraitPreview) {
+      finishDrawing();
+      return;
+    }
+    const lastPass = portrait.querySelector(".portrait-last-pass");
+    lastPass.addEventListener("animationend", finishDrawing, { once: true });
+    lastPass.addEventListener("animationcancel", finishDrawing, { once: true });
     portrait.classList.replace("is-loading", "is-drawing");
-    const [lastPass] = portrait.querySelector(".portrait-last-pass").getAnimations();
-    if (lastPass) lastPass.finished.then(finishDrawing, finishDrawing);
-    else finishDrawing();
   }, finishDrawing);
 }
 

@@ -284,16 +284,25 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 
 @media (prefers-reduced-motion: no-preference) {
   .portrait-ink-color { transition:flood-color .5s ease, flood-opacity .5s ease; }
-  .home-portrait[data-lighting="night"] .portrait-feature { opacity:.34; }
-  .home-portrait.is-loading .portrait-art { visibility:hidden; }
-  .home-portrait.is-drawing .portrait-art { mask:url(#portrait-drawing); }
-  .home-portrait.is-drawing .portrait-traces path {
-    stroke-dasharray:1 2;
-    animation:portrait-trace var(--duration) cubic-bezier(.36,.09,.44,1) var(--start) both;
-  }
-  .home-portrait.is-drawing .portrait-shading {
-    animation:portrait-shade var(--duration) ease-in-out var(--start) both;
-  }
+}
+
+.home-portrait[data-lighting="night"] .portrait-feature { opacity:.34; }
+.home-portrait.is-loading .portrait-art { visibility:hidden; }
+.home-portrait.is-drawing .portrait-art { mask:url(#portrait-drawing); }
+.home-portrait.is-drawing .portrait-traces path {
+  stroke-dasharray:1 2;
+  animation:portrait-trace var(--duration) cubic-bezier(.36,.09,.44,1) var(--start) both;
+}
+.home-portrait.is-drawing .portrait-shading {
+  animation:portrait-shade var(--duration) ease-in-out var(--start) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-portrait:not(.portrait-preview) .portrait-art { visibility:visible; mask:none; }
+  .home-portrait:not(.portrait-preview) .portrait-traces path,
+  .home-portrait:not(.portrait-preview) .portrait-shading { animation:none; }
+  .home-portrait.portrait-preview .portrait-traces path,
+  .home-portrait.portrait-preview .portrait-shading { animation-duration:var(--duration)!important; }
 }
 
 @keyframes portrait-trace {
