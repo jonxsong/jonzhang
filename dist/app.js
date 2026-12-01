@@ -381,6 +381,7 @@ const translationsZh = {
   "Open": "开放",
   "Merged": "已合并",
   "Closed": "已关闭",
+  "Done": "已完成",
   "Draft": "草稿",
   "Nov 2026": "2026 年 11 月",
   "Dec 2026": "2026 年 12 月",
