@@ -370,6 +370,7 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .contribution-meta { display:flex; align-items:center; gap:10px; font-size:.875rem; white-space:nowrap; }
 .contribution-status { display:inline-flex; align-items:center; gap:5px; }
 .contribution-status::before { content:""; width:6px; height:6px; border:1px solid currentColor; border-radius:50%; }
+.contribution-status.is-merged::before { background:currentColor; }
 .contribution-issue,.contribution-change { max-width:76ch; margin:0; font-size:1rem; line-height:1.6; }
 .contribution-change { margin-top:2px; }
 .contribution-toggle { display:flex; width:fit-content; min-height:44px; gap:10px; margin:22px auto 0; font-size:13px; font-weight:600; }

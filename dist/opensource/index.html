@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261130-1" />
+    <link rel="stylesheet" href="/styles.css?v=20261201-1" />
   </head>
   <body class="inner-page open-source-page" data-page-title-en="Open Source — Jon Zhang" data-page-title-zh="开源贡献 — 张凯淞">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
@@ -45,11 +45,30 @@
         <div class="page-intro-bottom"><p>Pull requests and bug reports for SDKs, developer tools, and model evaluations. Each entry explains what I found and links to the upstream discussion.</p><a class="text-link" href="https://github.com/jonxsong" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a></div>
       </header>
 
+      <section class="contribution-section" id="merged-prs" aria-labelledby="merged-prs-title">
+        <div class="contribution-group reveal">
+          <div class="contribution-group-heading">
+            <h2 id="merged-prs-title">Merged Pull Requests</h2>
+            <span>1 pull request in 1 repository</span>
+          </div>
+          <ul class="contribution-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1471" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1471</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-01">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Oversized requests sent over standard input could be silently dropped, leaving callers waiting for a timeout.</p>
+              <p class="contribution-change">Returns an explicit error tied to the request ID when that ID can be safely recovered.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="contribution-section" aria-labelledby="open-prs-title">
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>19 pull requests in 10 repositories</span>
+            <span>18 pull requests in 9 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
             <li class="contribution">
@@ -147,14 +166,6 @@
               </div>
               <p class="contribution-issue">The JSON Patch benchmark could reject valid answers based on formatting and accept invalid answers that contained the expected text.</p>
               <p class="contribution-change">Compares parsed JSON and accepts equivalent patch operations, so formatting does not affect the score.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1471" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1471</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">Oversized requests sent over standard input could be silently dropped, leaving callers waiting for a timeout.</p>
-              <p class="contribution-change">Returns an explicit error tied to the request ID when that ID can be safely recovered.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -274,6 +285,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-15"></script>
+    <script src="/app.js?v=20261201-1"></script>
   </body>
 </html>
