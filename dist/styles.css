@@ -286,23 +286,25 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
   .portrait-ink-color { transition:flood-color .5s ease, flood-opacity .5s ease; }
 }
 
-.home-portrait[data-lighting="night"] .portrait-feature { opacity:.34; }
+.home-portrait[data-lighting="night"] .portrait-feature { opacity:.22; }
+.portrait-pending .portrait-art,
 .home-portrait.is-loading .portrait-art { visibility:hidden; }
 .home-portrait.is-drawing .portrait-art { mask:url(#portrait-drawing); }
 .home-portrait.is-drawing .portrait-traces path {
   stroke-dasharray:1 2;
   animation:portrait-trace var(--duration) cubic-bezier(.36,.09,.44,1) var(--start) both;
 }
-.home-portrait.is-drawing .portrait-shading {
-  animation:portrait-shade var(--duration) ease-in-out var(--start) both;
+.home-portrait.is-drawing .portrait-last-pass {
+  animation:portrait-ink-rise var(--duration) linear var(--start) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-portrait:not(.portrait-preview) .portrait-art { visibility:visible; mask:none; }
+  .home-portrait:not(.portrait-preview).is-loading .portrait-art { visibility:visible; }
+  .home-portrait:not(.portrait-preview).is-drawing .portrait-art { mask:none; }
   .home-portrait:not(.portrait-preview) .portrait-traces path,
-  .home-portrait:not(.portrait-preview) .portrait-shading { animation:none; }
+  .home-portrait:not(.portrait-preview) .portrait-last-pass { animation:none; }
   .home-portrait.portrait-preview .portrait-traces path,
-  .home-portrait.portrait-preview .portrait-shading { animation-duration:var(--duration)!important; }
+  .home-portrait.portrait-preview .portrait-last-pass { animation-duration:var(--duration)!important; }
 }
 
 @keyframes portrait-trace {
@@ -310,9 +312,9 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
   to { stroke-dashoffset:0; }
 }
 
-@keyframes portrait-shade {
-  from { opacity:0; }
-  to { opacity:1; }
+@keyframes portrait-ink-rise {
+  from { transform:translateY(1448px); }
+  to { transform:translateY(-255px); }
 }
 
 .home-panel { padding:94px 0; border-bottom:1px solid var(--line); }

@@ -778,6 +778,7 @@ if (portrait && (portraitPreview || !portraitMotion.matches)) {
     portrait.classList.replace("is-loading", "is-drawing");
   }, finishDrawing);
 }
+document.documentElement.classList.remove("portrait-pending");
 
 const projectGrid = document.getElementById("selected-projects-grid");
 const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?? [])].map((slot) => ({

@@ -21,11 +21,17 @@
     <meta name="twitter:image" content="https://jonzhang.dev/assets/social-preview-x.jpg" />
     <meta name="twitter:image:alt" content="Portfolio card with a portrait of Jon Zhang, GenAI / Full-Stack Engineer, on a dusk gradient." />
     <title>Jon Zhang — GenAI / Full-Stack Engineer</title>
+    <script>
+      if (new URLSearchParams(location.search).get("portrait") === "play" || !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("portrait-pending");
+        document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("portrait-pending"), { once: true });
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=20261130-10" />
+    <link rel="stylesheet" href="/styles.css?v=20261130-11" />
   </head>
   <body class="home-page" data-page-title-en="Jon Zhang — GenAI / Full-Stack Engineer" data-page-title-zh="张凯淞 — 生成式 AI / 全栈工程师">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
@@ -94,41 +100,48 @@
               <feComposite in="ink-color" in2="SourceAlpha" operator="in" />
             </filter>
             <filter id="portrait-brush" x="-15%" y="-15%" width="130%" height="130%">
-              <feGaussianBlur stdDeviation="9" />
+              <feGaussianBlur stdDeviation="3.5" />
             </filter>
-            <linearGradient id="portrait-shading-edge" x2="0%" y2="100%">
-              <stop offset="76%" stop-color="white" />
-              <stop offset="100%" stop-color="white" stop-opacity="0" />
+            <linearGradient id="portrait-ink-edge" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="255">
+              <stop offset="0%" stop-color="white" stop-opacity="0" />
+              <stop offset="100%" stop-color="white" />
             </linearGradient>
             <mask id="portrait-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="1086" height="1448" mask-type="alpha">
-              <rect width="1086" height="1448" fill="white" opacity=".075" />
               <g class="portrait-traces" fill="none" stroke="white" stroke-linecap="round" filter="url(#portrait-brush)">
-                <!-- Brows, eyes, nose and mouth. -->
-                <path class="portrait-feature" d="M 452 226 Q 483 199 534 220 Q 544 254 491 251" pathLength="1" stroke-width="45" style="--start:40ms; --duration:510ms" />
-                <path class="portrait-feature" d="M 577 217 Q 621 193 652 221 Q 655 255 592 249" pathLength="1" stroke-width="46" style="--start:140ms; --duration:510ms" />
-                <path class="portrait-feature" d="M 540 245 Q 525 288 529 308 Q 561 330 589 303" pathLength="1" stroke-width="50" style="--start:270ms; --duration:560ms" />
-                <path class="portrait-feature" d="M 501 353 Q 555 338 604 351 Q 573 377 530 367" pathLength="1" stroke-width="52" style="--start:500ms; --duration:470ms" />
-                <!-- Hair, cheeks and jaw. -->
-                <path d="M 424 218 Q 415 136 471 102 Q 542 53 620 93 Q 658 117 669 163" pathLength="1" stroke-width="112" style="--start:290ms; --duration:830ms" />
-                <path d="M 439 193 Q 508 122 586 121 Q 649 117 663 220" pathLength="1" stroke-width="70" style="--start:490ms; --duration:760ms" />
-                <path class="portrait-feature" d="M 435 265 Q 423 334 486 396 Q 544 456 601 420 Q 656 388 676 289" pathLength="1" stroke-width="66" style="--start:530ms; --duration:830ms" />
-                <!-- Collar, shoulders and front opening. -->
-                <path d="M 554 420 Q 572 468 597 502" pathLength="1" stroke-width="135" style="--start:830ms; --duration:540ms" />
-                <path d="M 464 402 Q 425 428 389 486 Q 435 499 504 478 L 556 551" pathLength="1" stroke-width="103" style="--start:990ms; --duration:670ms" />
-                <path d="M 647 423 Q 704 471 736 543 Q 811 561 852 621" pathLength="1" stroke-width="95" style="--start:1100ms; --duration:700ms" />
-                <path d="M 401 484 Q 301 523 228 578 Q 170 627 163 720" pathLength="1" stroke-width="90" style="--start:1210ms; --duration:710ms" />
-                <path d="M 526 510 Q 645 595 639 770 L 632 1080 Q 636 1269 653 1395" pathLength="1" stroke-width="123" style="--start:1380ms; --duration:1170ms" />
-                <!-- Sleeve folds and pocket ends. -->
-                <path d="M 196 642 Q 98 754 102 920 Q 71 1007 120 1101 Q 115 1276 221 1395" pathLength="1" stroke-width="114" style="--start:1550ms; --duration:1120ms" />
-                <path d="M 254 650 Q 329 793 256 886 Q 309 1013 263 1108 Q 352 1252 266 1388" pathLength="1" stroke-width="122" style="--start:1650ms; --duration:1110ms" />
-                <path d="M 843 620 Q 913 728 911 873 Q 951 974 947 1136 Q 993 1252 889 1399" pathLength="1" stroke-width="112" style="--start:1670ms; --duration:1120ms" />
-                <path d="M 832 690 Q 846 811 805 950 Q 769 1040 839 1148 Q 780 1271 834 1383" pathLength="1" stroke-width="119" style="--start:1760ms; --duration:1080ms" />
-                <path d="M 462 762 Q 491 936 371 1074 Q 287 1186 323 1372" pathLength="1" stroke-width="200" style="--start:1700ms; --duration:1040ms" />
-                <path d="M 722 668 Q 719 874 762 1014 Q 718 1233 727 1388" pathLength="1" stroke-width="140" style="--start:1820ms; --duration:1040ms" />
+                <!-- Start at the hem, then work up the pockets and cuffs. -->
+                <path d="M 642 1392 C 637 1328 621 1274 622 1170 S 625 917 636 804 Q 643 725 619 650" pathLength="1" stroke-width="28" style="--start:0ms; --duration:1390ms" />
+                <path d="M 215 1388 Q 146 1329 135 1244 Q 109 1231 115 1140 Q 106 1090 91 1052 Q 75 999 97 943" pathLength="1" stroke-width="35" style="--start:115ms; --duration:990ms" />
+                <path d="M 891 1385 Q 968 1330 969 1258 Q 951 1214 966 1171 Q 968 1119 948 1080 Q 961 1010 936 947" pathLength="1" stroke-width="36" style="--start:185ms; --duration:995ms" />
+                <path d="M 254 1364 Q 316 1311 258 1230 L 133 1192" pathLength="1" stroke-width="39" style="--start:280ms; --duration:565ms" />
+                <path d="M 145 1190 Q 239 1176 263 1130 Q 242 1103 123 1072" pathLength="1" stroke-width="43" style="--start:550ms; --duration:610ms" />
+                <path d="M 857 1371 Q 799 1305 888 1250 Q 951 1219 848 1189" pathLength="1" stroke-width="39" style="--start:355ms; --duration:610ms" />
+                <path d="M 848 1189 Q 796 1170 912 1137 Q 951 1119 847 1070" pathLength="1" stroke-width="43" style="--start:635ms; --duration:560ms" />
+                <path d="M 217 1339 L 278 1281 M 223 1358 L 270 1315 M 241 1371 L 285 1328" pathLength="1" stroke-width="16" style="--start:390ms; --duration:445ms" />
+                <path d="M 847 1342 L 894 1276 M 853 1358 L 902 1302 M 868 1368 L 917 1316" pathLength="1" stroke-width="18" style="--start:500ms; --duration:435ms" />
+                <path d="M 326 1330 Q 369 1240 425 1165 Q 339 1244 327 1184 Q 320 1122 388 1050" pathLength="1" stroke-width="74" style="--start:495ms; --duration:815ms" />
+                <path d="M 276 1049 L 346 985 M 285 1068 L 356 1005 M 303 1073 L 358 1025" pathLength="1" stroke-width="20" style="--start:825ms; --duration:520ms" />
+                <!-- Continue through the shoulders into the lapels. -->
+                <path d="M 94 975 Q 109 820 144 711 Q 169 599 244 548 Q 298 518 379 482" pathLength="1" stroke-width="46" style="--start:780ms; --duration:1060ms" />
+                <path d="M 943 967 Q 928 872 903 761 Q 880 627 827 586 Q 783 549 727 512" pathLength="1" stroke-width="46" style="--start:840ms; --duration:1080ms" />
+                <path d="M 251 1030 Q 327 956 240 904 Q 329 814 270 711 Q 250 650 221 598" pathLength="1" stroke-width="93" style="--start:840ms; --duration:960ms" />
+                <path d="M 835 1040 Q 790 959 842 899 Q 888 792 848 705 L 829 655" pathLength="1" stroke-width="87" style="--start:935ms; --duration:960ms" />
+                <path d="M 626 657 Q 613 601 553 540 L 494 474 Q 471 449 450 403" pathLength="1" stroke-width="43" style="--start:1240ms; --duration:720ms" />
+                <path d="M 508 530 Q 442 515 391 542 Q 379 487 395 459 L 446 398" pathLength="1" stroke-width="53" style="--start:1340ms; --duration:630ms" />
+                <path d="M 653 587 Q 671 513 695 496 Q 673 438 647 428" pathLength="1" stroke-width="57" style="--start:1430ms; --duration:595ms" />
+                <path d="M 639 573 Q 616 515 551 497 L 514 458 Q 565 470 615 484" pathLength="1" stroke-width="74" style="--start:1520ms; --duration:555ms" />
+                <!-- Finish the chin and facial features before the crown. -->
+                <path class="portrait-feature" d="M 553 434 Q 490 426 457 379 Q 429 347 431 290" pathLength="1" stroke-width="32" style="--start:1770ms; --duration:595ms" />
+                <path class="portrait-feature" d="M 552 434 Q 613 431 643 387 Q 681 354 686 285" pathLength="1" stroke-width="32" style="--start:1840ms; --duration:570ms" />
+                <path class="portrait-feature" d="M 505 358 Q 545 365 595 348" pathLength="1" stroke-width="29" style="--start:2020ms; --duration:330ms" />
+                <path class="portrait-feature" d="M 523 318 Q 556 331 584 309 Q 563 276 552 252" pathLength="1" stroke-width="37" style="--start:2150ms; --duration:410ms" />
+                <path class="portrait-feature" d="M 452 252 Q 487 226 531 248 L 499 246 Q 474 226 461 220 Q 487 201 530 219" pathLength="1" stroke-width="36" style="--start:2290ms; --duration:360ms" />
+                <path class="portrait-feature" d="M 570 250 Q 608 223 647 242 Q 627 230 618 220 Q 611 201 578 215" pathLength="1" stroke-width="37" style="--start:2340ms; --duration:340ms" />
+                <path d="M 430 253 Q 410 192 425 141 Q 450 86 505 67 Q 561 45 608 64" pathLength="1" stroke-width="46" style="--start:2330ms; --duration:565ms" />
+                <path d="M 672 235 Q 690 165 658 124 Q 628 81 584 64" pathLength="1" stroke-width="52" style="--start:2390ms; --duration:540ms" />
+                <path d="M 442 208 Q 478 148 537 134 Q 598 122 643 143 L 627 115 Q 584 89 530 101" pathLength="1" stroke-width="68" style="--start:2410ms; --duration:555ms" />
               </g>
-              <rect class="portrait-shading" x="370" width="360" height="560" fill="url(#portrait-shading-edge)" style="--start:280ms; --duration:1110ms" />
-              <rect class="portrait-shading" y="414" width="1086" height="812" fill="url(#portrait-shading-edge)" style="--start:1570ms; --duration:810ms" />
-              <rect class="portrait-shading portrait-last-pass" width="1086" height="1448" fill="white" style="--start:2420ms; --duration:580ms" />
+              <!-- Bring in the remaining hatch marks behind the traced contours. -->
+              <path class="portrait-last-pass" d="M 0 115 Q 156 24 344 100 T 686 80 T 1086 102 V 1780 H 0 Z" fill="url(#portrait-ink-edge)" style="--start:560ms; --duration:2440ms" />
             </mask>
           </defs>
           <g class="portrait-art">
@@ -198,6 +211,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-10"></script>
+    <script src="/app.js?v=20261130-11"></script>
   </body>
 </html>
