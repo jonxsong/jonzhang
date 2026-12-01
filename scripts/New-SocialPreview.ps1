@@ -1,133 +1,133 @@
-# Run on Windows to regenerate the checked-in Open Graph and X share images.
+# Run on Windows with Chrome or Edge to regenerate the Open Graph and X images.
+param([string]$BrowserPath)
+
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
-$assets = Join-Path $PSScriptRoot '../dist/assets'
-$canvas = [Drawing.Bitmap]::new(1200, 630, [Drawing.Imaging.PixelFormat]::Format24bppRgb)
-$graphics = [Drawing.Graphics]::FromImage($canvas)
-$portrait = [Drawing.Image]::FromFile((Join-Path $assets 'jon-portrait.png'))
-$gradient = [Drawing.Drawing2D.LinearGradientBrush]::new(
-    [Drawing.Rectangle]::new(0, 0, $canvas.Width, $canvas.Height),
-    [Drawing.ColorTranslator]::FromHtml('#0B1020'),
-    [Drawing.ColorTranslator]::FromHtml('#26254D'),
-    [single]12
-)
-$white = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#F5F7FC'))
-$muted = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#BBBCE1'))
-$accent = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#FFC4AD'))
-$border = [Drawing.Pen]::new([Drawing.Color]::FromArgb(110, 222, 212, 244), 1)
-$hairline = [Drawing.Pen]::new([Drawing.Color]::FromArgb(76, 219, 212, 244), 1)
-$orbitLine = [Drawing.Pen]::new([Drawing.Color]::FromArgb(44, 237, 211, 244), 1)
-$arrow = [Drawing.Pen]::new($accent, 1.5)
-$markFont = [Drawing.Font]::new('Georgia', 40, [Drawing.FontStyle]::Italic, [Drawing.GraphicsUnit]::Pixel)
-$labelFont = [Drawing.Font]::new('Consolas', 19, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
-$nameFont = [Drawing.Font]::new('Georgia', 102, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
-$roleFont = [Drawing.Font]::new('Segoe UI', 36, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
-$taglineFont = [Drawing.Font]::new('Segoe UI', 25, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
-$domainFont = [Drawing.Font]::new('Consolas', 24, [Drawing.FontStyle]::Regular, [Drawing.GraphicsUnit]::Pixel)
-$format = [Drawing.StringFormat]::GenericTypographic
-$frame = [Drawing.Drawing2D.GraphicsPath]::new()
-$encoderParams = [Drawing.Imaging.EncoderParameters]::new(1)
-$encoderParams.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality, [long]92)
-
-function Add-SkyGlow {
-    param([Drawing.Rectangle]$Bounds, [string]$Color, [int]$Opacity)
-
-    $shape = [Drawing.Drawing2D.GraphicsPath]::new()
-    $shape.AddEllipse($Bounds)
-    $glow = [Drawing.Drawing2D.PathGradientBrush]::new($shape)
-    try {
-        $tint = [Drawing.ColorTranslator]::FromHtml($Color)
-        $glow.CenterColor = [Drawing.Color]::FromArgb($Opacity, $tint)
-        $glow.SurroundColors = [Drawing.Color[]]@([Drawing.Color]::FromArgb(0, $tint))
-        $glow.SetBlendTriangularShape(1, 1)
-        $graphics.FillPath($glow, $shape)
-    } finally {
-        $glow.Dispose()
-        $shape.Dispose()
-    }
+if (-not $BrowserPath) {
+    $BrowserPath = @(
+        (Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe')
+        (Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe')
+    ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+}
+if (-not $BrowserPath -or -not (Test-Path -LiteralPath $BrowserPath -PathType Leaf)) {
+    throw 'Pass the Chrome or Edge executable with -BrowserPath.'
 }
 
+$assets = Join-Path $PSScriptRoot '../dist/assets'
+$homepage = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $PSScriptRoot '../dist/index.html')
+$source = [regex]::Match($homepage, '(?s)<svg class="home-portrait"[^>]*>.*?</svg>')
+if (-not $source.Success) {
+    throw 'The homepage portrait SVG is missing.'
+}
+
+# Embed the homepage artwork, including its eye and jacket layers, for offline rendering.
+$portrait = [regex]::Replace($source.Value, 'href="/assets/(?<file>[\w.-]+\.webp)(?:\?[^"]*)?"', {
+    param($match)
+    $bytes = [IO.File]::ReadAllBytes((Join-Path $assets $match.Groups['file'].Value))
+    'href="data:image/webp;base64,' + [Convert]::ToBase64String($bytes) + '"'
+})
+if ($portrait.Contains('href="/assets/')) {
+    throw 'A homepage portrait image could not be embedded.'
+}
+
+$template = @'
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: __HEIGHT__px; overflow: hidden; }
+  body {
+    color: #f5f7ff;
+    font-family: "Segoe UI", sans-serif;
+    background:
+      radial-gradient(ellipse at 100% 94%, rgba(235, 149, 146, .64), transparent 36%),
+      radial-gradient(ellipse at 82% 21%, rgba(92, 103, 173, .77), transparent 56%),
+      linear-gradient(118deg, #0b1020 18%, #151e3a 59%, #27264c);
+  }
+  main { height: 100%; position: relative; }
+  .copy { position: absolute; inset: 58px auto 55px 75px; width: 625px; display: flex; flex-direction: column; }
+  .mark { font: italic 42px/1 Georgia, serif; letter-spacing: -3px; }
+  .mark span, h1 span { color: #a5b6ff; }
+  h1 { margin: 59px 0 16px; font-size: 90px; font-weight: 650; line-height: 1; letter-spacing: -5.5px; }
+  .role { margin: 0; font-size: 33px; font-weight: 550; line-height: 1.2; }
+  .summary { margin: 19px 0 0; max-width: 520px; color: #c7cdea; font-size: 26px; line-height: 1.35; }
+  .domain { margin: auto 0 0; padding-top: 17px; width: 480px; color: #c2ceff; border-top: 1px solid #a5b6ff45; font: 22px/1.2 Consolas, monospace; }
+  .portrait { position: absolute; top: 50%; right: 35px; transform: translateY(-50%); width: 426px; margin: 0; }
+  .home-portrait { display: block; width: 100%; }
+  .portrait-ink-color { flood-color: #d8e2f4; flood-opacity: .78; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="copy">
+      <div class="mark">JZ<span>.</span></div>
+      <h1>Jon Zhang<span>.</span></h1>
+      <p class="role">GenAI / Full-Stack Engineer</p>
+      <p class="summary">I engineer AI systems that turn complex information into useful decisions.</p>
+      <p class="domain">jonzhang.dev</p>
+    </div>
+    <figure class="portrait">__PORTRAIT__</figure>
+  </main>
+</body>
+</html>
+'@
+
+$tempRoot = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path.TrimEnd('\')
+$work = (New-Item -ItemType Directory -Path (Join-Path $tempRoot ('jon-share-' + [guid]::NewGuid().ToString('N')))).FullName
+$profile = Join-Path $work 'browser'
+$encoderParams = [Drawing.Imaging.EncoderParameters]::new(1)
+$encoderParams.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality, [long]92)
+$jpeg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+$cards = @(
+    @{ Name = 'social-preview'; Height = 630 }
+    @{ Name = 'social-preview-x'; Height = 600 }
+)
+
 try {
-    $graphics.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
-    $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-    $graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-    $graphics.TextRenderingHint = [Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-    $graphics.FillRectangle($gradient, 0, 0, $canvas.Width, $canvas.Height)
-    # Align the layout with the center of both crops.
-    $graphics.TranslateTransform(0, 15)
+    foreach ($card in $cards) {
+        $html = Join-Path $work ($card.Name + '.html')
+        $png = Join-Path $work ($card.Name + '.png')
+        $output = Join-Path $work ($card.Name + '.jpg')
+        $template.Replace('__HEIGHT__', $card.Height).Replace('__PORTRAIT__', $portrait) |
+            Set-Content -LiteralPath $html -Encoding utf8
+        $arguments = @(
+            '--headless'
+            '--disable-gpu'
+            '--hide-scrollbars'
+            '--no-first-run'
+            '--no-default-browser-check'
+            '--force-device-scale-factor=1'
+            "--window-size=1200,$($card.Height)"
+            ('--user-data-dir="{0}"' -f $profile)
+            ('--screenshot="{0}"' -f $png)
+            ('"{0}"' -f ([uri]$html).AbsoluteUri)
+        )
+        $process = Start-Process -FilePath $BrowserPath -ArgumentList $arguments -PassThru -Wait -WindowStyle Hidden
+        if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $png)) {
+            throw "The browser could not render $($card.Name)."
+        }
+        $image = [Drawing.Image]::FromFile($png)
+        try {
+            if ($image.Width -ne 1200 -or $image.Height -ne $card.Height) {
+                throw "Unexpected dimensions for $($card.Name): $($image.Width)x$($image.Height)."
+            }
+            $image.Save($output, $jpeg, $encoderParams)
+        } finally {
+            $image.Dispose()
+        }
+    }
 
-    # Echo the site's time-of-day control with overlapping sunset colors.
-    Add-SkyGlow ([Drawing.Rectangle]::new(450, -360, 1130, 1100)) '#5966AE' 232
-    Add-SkyGlow ([Drawing.Rectangle]::new(537, 124, 1180, 830)) '#E78384' 218
-    Add-SkyGlow ([Drawing.Rectangle]::new(860, 315, 680, 515)) '#FFD5AD' 160
-    $graphics.DrawEllipse($orbitLine, 687, -110, 677, 770)
-    $graphics.DrawEllipse($orbitLine, 721, -78, 610, 704)
-
-    # Frame the unchanged source photo, centering the crop on Jon's face.
-    $photo = [Drawing.Rectangle]::new(772, 75, 340, 450)
-    $diameter = 26
-    $frame.AddArc($photo.Left, $photo.Top, $diameter, $diameter, 180, 90)
-    $frame.AddArc($photo.Right - $diameter, $photo.Top, $diameter, $diameter, 270, 90)
-    $frame.AddArc($photo.Right - $diameter, $photo.Bottom - $diameter, $diameter, $diameter, 0, 90)
-    $frame.AddArc($photo.Left, $photo.Bottom - $diameter, $diameter, $diameter, 90, 90)
-    $frame.CloseFigure()
-    $cropWidth = [int][Math]::Round([Math]::Min($portrait.Width * 0.78, $portrait.Height * $photo.Width / $photo.Height))
-    $cropHeight = [int][Math]::Round($cropWidth * $photo.Height / $photo.Width)
-    $cropLeft = [int][Math]::Floor(($portrait.Width - $cropWidth) / 2)
-    $cropTop = [int][Math]::Floor(($portrait.Height - $cropHeight) * 0.3)
-    $graphics.SetClip($frame)
-    $graphics.DrawImage($portrait, $photo, $cropLeft, $cropTop, $cropWidth, $cropHeight, [Drawing.GraphicsUnit]::Pixel)
-    $graphics.ResetClip()
-    $graphics.DrawPath($border, $frame)
-    $graphics.DrawLine($hairline, 1127, 92, 1127, 505)
-    $graphics.DrawLine($hairline, 789, 540, 1095, 540)
-
-    $graphics.DrawString('JZ', $markFont, $white, 78, 69, $format)
-    $markWidth = $graphics.MeasureString('JZ', $markFont, [Drawing.PointF]::Empty, $format).Width
-    $graphics.DrawString('.', $markFont, $accent, 78 + $markWidth, 69, $format)
-    $graphics.DrawString('ENGINEERING PORTFOLIO', $labelFont, $muted, 164, 88, $format)
-    $graphics.DrawLine($hairline, 80, 132, 638, 132)
-
-    $graphics.DrawString('Jon Zhang', $nameFont, $white, 75, 189, $format)
-    $nameWidth = $graphics.MeasureString('Jon Zhang', $nameFont, [Drawing.PointF]::Empty, $format).Width
-    $graphics.DrawString('.', $nameFont, $accent, 75 + $nameWidth, 189, $format)
-    $graphics.DrawString('GenAI / Full-Stack Engineer', $roleFont, $white, 80, 310, $format)
-    $graphics.DrawString('From system design to production.', $taglineFont, $muted, 81, 368, $format)
-
-    $graphics.DrawLine($hairline, 80, 462, 638, 462)
-    $graphics.DrawString('jonzhang.dev', $domainFont, $accent, 80, 485, $format)
-    $graphics.DrawLine($arrow, 267, 501, 279, 489)
-    $graphics.DrawLine($arrow, 271, 489, 279, 489)
-    $graphics.DrawLine($arrow, 279, 489, 279, 497)
-
-    $jpeg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
-    $canvas.Save((Join-Path $assets 'social-preview.jpg'), $jpeg, $encoderParams)
-    $xCard = $canvas.Clone([Drawing.Rectangle]::new(0, 15, 1200, 600), $canvas.PixelFormat)
-    try {
-        $xCard.Save((Join-Path $assets 'social-preview-x.jpg'), $jpeg, $encoderParams)
-    } finally {
-        $xCard.Dispose()
+    foreach ($card in $cards) {
+        $name = $card.Name + '.jpg'
+        Copy-Item -LiteralPath (Join-Path $work $name) -Destination (Join-Path $assets $name)
     }
 } finally {
     $encoderParams.Dispose()
-    $frame.Dispose()
-    $format.Dispose()
-    $domainFont.Dispose()
-    $taglineFont.Dispose()
-    $roleFont.Dispose()
-    $nameFont.Dispose()
-    $labelFont.Dispose()
-    $markFont.Dispose()
-    $arrow.Dispose()
-    $orbitLine.Dispose()
-    $hairline.Dispose()
-    $border.Dispose()
-    $accent.Dispose()
-    $muted.Dispose()
-    $white.Dispose()
-    $gradient.Dispose()
-    $portrait.Dispose()
-    $graphics.Dispose()
-    $canvas.Dispose()
+    $resolvedWork = (Resolve-Path -LiteralPath $work).Path
+    if ((Split-Path -Parent $resolvedWork) -eq $tempRoot) {
+        Remove-Item -LiteralPath $resolvedWork -Recurse -Force
+    }
 }

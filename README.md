@@ -89,7 +89,7 @@ jon-portfolio/
 │   │   ├── favicon.svg       # JZ. site mark
 │   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
 │   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
-│   │   ├── jon-portrait.png  # Social preview source photo
+│   │   ├── jon-portrait.png  # Original portrait photo
 │   │   └── logos/            # Company and university assets
 │   ├── app.js                # Language, time theme, and preview animations
 │   ├── contact/index.html    # Meeting and contact directory
