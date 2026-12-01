@@ -56,10 +56,36 @@
 
         <details class="project-entry reveal" id="afterglow">
           <summary>
-            <span class="project-preview afterglow-preview" aria-label="AI-assisted sunset forecast preview for Afterglow"><span class="project-preview-bar"><i></i><i></i><i></i><b>AFTERGLOW / AI SKY FORECAST</b></span><span class="afterglow-sky-cycle" aria-hidden="true"></span><span class="afterglow-sun"></span><span class="afterglow-horizon"></span><span class="afterglow-score"><small>VIBRANCY</small><strong>87</strong><em>high confidence</em></span><span class="afterglow-window"><small>BEST VIEWING WINDOW</small><strong>7:42 — 8:10 PM</strong><em>✦ AI SKY READING READY</em></span><span class="afterglow-palette"><i></i><i></i><i></i><i></i><i></i></span></span>
-            <span class="project-teaser"><span class="project-meta"><span>AI / WEATHER EXPERIENCE</span><span>02</span></span><strong class="project-name">Afterglow</strong><span class="project-description">AI-assisted sunset forecasting with live weather, solar geometry, predicted palettes, vibrancy scores, and ideal viewing windows.</span><span class="tag-row"><span>OpenAI</span><span>Open-Meteo</span><span>Bilingual</span></span><span class="project-open">Explore project <b aria-hidden="true">+</b></span></span>
+            <span class="project-preview afterglow-preview" aria-label="Sunset forecast preview for afterglow."><span class="project-preview-bar"><i></i><i></i><i></i><b>afterglow. / SUNSET FORECAST</b></span><span class="afterglow-sky-cycle" aria-hidden="true"></span><span class="afterglow-sun"></span><span class="afterglow-horizon"></span><span class="afterglow-score"><small>VIBRANCY</small><strong>87</strong><em>high confidence</em></span><span class="afterglow-window"><small>BEST VIEWING WINDOW</small><strong>7:42 — 8:10 PM</strong><em>WEB · IPHONE · MAC</em></span><span class="afterglow-palette"><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="project-teaser"><span class="project-meta"><span>WEATHER / WEB + NATIVE</span><span>02</span></span><strong class="project-name">afterglow.</strong><span class="project-description">Sunset forecasts for web, iPhone, and Mac with seven-evening color outlooks, local viewing windows, and private photo comparisons.</span><span class="tag-row"><span>Next.js</span><span>SwiftUI</span><span>Open-Meteo</span></span><span class="project-open">Explore project <b aria-hidden="true">+</b></span></span>
           </summary>
-          <div class="project-detail"><div class="project-narrative"><p class="mini-label">ABOUT THE PROJECT</p><h4>Forecast the glow. Compare the sky.</h4><p>Afterglow turns live weather and solar geometry into a calm, bilingual sunset forecast. Upload the real sky for a private in-browser color comparison, then optionally ask OpenAI to interpret the photo against the forecast.</p><ul class="project-highlights"><li>Predicts a five-color palette with vibrancy, confidence, and an ideal local viewing window.</li><li>Compares seven upcoming evenings and highlights the strongest forecast.</li><li>Extracts uploaded sky colors privately in the browser for forecast comparison.</li><li>Adds an optional AI color story, atmospheric reading, forecast match, and photography tip.</li></ul></div><div class="project-spec"><dl><div><dt>Focus</dt><dd>AI-assisted sunset forecasting</dd></div><div><dt>Stack</dt><dd>Next.js · FastAPI · OpenAI</dd></div><div><dt>Data</dt><dd>Open-Meteo · solar geometry</dd></div><div><dt>Systems</dt><dd>Site Worker · PostgreSQL · Redis/RQ</dd></div><div><dt>Status</dt><dd><span class="live-dot"></span> Live</dd></div></dl><div class="project-detail-actions"><a class="button button-primary" href="https://afterglow-sky-forecast.perkyaisle4.chatgpt.site/" target="_blank" rel="noreferrer">Visit Afterglow <span>↗</span></a><a class="button button-ghost" href="https://github.com/jonxsong/afterglow" target="_blank" rel="noreferrer">View source <span>↗</span></a></div></div></div>
+          <div class="project-detail">
+            <div class="project-narrative">
+              <p class="mini-label">ABOUT THE PROJECT</p>
+              <h4>Forecast the glow. Compare the sky.</h4>
+              <p>The bilingual web app and native SwiftUI apps for iPhone and Mac share one forecast API and work without sign-in. Pick a city or use your approximate location to see what the evening sky might look like and when to watch.</p>
+              <ul class="project-highlights">
+                <li>Uses live weather and solar geometry to predict five colors, vibrancy, and confidence for each evening and highlight the strongest sunset of the week.</li>
+                <li>Shares a city forecast by link on the web and keeps the same day’s forecast available offline on iPhone and Mac.</li>
+                <li>Compares photo colors locally, using Apple Vision to help mask foreground subjects in the native apps.</li>
+                <li>Offers an optional OpenAI vision reading on the web with a palette interpretation, a forecast comparison, and a photography tip.</li>
+              </ul>
+            </div>
+            <div class="project-spec">
+              <dl>
+                <div><dt>Focus</dt><dd>Sunset color forecasting</dd></div>
+                <div><dt>Stack</dt><dd>Next.js · SwiftUI · OpenAI Vision</dd></div>
+                <div><dt>Data</dt><dd>Open-Meteo · 7Timer backup · solar geometry</dd></div>
+                <div><dt>Systems</dt><dd>Shared Worker API · D1 forecast fallback · self-hosted FastAPI</dd></div>
+                <div><dt>Status</dt><dd><span class="live-dot"></span> Live on web and the U.S. App Store</dd></div>
+              </dl>
+              <div class="project-detail-actions">
+                <a class="button button-primary" href="https://afterglow.jonzhang.dev/" target="_blank" rel="noreferrer">Visit afterglow. <span>↗</span></a>
+                <a class="button button-ghost" href="https://apps.apple.com/us/app/afterglow-sunset-forecast/id6836620328" target="_blank" rel="noreferrer">App Store <span>↗</span></a>
+                <a class="button button-ghost" href="https://github.com/jonxsong/afterglow." target="_blank" rel="noreferrer">View source <span>↗</span></a>
+              </div>
+            </div>
+          </div>
         </details>
 
         <details class="project-entry reveal" id="courtvision">
@@ -126,6 +152,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261130-2"></script>
+    <script src="/app.js?v=20261130-14"></script>
   </body>
 </html>
