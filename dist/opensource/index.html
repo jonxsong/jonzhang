@@ -228,9 +228,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>6 issues in 3 repositories</span>
+            <span>7 issues in 4 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/langchain-ai/langchain/issues/42226" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>langchain-ai/</span><strong>langchain</strong></span> <span class="contribution-number">#42226</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">LangChain batches could exceed their configured concurrency limit when an input selected a non-default backend.</p>
+              <p class="contribution-change">Traced the behavior to how both batch schedulers read configuration and proposed honoring the bound limit while preserving call-time overrides.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/issues/1546" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1546</span></a>
@@ -293,6 +301,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261202-1"></script>
+    <script src="/app.js?v=20261202-2"></script>
   </body>
 </html>
