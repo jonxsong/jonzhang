@@ -49,9 +49,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>1 pull request in 1 repository</span>
+            <span>2 pull requests in 1 repository</span>
           </div>
           <ul class="contribution-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1550" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1550</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Schemars included JSON null in optional enum choices, so the SDK decoded those fields as plain strings.</p>
+              <p class="contribution-change">Normalizes the generated schema before decoding so optional enums keep their string choices and can still be left blank.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1471" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1471</span></a>
@@ -68,17 +76,9 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>18 pull requests in 9 repositories</span>
+            <span>17 pull requests in 8 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1550" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1550</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
-              </div>
-              <p class="contribution-issue">Schemars included JSON null in optional enum choices, so the SDK decoded those fields as plain strings.</p>
-              <p class="contribution-change">Normalizes the generated schema before decoding so optional enums keep their string choices and can still be left blank.</p>
-            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/infiniflow/ragflow/pull/23009" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>infiniflow/</span><strong>ragflow</strong></span> <span class="contribution-number">#23009</span></a>
@@ -242,10 +242,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/issues/1546" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1546</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-01">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-01">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">Generated MCP forms lost the choices for optional enum fields, so clients could show a text box where a dropdown belonged.</p>
-              <p class="contribution-change">Reproduced the issue in the Rust SDK’s schema generator and proposed preserving the choices in PR #1550.</p>
+              <p class="contribution-change">Reproduced the issue in the Rust SDK’s schema generator. PR #1550 restored the choices and kept the field optional.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -301,6 +301,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261202-2"></script>
+    <script src="/app.js?v=20261202-3"></script>
   </body>
 </html>
