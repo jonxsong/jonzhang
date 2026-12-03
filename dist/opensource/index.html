@@ -49,9 +49,25 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>2 pull requests in 1 repository</span>
+            <span>4 pull requests in 2 repositories</span>
           </div>
-          <ul class="contribution-list" role="list">
+          <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3914" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3914</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">A payload type mismatch could send the workflow down its event branch too early.</p>
+              <p class="contribution-change">Checks that both values are arrays before comparing their contents and adds regression coverage on SQLite and PostgreSQL 18.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3912" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3912</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The nightly PostgreSQL check exceeded its write limit after the user lifecycle test added agent registration.</p>
+              <p class="contribution-change">Updates the database limits for the expanded test and verifies them with fresh SQLite and PostgreSQL 18 runs.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/modelcontextprotocol/rust-sdk/pull/1550" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>rust-sdk</strong></span> <span class="contribution-number">#1550</span></a>
@@ -69,6 +85,11 @@
               <p class="contribution-change">Returns an explicit error tied to the request ID when that ID can be safely recovered.</p>
             </li>
           </ul>
+          <button class="button button-ghost contribution-toggle" type="button" aria-controls="merged-pr-list" aria-expanded="false" hidden>
+            <span data-collapsed-label>View more</span>
+            <span data-expanded-label hidden>Show fewer</span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4" /></svg>
+          </button>
         </div>
       </section>
 
@@ -76,7 +97,7 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>21 pull requests in 10 repositories</span>
+            <span>19 pull requests in 9 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
             <li class="contribution">
@@ -89,27 +110,11 @@
             </li>
             <li class="contribution">
               <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3914" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3914</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
-              </div>
-              <p class="contribution-issue">A payload type mismatch could send the workflow down its event branch too early.</p>
-              <p class="contribution-change">Checks that both values are arrays before comparing their contents and adds regression coverage on SQLite and PostgreSQL 18.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/evals/pull/1866" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>evals</strong></span> <span class="contribution-number">#1866</span></a>
                 <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">The Japanese island eval could grade the same answer differently for identical prompts.</p>
               <p class="contribution-change">Adds a versioned dataset that scores each island name once and accepts any recorded prefecture for that name, while preserving the original dataset.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3912" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3912</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
-              </div>
-              <p class="contribution-issue">The nightly PostgreSQL check exceeded its write limit after the user lifecycle test added agent registration.</p>
-              <p class="contribution-change">Updates the database limits for the expanded test and verifies them with fresh SQLite and PostgreSQL 18 runs.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -290,10 +295,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/issues/3913" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3913</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-02">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">An event carrying an object could satisfy an array filter and resume a waiting workflow early.</p>
-              <p class="contribution-change">Reproduced the behavior on SQLite and PostgreSQL 18. PR #3914 proposes the fix.</p>
+              <p class="contribution-change">Reproduced the behavior on SQLite and PostgreSQL 18. PR #3914 fixed the filter so the workflow waits for a matching event.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -373,6 +378,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261202-7"></script>
+    <script src="/app.js?v=20261203-1"></script>
   </body>
 </html>
