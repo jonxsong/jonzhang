@@ -97,9 +97,33 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>19 pull requests in 9 repositories</span>
+            <span>22 pull requests in 12 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/pull/14287" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14287</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Concurrent Astryx builds could mix StyleX rules from different projects.</p>
+              <p class="contribution-change">Gives each PostCSS processor its own caches and tests that concurrent builds emit only their own rules.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/google/langextract/pull/668" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>google/</span><strong>langextract</strong></span> <span class="contribution-number">#668</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">LangExtract could lose valid extractions when a Vertex Gemini batch response contained multiple parts.</p>
+              <p class="contribution-change">Joins answer text in order, skips thought summaries, and tests that batch and realtime parsing yield the same extractions.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/modelcontextprotocol/python-sdk/pull/3970" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>python-sdk</strong></span> <span class="contribution-number">#3970</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The MCP Python client could serve a cached tool list after its context exited with an error.</p>
+              <p class="contribution-change">Clears the client session on every exit so later calls are rejected and the original exception propagates.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/reddit/devvit/pull/303" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>reddit/</span><strong>devvit</strong></span> <span class="contribution-number">#303</span></a>
@@ -265,16 +289,40 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>12 issues in 9 repositories</span>
+            <span>15 issues in 9 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/issues/14286" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14286</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">When PostCSS processed two projects concurrently, each stylesheet could include StyleX rules from the other project.</p>
+              <p class="contribution-change">Traced the mixed output to shared compilation caches. PR #14287 proposes isolating them per processor.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/google/langextract/issues/667" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>google/</span><strong>langextract</strong></span> <span class="contribution-number">#667</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The Vertex Gemini batch reader kept only the first response part, which could truncate a split answer or drop it entirely.</p>
+              <p class="contribution-change">Reproduced both cases with mocked extractions. PR #668 proposes matching the realtime SDK’s text assembly.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/issues/14242" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14242</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The Astryx upgrade command could remove working swipe actions when a row’s new swipe prop was undefined.</p>
+              <p class="contribution-change">Confirmed that both Item and ListItem lost their swipe action after the migration, even though the rewritten code still type-checked.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/modelcontextprotocol/python-sdk/issues/3968" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>python-sdk</strong></span> <span class="contribution-number">#3968</span></a>
                 <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">The MCP Python client could return cached tool listings after an exception closed its connection.</p>
-              <p class="contribution-change">Traced the stale reads to a session reference left behind during cleanup and proposed clearing it on every exit.</p>
+              <p class="contribution-change">Traced the stale reads to a session reference left behind during cleanup. PR #3970 proposes clearing it on every exit.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -378,6 +426,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261203-1"></script>
+    <script src="/app.js?v=20261203-2"></script>
   </body>
 </html>
