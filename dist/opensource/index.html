@@ -76,9 +76,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>20 pull requests in 9 repositories</span>
+            <span>21 pull requests in 10 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/reddit/devvit/pull/303" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>reddit/</span><strong>devvit</strong></span> <span class="contribution-number">#303</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">A stale Devvit connection handle could disconnect a newer connection to the same channel.</p>
+              <p class="contribution-change">Limits each handle to disconnecting its own connection and adds a regression test that verifies message delivery after reconnecting.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3914" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3914</span></a>
@@ -252,9 +260,33 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>9 issues in 6 repositories</span>
+            <span>12 issues in 9 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/modelcontextprotocol/python-sdk/issues/3968" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>modelcontextprotocol/</span><strong>python-sdk</strong></span> <span class="contribution-number">#3968</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The MCP Python client could return cached tool listings after an exception closed its connection.</p>
+              <p class="contribution-change">Traced the stale reads to a session reference left behind during cleanup and proposed clearing it on every exit.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/google/langextract/issues/665" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>google/</span><strong>langextract</strong></span> <span class="contribution-number">#665</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">A failed LangExtract save could erase an existing JSONL export or leave it partially overwritten.</p>
+              <p class="contribution-change">Reproduced both failure modes and proposed writing to a temporary file before replacing the export.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/issues/14240" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14240</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">An Astryx chart axis copied by the CLI failed to render inside the installed Chart component.</p>
+              <p class="contribution-change">Traced the failure to a duplicate React context in the generated files and confirmed that the packaged axis rendered correctly.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/issues/3913" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3913</span></a>
@@ -341,6 +373,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261202-6"></script>
+    <script src="/app.js?v=20261202-7"></script>
   </body>
 </html>
