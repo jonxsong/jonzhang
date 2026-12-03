@@ -76,9 +76,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>19 pull requests in 9 repositories</span>
+            <span>20 pull requests in 9 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3914" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3914</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">A payload type mismatch could send the workflow down its event branch too early.</p>
+              <p class="contribution-change">Checks that both values are arrays before comparing their contents and adds regression coverage on SQLite and PostgreSQL 18.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/evals/pull/1866" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>evals</strong></span> <span class="contribution-number">#1866</span></a>
@@ -244,9 +252,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>8 issues in 5 repositories</span>
+            <span>9 issues in 6 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/issues/3913" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3913</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-02">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">An event carrying an object could satisfy an array filter and resume a waiting workflow early.</p>
+              <p class="contribution-change">Reproduced the behavior on SQLite and PostgreSQL 18. PR #3914 proposes the fix.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/evals/issues/1865" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>evals</strong></span> <span class="contribution-number">#1865</span></a>
@@ -325,6 +341,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261202-5"></script>
+    <script src="/app.js?v=20261202-6"></script>
   </body>
 </html>
