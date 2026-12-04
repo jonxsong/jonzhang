@@ -49,9 +49,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>4 pull requests in 2 repositories</span>
+            <span>5 pull requests in 3 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/pull/14287" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14287</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-04">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Concurrent Astryx builds could mix StyleX rules from different projects.</p>
+              <p class="contribution-change">Gives each PostCSS processor its own caches and tests that concurrent builds emit only their own rules.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/desplega-ai/agent-swarm/pull/3914" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>desplega-ai/</span><strong>agent-swarm</strong></span> <span class="contribution-number">#3914</span></a>
@@ -97,7 +105,7 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>23 pull requests in 13 repositories</span>
+            <span>22 pull requests in 12 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
             <li class="contribution">
@@ -107,14 +115,6 @@
               </div>
               <p class="contribution-issue">Completing a DevTools step synchronously rewrites the entire trace database, even for a 14-byte update.</p>
               <p class="contribution-change">Adds an expected-failure test that detects rewrites of unrelated trace data and checks that the completed result and prior input survive a reload.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/meta/astryx/pull/14287" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14287</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
-              </div>
-              <p class="contribution-issue">Concurrent Astryx builds could mix StyleX rules from different projects.</p>
-              <p class="contribution-change">Gives each PostCSS processor its own caches and tests that concurrent builds emit only their own rules.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -303,10 +303,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/meta/astryx/issues/14286" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14286</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-03">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-03">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">When PostCSS processed two projects concurrently, each stylesheet could include StyleX rules from the other project.</p>
-              <p class="contribution-change">Traced the mixed output to shared compilation caches. PR #14287 proposes isolating them per processor.</p>
+              <p class="contribution-change">Traced the mixed output to shared compilation caches. PR #14287 fixed it by giving each PostCSS processor its own caches.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -434,6 +434,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261204-2"></script>
+    <script src="/app.js?v=20261204-3"></script>
   </body>
 </html>
