@@ -367,7 +367,7 @@ const translationsZh = {
   "01 / SELECTED WORK": "01 / 精选作品",
   "Products I’ve built.": "我构建的产品。",
   "View every project": "查看全部项目",
-  "Open source contributions.": "开源贡献。",
+  "Proof of contribution": "开源贡献实录",
   "Pull requests and bug reports for SDKs, developer tools, and model evaluations. Each entry explains what I found and links to the upstream discussion.": "为 SDK、开发者工具和模型评估提交的拉取请求及缺陷报告。每项都说明我的发现，并附有上游讨论链接。",
   "See open source contributions": "查看开源贡献",
   "Merged Pull Requests": "已合并的拉取请求",
