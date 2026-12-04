@@ -49,9 +49,25 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>5 pull requests in 3 repositories</span>
+            <span>7 pull requests in 4 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openapi/gknowledge/pull/64" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openapi/</span><strong>gknowledge</strong></span> <span class="contribution-number">#64</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-04">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">The Sources pane had no way to stop an ingestion run.</p>
+              <p class="contribution-change">Adds a Cancel button that lets the active source finish and keeps the rest of the queue ready to resume.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openapi/gknowledge/pull/63" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openapi/</span><strong>gknowledge</strong></span> <span class="contribution-number">#63</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-04">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Queued sources were analyzed one at a time, leaving the queue waiting on each model request.</p>
+              <p class="contribution-change">Analyzes sources in parallel while still applying the results in queue order.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/meta/astryx/pull/14287" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14287</span></a>
@@ -105,7 +121,7 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>22 pull requests in 12 repositories</span>
+            <span>20 pull requests in 11 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
             <li class="contribution">
@@ -155,22 +171,6 @@
               </div>
               <p class="contribution-issue">Stop recovery for an earlier ingestion run could overwrite the progress and duration of a retry that had already started.</p>
               <p class="contribution-change">Ties cleanup to the original run and commits the stop and progress update in one transaction.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/openapi/gknowledge/pull/64" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openapi/</span><strong>gknowledge</strong></span> <span class="contribution-number">#64</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-30">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">The Sources pane had no way to stop an ingestion run.</p>
-              <p class="contribution-change">Adds a Cancel button that lets the active source finish and keeps the rest of the queue ready to resume.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/openapi/gknowledge/pull/63" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openapi/</span><strong>gknowledge</strong></span> <span class="contribution-number">#63</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-30">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">Queued sources were analyzed one at a time, leaving the queue waiting on each model request.</p>
-              <p class="contribution-change">Analyzes sources in parallel while still applying the results in queue order.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -434,6 +434,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261204-3"></script>
+    <script src="/app.js?v=20261204-4"></script>
   </body>
 </html>
