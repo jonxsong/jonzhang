@@ -355,7 +355,7 @@ const translationsZh = {
   "JON ZHANG": "张凯淞",
   "ENGINEER · BUILDER": "工程师 · 构建者",
   "GENAI  ·  AGENTIC AI ENGINEER": "生成式 AI  ·  智能体 AI 工程师",
-  "I engineer AI systems that turn complex information into useful decisions.": "我构建 AI 系统，将复杂信息转化为可落地的决策。",
+  "I engineer AI systems that coordinate agents and automate workflows.": "我构建用于协调智能体和自动化工作流的 AI 系统。",
   "I'm a GenAI and Agentic AI engineer. I take AI products, data platforms, and developer infrastructure from system design to production.": "我是一名生成式 AI 与智能体 AI 工程师，负责将 AI 产品、数据平台和开发者基础设施从系统设计推进到生产上线。",
   "Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, where I build multi-agent systems that automate enterprise workflows. Previously, I delivered enterprise AI and data solutions at EIS Group and built machine learning pipelines at Pandio.": "我常驻加利福尼亚州圣何塞，远程担任 Amdocs 的生成式 AI 工程师，构建用于自动化企业工作流的多智能体系统。此前，我在 EIS Group 交付企业级 AI 与数据解决方案，并在 Pandio 开发机器学习管道。",
   "Outside of work, I design and ship my own products. These projects give me the freedom to experiment with new technologies, tackle unfamiliar engineering challenges, and turn ideas into working software. I also report bugs and contribute fixes to open-source SDKs and developer tools.": "工作之外，我会设计并发布自己的产品。这些项目让我能够自由尝试新技术、攻克陌生的工程挑战，并将想法转化为真正可用的软件。我也会为开源 SDK 和开发者工具报告问题并贡献修复。",

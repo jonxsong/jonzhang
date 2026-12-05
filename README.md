@@ -26,7 +26,7 @@
 
 <p align="center">
   A responsive, interactive portfolio for a <strong>GenAI / Agentic AI Engineer</strong><br />
-  engineering AI systems that turn complex information into useful decisions.
+  engineering AI systems that coordinate agents and automate workflows.
 </p>
 
 ---

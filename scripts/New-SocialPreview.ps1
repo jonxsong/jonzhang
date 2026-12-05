@@ -66,7 +66,7 @@ $template = @'
       <div class="mark">JZ<span>.</span></div>
       <h1>Jon Zhang<span>.</span></h1>
       <p class="role">GenAI / Agentic AI Engineer</p>
-      <p class="summary">I engineer AI systems that turn complex information into useful decisions.</p>
+      <p class="summary">I engineer AI systems that coordinate agents and automate workflows.</p>
       <p class="domain">jonzhang.dev</p>
     </div>
     <figure class="portrait">__PORTRAIT__</figure>
