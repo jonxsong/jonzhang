@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
   <title id="title">Jon Zhang portfolio</title>
-  <desc id="desc">A gradient banner for Jon Zhang, GenAI and full-stack engineer.</desc>
+  <desc id="desc">A gradient banner for Jon Zhang, GenAI / Agentic AI Engineer.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#6f76ba"/>
@@ -24,7 +24,7 @@
     <text x="0" y="58" fill="#11141a" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-style="italic" font-weight="600" letter-spacing="-6">JZ</text>
     <circle cx="91" cy="52" r="6" fill="#3367ff"/>
     <text x="0" y="142" fill="#11141a" font-family="Arial, Helvetica, sans-serif" font-size="60" font-weight="600" letter-spacing="-3">Jon Zhang</text>
-    <text x="0" y="184" fill="#202631" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic">GenAI / Full-Stack Engineer</text>
+    <text x="0" y="184" fill="#202631" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-style="italic">GenAI / Agentic AI Engineer</text>
     <text x="0" y="226" fill="#303947" font-family="Arial, Helvetica, sans-serif" font-size="17">Intelligent systems · Scalable applications · Real-world products</text>
   </g>
 

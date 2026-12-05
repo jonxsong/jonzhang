@@ -6,7 +6,7 @@ const translationsZh = {
   "Hi, I’m Jon Zhang": "你好，我是张凯淞",
   "Jon Zhang": "张凯淞",
   "JON ZHANG © 2026": "张凯淞 © 2026",
-  "GenAI / Full-Stack Engineer.": "生成式 AI / 全栈工程师。",
+  "GenAI / Agentic AI Engineer.": "生成式 AI / 智能体 AI 工程师。",
   "Driven by": "致力于",
   "building intelligent systems,": "构建智能系统，",
   "engineering scalable applications, and": "开发可扩展应用，并",
@@ -83,7 +83,6 @@ const translationsZh = {
   "Edge intelligence": "边缘智能",
   "AI / MARKET INTELLIGENCE": "AI / 市场情报",
   "A personalized intelligence workspace that turns fragmented market signals into clear, evidence-backed decisions.": "一个个性化情报工作台，将碎片化市场信号转化为清晰、有证据支撑的决策。",
-  "Full-stack": "全栈",
   "Product design": "产品设计",
   "Explore project": "探索项目",
   "ABOUT THE PROJECT": "项目简介",
@@ -137,7 +136,7 @@ const translationsZh = {
   "GAMES": "比赛",
   "SHOTS": "投篮",
   "AI / SPORTS INTELLIGENCE": "AI / 体育智能",
-  "A full-stack NBA intelligence platform with real player stats, live games, interactive comparisons, shot-chart exploration, and Ask CV—an OpenAI-powered research assistant.": "一个全栈 NBA 智能平台，汇集真实球员数据、实时比赛、交互式对比、投篮图探索，以及由 OpenAI 驱动的研究助手 Ask CV。",
+  "An NBA intelligence platform with real player stats, live games, interactive comparisons, shot-chart exploration, and Ask CV, an agentic research assistant powered by OpenAI.": "一个 NBA 智能平台，汇集真实球员数据、实时比赛、交互式对比、投篮图探索，以及由 OpenAI 驱动的智能体研究助手 Ask CV。",
   "See the game. Ask the data.": "看懂比赛，向数据提问。",
   "CourtVision brings real NBA data, visual exploration, and grounded AI research into one connected experience. Ask CV answers questions through bounded, read-only tools over NBA Stats and BALLDONTLIE, with citations to the underlying CourtVision sources.": "CourtVision 将真实 NBA 数据、可视化探索与有依据的 AI 研究整合为一体。Ask CV 通过受限的只读工具访问 NBA Stats 与 BALLDONTLIE，并引用 CourtVision 的底层数据来源来回答问题。",
   "Surfaces real player statistics, active rosters, live games, and league leaders.": "呈现真实球员统计、现役阵容、实时比赛与联盟榜单。",
@@ -341,7 +340,6 @@ const translationsZh = {
   "BACK TO TOP ↑": "返回顶部 ↑",
   "Photos, moments, and the life beyond the build.": "照片、瞬间，以及构建之外的生活。",
   "Connect and follow along on Facebook.": "在 Facebook 上保持联系。",
-  "GenAI Engineer · Full-Stack Builder": "生成式 AI 工程师 · 全栈构建者",
   "Projects, experiments, and code in progress.": "项目、实验，以及持续迭代中的代码。",
   "Experience, education, and technical work.": "工作经历、教育背景与技术项目。",
   "VIEW PROFILE ↗": "查看主页 ↗",
@@ -356,9 +354,9 @@ const translationsZh = {
   "CONTACT": "联系",
   "JON ZHANG": "张凯淞",
   "ENGINEER · BUILDER": "工程师 · 构建者",
-  "GENAI ENGINEER · FULL-STACK BUILDER": "生成式 AI 工程师 · 全栈构建者",
+  "GENAI  ·  AGENTIC AI ENGINEER": "生成式 AI  ·  智能体 AI 工程师",
   "I engineer AI systems that turn complex information into useful decisions.": "我构建 AI 系统，将复杂信息转化为可落地的决策。",
-  "I'm a GenAI and full-stack engineer working across applied AI, data platforms, and developer infrastructure. I enjoy taking ideas from system design to production, developing everything from backend services and data pipelines to interfaces people actually use.": "我是一名生成式 AI 与全栈工程师，工作横跨应用 AI、数据平台和开发者基础设施。我热衷于将想法从系统设计推进到生产落地，构建从后端服务、数据管道到用户真正使用的交互界面的完整系统。",
+  "I'm a GenAI and Agentic AI engineer working across applied AI, data platforms, and developer infrastructure. I enjoy taking ideas from system design to production, developing everything from backend services and data pipelines to interfaces people actually use.": "我是一名生成式 AI 与智能体 AI 工程师，工作横跨应用 AI、数据平台和开发者基础设施。我热衷于将想法从系统设计推进到生产落地，构建从后端服务、数据管道到用户真正使用的交互界面的完整系统。",
   "I'm based in San Jose, California, and currently work remotely as a GenAI Engineer at Amdocs, focusing on agentic AI, multi-agent orchestration, and enterprise workflow automation. My work centers on developing AI-driven systems that coordinate specialized agents to execute complex business processes. Previously, I delivered enterprise AI and data solutions at EIS Group and developed machine learning pipelines at Pandio.": "我目前常驻加利福尼亚州圣何塞，远程担任 Amdocs 的生成式 AI 工程师，专注于智能体 AI、多智能体编排和企业工作流自动化。我的工作核心是开发由 AI 驱动的系统，通过协调专业化智能体来执行复杂的业务流程。此前，我在 EIS Group 交付企业级 AI 与数据解决方案，并在 Pandio 开发机器学习管道。",
   "Outside of work, I design and ship my own products. These projects give me the freedom to experiment with new technologies, tackle unfamiliar engineering challenges, and turn ideas into working software.": "工作之外，我会设计并发布自己的产品。这些项目让我能够自由尝试新技术、攻克陌生的工程挑战，并将想法转化为真正可用的软件。",
   "When I'm away from the keyboard, you'll usually find me on a basketball court, following the NBA, or listening to jazz. I'm a lifelong saxophonist, a seasonal snowboarder, and a gamer who loves getting lost in new worlds.": "离开键盘时，我通常会出现在篮球场上、关注 NBA，或沉浸在爵士乐中。我是一名长期坚持演奏的萨克斯手、雪季出没的单板滑雪爱好者，也是一名热爱沉浸探索新世界的玩家。",
@@ -540,7 +538,7 @@ const translationsZh = {
   "Start a conversation": "开始交流",
   "Let’s talk about": "聊聊接下来",
   "what comes next.": "值得做的事。",
-  "I’m always open to thoughtful conversations about GenAI, full-stack products, data systems, and ambitious engineering work.": "我始终欢迎围绕生成式 AI、全栈产品、数据系统和有雄心的工程工作展开有深度的交流。",
+  "I’m always open to thoughtful conversations about GenAI, Agentic AI, data systems, and ambitious engineering work.": "我始终欢迎围绕生成式 AI、智能体 AI、数据系统和有雄心的工程工作展开有深度的交流。",
   "Connect on LinkedIn": "在 LinkedIn 联系",
   "Ways to connect": "联系方式",
   "Professional experience and updates.": "职业经历与动态。",
@@ -590,7 +588,8 @@ const attributeTranslationsZh = {
   "Living durable workflow preview for Relay": "Relay 动态持久化工作流预览",
   "Living vector search preview for Axion": "Axion 动态向量搜索预览",
   "Living database performance preview for DataCurrent": "DataCurrent 动态数据库性能预览",
-  "Jon Zhang — GenAI and full-stack engineer building intelligent systems and ambitious products.": "张凯淞——构建智能系统与创新产品的生成式 AI 和全栈工程师。"
+  "Jon Zhang is a GenAI and Agentic AI engineer building AI products, data systems, and developer infrastructure.": "张凯淞是一名生成式 AI 与智能体 AI 工程师，构建 AI 产品、数据系统和开发者基础设施。",
+  "Contact Jon Zhang for thoughtful conversations about GenAI, Agentic AI, data systems, and product development.": "欢迎联系张凯淞，交流生成式 AI、智能体 AI、数据系统和产品开发。"
 };
 
 const originalTextNodes = new WeakMap();
@@ -633,7 +632,7 @@ function setLanguage(language, persist = true) {
   currentLanguage = language === "zh" ? "zh" : "en";
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
   const pageTitle = currentLanguage === "zh" ? document.body.dataset.pageTitleZh : document.body.dataset.pageTitleEn;
-  document.title = pageTitle || (currentLanguage === "zh" ? "张凯淞 — 生成式 AI / 全栈工程师" : "Jon Zhang — GenAI / Full-Stack Engineer");
+  document.title = pageTitle || (currentLanguage === "zh" ? "张凯淞 — 生成式 AI / 智能体 AI 工程师" : "Jon Zhang — GenAI / Agentic AI Engineer");
   translatePageText(currentLanguage);
   document.querySelectorAll(".language-option").forEach((button) => {
     const selected = button.dataset.language === currentLanguage;

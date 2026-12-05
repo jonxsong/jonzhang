@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme-hero.svg" alt="Jon Zhang portfolio — GenAI and full-stack engineer" width="100%" />
+  <img src="docs/readme-hero.svg" alt="Jon Zhang portfolio — GenAI / Agentic AI Engineer" width="100%" />
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 <h1 align="center">Jon Zhang — Portfolio</h1>
 
 <p align="center">
-  A responsive, interactive portfolio for a <strong>GenAI / Full-Stack Engineer</strong><br />
+  A responsive, interactive portfolio for a <strong>GenAI / Agentic AI Engineer</strong><br />
   engineering AI systems that turn complex information into useful decisions.
 </p>
 
