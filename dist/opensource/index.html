@@ -49,7 +49,7 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>9 pull requests in 5 repositories</span>
+            <span>10 pull requests in 5 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
             <!-- Keep these three featured PRs first. List the rest by merge date, newest first. -->
@@ -76,6 +76,14 @@
               </div>
               <p class="contribution-issue">Queued sources were analyzed one at a time, leaving the queue waiting on each model request.</p>
               <p class="contribution-change">Analyzes sources in parallel while still applying the results in queue order.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/pull/14414" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14414</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-05">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Astryx build and search could suggest commands that failed when integrations shared a template ID.</p>
+              <p class="contribution-change">Adds the intended package to ambiguous commands and tests that scaffolding copies the recommended template.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -138,17 +146,9 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>22 pull requests in 14 repositories</span>
+            <span>21 pull requests in 13 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/meta/astryx/pull/14414" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14414</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-05">Dec 2026</time></div>
-              </div>
-              <p class="contribution-issue">Astryx build and search could suggest commands that failed when integrations shared a template ID.</p>
-              <p class="contribution-change">Adds the intended package to ambiguous commands and tests that scaffolding copies the recommended template.</p>
-            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/NVIDIA/NemoClaw/pull/15097" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>NVIDIA/</span><strong>NemoClaw</strong></span> <span class="contribution-number">#15097</span></a>
@@ -336,10 +336,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/meta/astryx/issues/14413" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14413</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-05">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-05">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">When two Astryx integrations shared a page ID, following the generated scaffold command produced an ambiguity error.</p>
-              <p class="contribution-change">Traced the failure to a missing package selector. PR #14414 proposes supplying it when needed.</p>
+              <p class="contribution-change">Traced the failure to a missing package selector. PR #14414 fixed it by adding the intended package to ambiguous commands.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -499,6 +499,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261205-2"></script>
+    <script src="/app.js?v=20261205-7"></script>
   </body>
 </html>
