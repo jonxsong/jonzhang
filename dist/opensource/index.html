@@ -49,9 +49,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>10 pull requests in 5 repositories</span>
+            <span>11 pull requests in 6 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/pull/6471" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6471</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-05">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">After an MCP reconnect, the Agents SDK could still validate calls against a tool schema from the previous session.</p>
+              <p class="contribution-change">The maintainer credited my reproduction and proposed patch in a merged guide update that explains when to refresh the tool list after reconnecting.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/meta/astryx/pull/14414" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14414</span></a>
@@ -335,10 +343,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6469" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6469</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-05">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-05">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">After reconnecting to an MCP server, the Agents SDK could reject valid tool calls using an outdated schema, even with tool-list caching disabled.</p>
-              <p class="contribution-change">Confirmed the behavior on Windows across four combinations of Agents SDK and MCP versions.</p>
+              <p class="contribution-change">Confirmed the behavior on Windows across four combinations of Agents SDK and MCP versions. The maintainer documented the reconnect workaround in PR #6471.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -506,6 +514,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261205-8"></script>
+    <script src="/app.js?v=20261205-9"></script>
   </body>
 </html>
