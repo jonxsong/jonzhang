@@ -1,0 +1,31 @@
+# Jon Zhang
+
+> I engineer AI systems that orchestrate agents and automate workflows.
+
+Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, where I build multi-agent systems that automate enterprise workflows. Previously, I delivered enterprise AI and data solutions at EIS Group and shipped machine learning pipelines at Pandio.
+
+## Portfolio
+
+- [Home](https://jonzhang.dev/): About me and selected work.
+- [Work summary](https://jonzhang.dev/#work-summary): My current role and previous work.
+- [Experience](https://jonzhang.dev/experience/): Work experience, technical highlights, and education.
+- [Products I've shipped](https://jonzhang.dev/projects/): Project details and links to the products and their source code.
+- [Proof of contribution](https://jonzhang.dev/opensource/): Open-source pull requests and issue reports.
+
+## Projects
+
+- [Omnigaze](https://omnigaze.jonzhang.dev/): A personalized intelligence workspace that turns fragmented market signals into clear, evidence-backed decisions. [Source](https://github.com/jonxsong/Omnigaze).
+- [afterglow.](https://afterglow.jonzhang.dev/): Sunset forecasts for web, iPhone, and Mac with seven-evening color outlooks, local viewing windows, and private photo comparisons. [App Store](https://apps.apple.com/us/app/afterglow-sunset-forecast/id6836620328) · [Source](https://github.com/jonxsong/afterglow.).
+- [CourtVision](https://courtvision.jonzhang.dev/): An NBA intelligence platform with real player stats, live games, interactive comparisons, shot-chart exploration, and Ask CV, an agentic research assistant powered by OpenAI. [Source](https://github.com/jonxsong/CourtVision).
+- [Orbit](https://orbit.jonzhang.dev/): An iPhone-first, offline-first personal operating system connecting goals, milestones, tasks, habits, and reflections. [Source](https://github.com/jonxsong/orbit).
+- [Affinity](https://affinity.jonzhang.dev/): An open-source, local-first platform that learns from behavioral events, trains modern retrieval models, and explains every ranked recommendation. [Source](https://github.com/jonxsong/Affinity).
+- [Relay](https://relay.jonzhang.dev/): A self-hostable execution engine for immutable AI-agent DAGs, crash-safe workers, bounded retries, observable costs, and replayable events. [Source](https://github.com/jonxsong/Relay).
+- [Axion](https://axion.jonzhang.dev/): A durable vector-search engine built from first principles with native HNSW, RocksDB persistence, REST and gRPC APIs, a typed Python SDK, and an operational console. [Source](https://github.com/jonxsong/Axion).
+- [DataCurrent](https://datacurrent.jonzhang.dev/): Evidence-first performance intelligence for PostgreSQL and Snowflake. [Source](https://github.com/jonxsong/DataCurrent).
+- [Frasi](https://frasi-jazz-studio.perkyaisle4.chatgpt.site/): An account-free jazz studio that turns selected audio into editable sheet music and practice loops. [Source](https://github.com/jonxsong/Frasi).
+
+## Contact
+
+- [Contact page](https://jonzhang.dev/contact/): Ways to connect.
+- [Book a meeting](https://calendar.app.google/avn783Ta5CCPeqHj7).
+- [LinkedIn](https://www.linkedin.com/in/jonxsong/), [GitHub](https://github.com/jonxsong), [Instagram](https://www.instagram.com/jonxsong/), [X](https://x.com/jonxsong), and [Facebook](https://www.facebook.com/jonxsong/).
