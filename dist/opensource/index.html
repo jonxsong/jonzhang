@@ -49,9 +49,25 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>11 pull requests in 6 repositories</span>
+            <span>13 pull requests in 6 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/pull/6512" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6512</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-06">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">After a failed MCP server reconnected, cleanup could close sequential connections in the wrong order and cancel the calling task.</p>
+              <p class="contribution-change">The merged fix closes connections in reverse attempt order. The maintainer credited my reproduction, patch, and regression tests.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/pull/6479" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6479</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-06">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">After a partial rejection, a parent agent could list the same pending child tool approval twice and block the next decision.</p>
+              <p class="contribution-change">The merged fix keeps one pending approval per child tool call. The maintainer credited my original fix and regression tests.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/openai-agents-python/pull/6471" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6471</span></a>
@@ -359,10 +375,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6511" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6511</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-06">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-06">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">The Agents SDK could cancel the calling task during cleanup after successfully reconnecting a failed MCP server.</p>
-              <p class="contribution-change">Reproduced the failure on Windows with two sequentially connected stdio servers, using both the published SDK and upstream main.</p>
+              <p class="contribution-change">Reproduced the failure on Windows with the published SDK and upstream main. PR #6512 fixes the order in which connections close after retrying.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -383,10 +399,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6475" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6475</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-05">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-05">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">Rejecting one tool call in a nested agent run could duplicate the remaining approval and leave the run stuck.</p>
-              <p class="contribution-change">Reproduced the failure in streaming and non-streaming runs, including after restoring saved checkpoints.</p>
+              <p class="contribution-change">Reproduced the failure in both runners and after restoring saved checkpoints. PR #6479 prevents duplicate pending approvals.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -562,6 +578,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261206-3"></script>
+    <script src="/app.js?v=20261207-1"></script>
   </body>
 </html>
