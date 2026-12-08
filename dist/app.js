@@ -410,7 +410,7 @@ const translationsZh = {
   "When two Astryx integrations shared a page ID, following the generated scaffold command produced an ambiguity error.": "两个 Astryx 集成使用相同的页面 ID 时，执行生成的脚手架命令会报出歧义错误。",
   "Traced the failure to a missing package selector. PR #14414 fixed it by adding the intended package to ambiguous commands.": "查明失败原因是命令缺少包选择参数。拉取请求 #14414 为存在歧义的命令指定目标包，修复了此问题。",
   "Temporary Hugging Face metadata failures could interrupt vLLM model preparation before weight downloads began.": "Hugging Face 元数据读取暂时失败时，可能在下载权重前中断 vLLM 模型准备流程。",
-  "Retries transient metadata failures within the existing two-minute deadline while preserving model revision and integrity checks.": "在原有的两分钟时限内重试暂时失败的元数据请求，同时保留模型版本和完整性检查。",
+  "Retries transient metadata failures within the two-minute deadline while preserving model revision and integrity checks. This PR ports my original patch and credits me as a co-author.": "在两分钟时限内重试暂时失败的元数据请求，同时保留模型版本和完整性检查。此拉取请求移植了我的原始补丁，并将我列为共同作者。",
   "RustDesk’s shortcut recorder intercepted Tab and prevented keyboard users from reaching the dialog buttons.": "RustDesk 的快捷键录制器拦截了 Tab 键，导致键盘用户无法将焦点移到对话框按钮。",
   "Lets plain Tab move focus to the dialog buttons and keeps combinations such as Ctrl+Tab available for recording.": "允许单独按下 Tab 将焦点移到对话框按钮，同时保留 Ctrl+Tab 等组合键的录制功能。",
   "On Windows, pressing Tab in the shortcut recorder triggered a validation error and trapped keyboard focus.": "在 Windows 上，按下 Tab 会触发验证错误，键盘焦点也会停留在快捷键录制器内。",
