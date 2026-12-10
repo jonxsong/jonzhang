@@ -393,9 +393,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>25 issues in 14 repositories</span>
+            <span>26 issues in 14 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6624" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6624</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-09">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Repeated cancellation could interrupt resource cleanup in a streamed Agents SDK run, even when the run reported completion.</p>
+              <p class="contribution-change">Confirmed that a provider socket stayed open on both the released SDK and upstream main. The proposed fix lets cleanup finish after cancellation.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/NVIDIA/NemoClaw/issues/15155" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>NVIDIA/</span><strong>NemoClaw</strong></span> <span class="contribution-number">#15155</span></a>
@@ -610,6 +618,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261209-1"></script>
+    <script src="/app.js?v=20261209-2"></script>
   </body>
 </html>
