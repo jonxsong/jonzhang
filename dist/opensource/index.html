@@ -49,9 +49,17 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="merged-prs-title">Merged Pull Requests</h2>
-            <span>16 pull requests in 8 repositories</span>
+            <span>17 pull requests in 8 repositories</span>
           </div>
           <ul class="contribution-list" id="merged-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/pull/6644" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6644</span></a>
+                <div class="contribution-meta"><span class="contribution-status is-merged">Merged</span><time datetime="2026-12-10">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Repeated cancellation could interrupt resource cleanup in a streamed Agents SDK run, even when the run reported completion.</p>
+              <p class="contribution-change">Lets cleanup finish when cancellation is requested again. I co-authored the fix and contributed a regression test.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/microsoft/Huabu/pull/586" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>microsoft/</span><strong>Huabu</strong></span> <span class="contribution-number">#586</span></a>
@@ -399,10 +407,10 @@
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6624" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6624</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-09">Dec 2026</time></div>
+                <div class="contribution-meta"><span class="contribution-status">Done</span><time datetime="2026-12-09">Dec 2026</time></div>
               </div>
               <p class="contribution-issue">Repeated cancellation could interrupt resource cleanup in a streamed Agents SDK run, even when the run reported completion.</p>
-              <p class="contribution-change">Confirmed that a provider socket stayed open on both the released SDK and upstream main. The proposed fix lets cleanup finish after cancellation.</p>
+              <p class="contribution-change">Reproduced a socket leak on both the released SDK and upstream main. The fix merged in PR #6644.</p>
             </li>
             <li class="contribution">
               <div class="contribution-header">
@@ -618,6 +626,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261209-2"></script>
+    <script src="/app.js?v=20261210-1"></script>
   </body>
 </html>
