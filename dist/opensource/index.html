@@ -225,7 +225,7 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>23 pull requests in 15 repositories</span>
+            <span>18 pull requests in 14 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
             <li class="contribution">
@@ -371,46 +371,6 @@
               </div>
               <p class="contribution-issue">A polynomial benchmark had incorrect reference answers for 301 of its 500 cases.</p>
               <p class="contribution-change">Corrects the root-count labels using exact arithmetic and preserves the original dataset version for comparison.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/anthropics/anthropic-sdk-python/pull/2073" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>anthropics/</span><strong>anthropic-sdk-python</strong></span> <span class="contribution-number">#2073</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">A session runner could execute pending tools after reconnecting to a session that had already ended.</p>
-              <p class="contribution-change">Checks for session termination in history before dispatching tools, then closes the stream and exits.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/anthropics/anthropic-sdk-python/pull/2072" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>anthropics/</span><strong>anthropic-sdk-python</strong></span> <span class="contribution-number">#2072</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">One-shot tool iterators could be emptied when the SDK retried a rejected thread request.</p>
-              <p class="contribution-change">Keeps the same tool definitions across recovery attempts in both sync and async clients.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/anthropics/anthropic-sdk-python/pull/2071" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>anthropics/</span><strong>anthropic-sdk-python</strong></span> <span class="contribution-number">#2071</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">Cancelling an async poller could leave acknowledged work running and its trace open.</p>
-              <p class="contribution-change">Lets graceful shutdown finish during cancellation and always closes the work span.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/anthropics/anthropic-sdk-python/pull/2070" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>anthropics/</span><strong>anthropic-sdk-python</strong></span> <span class="contribution-number">#2070</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">Queued messages could push a tool result out of order and make the next API request invalid.</p>
-              <p class="contribution-change">Places each tool result immediately after the model reply that requested it.</p>
-            </li>
-            <li class="contribution">
-              <div class="contribution-header">
-                <a class="contribution-link" href="https://github.com/anthropics/anthropic-sdk-python/pull/2069" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>anthropics/</span><strong>anthropic-sdk-python</strong></span> <span class="contribution-number">#2069</span></a>
-                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-11-17">Nov 2026</time></div>
-              </div>
-              <p class="contribution-issue">Reopening an async stream manager reused an already-awaited coroutine and failed.</p>
-              <p class="contribution-change">Opens a fresh stream on each entry and prevents older streams from ending the current turn.</p>
             </li>
           </ul>
           <button class="button button-ghost contribution-toggle" type="button" aria-controls="open-pr-list" aria-expanded="false" hidden>
@@ -658,6 +618,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261213-1"></script>
+    <script src="/app.js?v=20261213-2"></script>
   </body>
 </html>
