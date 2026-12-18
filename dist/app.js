@@ -575,6 +575,8 @@ const translationsZh = {
   "I’m always open to thoughtful conversations about GenAI, Agentic AI, data systems, and ambitious engineering work.": "我始终欢迎围绕生成式 AI、智能体 AI、数据系统和有雄心的工程工作展开有深度的交流。",
   "Connect on LinkedIn": "在 LinkedIn 联系",
   "Ways to connect": "联系方式",
+  "Email": "电子邮件",
+  "Work inquiries and collaborations.": "工作咨询与合作。",
   "Professional experience and updates.": "职业经历与动态。",
   "Projects, architecture, and source code.": "项目、架构与源代码。",
   "Résumé": "简历",
