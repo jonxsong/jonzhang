@@ -265,9 +265,25 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="open-prs-title">Open pull requests</h2>
-            <span>14 pull requests in 11 repositories</span>
+            <span>16 pull requests in 13 repositories</span>
           </div>
           <ul class="contribution-list" id="open-pr-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/pull/15090" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#15090</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-17">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Astryx’s Banner migration could alter a local component and leave a deprecated prop on an aliased Core Banner.</p>
+              <p class="contribution-change">Resolves the import binding at each JSX site to migrate the Core Banner prop and preserve local components.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/microsoft/Huabu/pull/681" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>microsoft/</span><strong>Huabu</strong></span> <span class="contribution-number">#681</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-17">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Editable Frame titles on Huabu’s Canvas could shrink to just a few pixels when zooming out.</p>
+              <p class="contribution-change">Keeps titles readable at low zoom and adjusts their spacing so they stay clear of Frame contents.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/awslabs/mcp/pull/5254" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>awslabs/</span><strong>mcp</strong></span> <span class="contribution-number">#5254</span></a>
@@ -393,9 +409,25 @@
         <div class="contribution-group reveal">
           <div class="contribution-group-heading">
             <h2 id="issues-found-title">Issues Found</h2>
-            <span>27 issues in 14 repositories</span>
+            <span>29 issues in 14 repositories</span>
           </div>
           <ul class="contribution-list" id="issues-found-list" role="list">
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/openai/openai-agents-python/issues/6805" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>openai/</span><strong>openai-agents-python</strong></span> <span class="contribution-number">#6805</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-17">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">An Agents SDK model-input filter could change stored structured tool output, causing later runs to replay the filtered result.</p>
+              <p class="contribution-change">Confirmed the behavior in both replay modes. Proposed copying structured output before it reaches the model-input filter.</p>
+            </li>
+            <li class="contribution">
+              <div class="contribution-header">
+                <a class="contribution-link" href="https://github.com/meta/astryx/issues/15088" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#15088</span></a>
+                <div class="contribution-meta"><span class="contribution-status">Open</span><time datetime="2026-12-17">Dec 2026</time></div>
+              </div>
+              <p class="contribution-issue">Astryx’s Banner migration could alter a local component and leave a deprecated prop on an aliased Core Banner.</p>
+              <p class="contribution-change">Reproduced the problem in the published CLI and on upstream main. PR #15090 proposes resolving the component at each JSX usage.</p>
+            </li>
             <li class="contribution">
               <div class="contribution-header">
                 <a class="contribution-link" href="https://github.com/meta/astryx/issues/14843" target="_blank" rel="noreferrer"><span class="contribution-repo"><span>meta/</span><strong>astryx</strong></span> <span class="contribution-number">#14843</span></a>
@@ -626,6 +658,6 @@
       <footer class="site-footer reveal"><div><strong>JON ZHANG</strong><span>GENAI × ENGINEERING × PRODUCT</span></div><nav aria-label="Footer navigation"><a href="/experience/">Experience</a><a href="/projects/">Projects</a><a href="/opensource/">Open Source</a><a href="/contact/">Contact</a></nav><span>© 2026</span></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=20261217-1"></script>
+    <script src="/app.js?v=20261217-3"></script>
   </body>
 </html>
