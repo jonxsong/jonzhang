@@ -567,7 +567,6 @@ const translationsZh = {
   "Visit Frasi": "访问 Frasi",
   "PRACTICE STUDIO": "练习室",
   "TENOR SAX · B♭": "次中音萨克斯 · 降 B 调",
-  "GitHub profile": "GitHub 主页",
   "Open source · live": "开源 · 已上线",
   "Start a conversation": "开始交流",
   "Let’s talk about": "聊聊接下来",
