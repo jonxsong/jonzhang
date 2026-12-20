@@ -249,7 +249,7 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 @media (max-width: 480px) { .utility-nav{gap:5px}.icon-button{width:36px;height:36px}.link-preview{top:50px;width:244px;transform-origin:top center}.utility-nav>.preview-link:nth-child(2) .link-preview{right:-164px}.utility-nav>.preview-link:nth-child(3) .link-preview{right:-123px}.utility-nav>.preview-link:nth-child(4) .link-preview{right:-82px}.utility-nav>.preview-link:nth-child(5) .link-preview{right:-41px}.utility-nav>.preview-link:nth-child(6) .link-preview{right:0}.hero-copy{font-size:20px}.project-preview{height:220px}.project-teaser{min-height:220px;padding:20px 18px 16px}.project-name{font-size:34px}.project-detail{padding:20px 18px}.project-detail-actions{flex-direction:column}.project-detail-actions .button{width:100%}.experience-entry summary{grid-template-columns:22px 52px 1fr 28px;gap:9px}.brand-mark{width:50px;height:42px}.experience-main strong{font-size:16px}.experience-facts{grid-template-columns:1fr}.experience-facts>div,.experience-facts>div:nth-child(-n+2){border-top:1px solid var(--line)}.experience-facts>div:first-child{border-top:0}.experience-facts .wide{grid-column:auto}.company-visual{min-height:200px}.roadmap-photo-main{inset:34px 22px 90px 22px}.roadmap-photo-note{width:160px;height:130px;right:12px;bottom:20px}.roadmap-gallery{min-height:360px} }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:0s!important}
 
   /* Project previews are deliberately ambient product demos. Keep them alive
      under reduced-motion, but use their slow, bounded loops instead of adding
@@ -313,7 +313,58 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .home-intro { min-height:650px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr); gap:80px; align-items:center; padding:76px 0 92px; border-bottom:1px solid var(--line); }
 .home-intro-copy { container-type:inline-size; min-width:0; }
 .home-intro-copy h1 { margin:0 0 16px; font-size:clamp(40px,4.7vw,56px); }
-.home-thesis { max-width:680px; margin:0 0 26px; font-size:clamp(19px,2vw,26px); font-size:min(clamp(19px,2vw,26px),4.75cqi); line-height:1.24; letter-spacing:-.03em; font-weight:600; }
+.home-thesis {
+  --signal: #1e46ae;
+  --cycle: 7.5s;
+  max-width: 680px;
+  margin: 0 0 26px;
+  font-size: min(clamp(19px, 2vw, 26px), 4.75cqi);
+  line-height: 1.36;
+  letter-spacing: -.03em;
+  font-weight: 600;
+}
+.night .home-thesis { --signal: #abc6ff; }
+.thesis-result, .thesis-action { white-space: nowrap; }
+.thesis-action { color: var(--signal); font: italic 500 1.15em/1 "Newsreader", serif; letter-spacing: -.025em; }
+.home-thesis:lang(zh-CN) .thesis-action { font: inherit; }
+.agent-flow {
+  width: 3.5em;
+  height: auto;
+  vertical-align: middle;
+  margin-left: .45em;
+  fill: none;
+  color: var(--signal);
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flow-pulse { opacity: 0; stroke-width: 6.5; stroke-dasharray: .001 1.1; }
+.flow-check { stroke-dasharray: 1; }
+
+/* The two phrases light up in sequence as the three signals merge. */
+@media (prefers-reduced-motion: no-preference) {
+  .thesis-action { animation: flow-ink var(--cycle) ease-in-out infinite both; }
+  .thesis-result .thesis-action { animation-delay: 1.25s; }
+  .flow-pulse { animation: flow-travel var(--cycle) ease-in-out infinite; }
+  .flow-output { animation-delay: 1.2s; }
+  .flow-check { animation: flow-finish var(--cycle) ease-in-out infinite; }
+}
+@keyframes flow-ink {
+  0%, 100% { color: var(--ink); }
+  16%, 65% { color: var(--signal); }
+}
+@keyframes flow-travel {
+  0%, 2% { opacity: 0; stroke-dashoffset: 0; }
+  4%, 17% { opacity: 1; }
+  19%, 100% { opacity: 0; stroke-dashoffset: -1; }
+}
+@keyframes flow-finish {
+  0%, 33% { stroke-dashoffset: 1.05; opacity: 0; }
+  34% { opacity: 1; }
+  40%, 87% { stroke-dashoffset: 0; opacity: 1; }
+  97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
 .home-bio { max-width:690px; color:var(--muted); font-size:14px; line-height:1.72; }
 .home-bio p { margin:0; }
 .home-bio p+p { margin-top:12px; }

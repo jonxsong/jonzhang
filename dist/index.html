@@ -47,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=scroll-view-3" />
+    <link rel="stylesheet" href="/styles.css?v=scroll-view-4" />
   </head>
   <body class="home-page" data-page-title-en="Jon Zhang — GenAI / Agentic AI Engineer" data-page-title-zh="张凯淞 — 生成式 AI / 智能体 AI 工程师">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
@@ -82,7 +82,30 @@
         <div class="home-intro-copy">
           <p class="eyebrow">GENAI  ·  AGENTIC AI ENGINEER</p>
           <h1 id="intro-title">Jon Zhang<span class="period">.</span></h1>
-          <p class="home-thesis">I engineer AI systems that orchestrate agents<br /> and automate workflows.</p>
+          <p class="home-thesis">I engineer AI systems that <span class="thesis-action">orchestrate agents</span><br /> <span class="thesis-result">and <span class="thesis-action">automate workflows.</span><svg class="agent-flow" viewBox="0 0 104 32" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="agent-inputs">
+                  <path pathLength="1" d="M5 4 C28 4 26 16 45 16" />
+                  <path pathLength="1" d="M5 16 H45" />
+                  <path pathLength="1" d="M5 28 C28 28 26 16 45 16" />
+                </g>
+                <path id="agent-output" pathLength="1" d="M45 16 H77" />
+              </defs>
+              <g opacity=".5">
+                <use href="#agent-inputs" />
+                <use href="#agent-output" />
+                <circle cx="89" cy="16" r="12" />
+              </g>
+              <g fill="currentColor" stroke="none">
+                <circle cx="5" cy="4" r="3.5" />
+                <circle cx="5" cy="16" r="3.5" />
+                <circle cx="5" cy="28" r="3.5" />
+                <rect x="40" y="11" width="10" height="10" rx="2" transform="rotate(45 45 16)" />
+              </g>
+              <use class="flow-pulse" href="#agent-inputs" />
+              <use class="flow-pulse flow-output" href="#agent-output" />
+              <path class="flow-check" pathLength="1" d="M83.5 16l3.5 3.5 7-7" stroke-width="2.5" />
+            </svg></span></p>
           <div class="home-bio">
             <p id="work-summary">Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, where I build multi-agent systems that automate enterprise workflows. Previously, I delivered enterprise AI and data solutions at EIS Group and shipped machine learning pipelines at Pandio.</p>
             <p>Outside of work, I design and ship my own products. These projects give me the freedom to experiment with new technologies, tackle unfamiliar engineering challenges, and turn ideas into working software. I also report bugs and contribute fixes to open-source SDKs and developer tools.</p>
@@ -231,6 +254,6 @@
       </footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/app.js?v=scroll-view-3"></script>
+    <script src="/app.js?v=scroll-view-4"></script>
   </body>
 </html>
