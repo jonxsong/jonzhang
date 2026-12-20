@@ -42,9 +42,9 @@ The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage 
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
-| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, three featured projects, and links to all projects and open source contributions |
+| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, featured projects, merged contributions, contact links and an [interactive travel map](https://jonzhang.dev/resume/#travel) |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
-| **Atmosphere** | A 24-hour interactive sky with gentle motion in both layouts |
+| **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
 
 ## ◎ Design details
 
@@ -56,6 +56,8 @@ The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage 
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it
+- The travel map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries via [world-atlas](https://github.com/topojson/world-atlas), with local illustrations and approximate locations from [scripts/travel.mjs](scripts/travel.mjs).
+- Contribution logos use GitHub organization avatars and the [Claude SEO plugin logo](https://github.com/AgriciDaniel/claude-seo/blob/main/assets/plugin-logo.png).
 - No application framework or runtime dependencies
 
 ## ⌁ Architecture
@@ -91,14 +93,20 @@ jon-portfolio/
 │   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
 │   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
 │   │   ├── jon-portrait.png  # Original portrait photo
-│   │   └── logos/            # Company and university assets
-│   ├── app.js                # Language, time theme, and preview animations
+│   │   └── logos/            # Company, school, project and contribution logos
+│   ├── app.js                # Language, time controls and preview animations
+│   ├── sky.js                # Shared sky palette, clock and cursor glow
+│   ├── resume/               # Scroll view styles, travel map and illustrations
 │   ├── contact/index.html    # Meeting and contact directory
 │   ├── experience/index.html # Experience route
 │   ├── opensource/index.html # Upstream contributions
 │   ├── projects/index.html   # Project case-card route
 │   ├── index.html            # About, project rotation, and next step
 │   └── styles.css            # Layout and visual system
+├── scripts/
+│   ├── build-resume.mjs      # Generate the scroll view from the portfolio
+│   ├── resume.html           # One-page template
+│   └── travel.mjs            # Destinations and map coordinates
 ├── docs/
 │   └── readme-hero.svg       # Repository artwork
 └── README.md

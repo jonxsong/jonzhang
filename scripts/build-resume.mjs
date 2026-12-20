@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { places } from "./travel.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -92,6 +93,7 @@ const projectEntries = entries(home, /<a class="project-index-card" href="\/proj
     });
   }).join("\n");
 
+const mergedCount = extract(openSource, /id="merged-prs-title">[^<]*<\/h2>\s*<span>([^<]+)<\/span>/, "merged pull request count");
 const mergedList = extract(openSource, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
 const contributions = entries(mergedList, /(<li class="contribution">[\s\S]*?<\/li>)/g, "merged pull requests")
   .slice(0, 3)
@@ -100,15 +102,34 @@ const contributions = entries(mergedList, /(<li class="contribution">[\s\S]*?<\/
 
 const directory = extract(contact, /<section class="contact-directory[^"]*"[^>]*>([\s\S]*?)<\/section>/, "contact directory");
 const email = extract(directory, /href="mailto:([^"]+)"/, "email address");
+const contactIcon = (html) => extract(html, /(<span class="contact-icon"[\s\S]*?<\/span>)/, "contact icon");
+const emailIcon = contactIcon(extract(directory, /href="mailto:[^"]+">([\s\S]*?)<\/a>/, "email link"));
 const contactLinks = entries(directory, /<a\b([^>]*)>([\s\S]*?)<\/a>/g, "contact links")
   .filter(([, attributes]) => !attributes.includes('href="mailto:'))
   .map(([, attributes, html]) => {
-    const icon = extract(html, /(<span class="contact-icon"[\s\S]*?<\/span>)/, "contact icon");
     const label = extract(html, /<strong>([\s\S]*?)<\/strong>/, "contact label");
-    return "<a" + attributes + ">" + icon + "<span>" + label + "</span></a>";
-  }).join("\n");
+    return { label, link: "<a" + attributes + ">" + contactIcon(html) + "<span>" + label + "</span></a>" };
+  })
+  // In scroll view, Facebook precedes X. Keep the other links in directory order.
+  .sort((a, b) => Number(a.label === "X") - Number(b.label === "X"))
+  .map(({ link }) => link)
+  .join("\n");
+
+const placeList = places.map(([name, zh, lat, lon, scene]) => {
+  const mapUrl = `https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lon}#map=8/${lat}/${lon}`;
+  return `<li><a href="${mapUrl}" target="_blank" rel="noreferrer" data-lat="${lat}" data-lon="${lon}">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/resume/scenes.svg#${scene}"/></svg>
+    <span data-zh="${zh}">${name}</span>
+  </a></li>`;
+}).join("\n");
+const placePins = places.map(([name, , lat, lon]) =>
+  `<circle cx="${(lon * 10).toFixed(3)}" cy="${(-lat * 10).toFixed(3)}" r="27"><title>${name}</title></circle>`
+).join("\n");
 
 const sections = {
+  placeList,
+  placePins,
+  placeCount: places.length,
   title: extract(home, /<title>([^<]+)<\/title>/, "homepage title"),
   titleZh: extract(home, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
   headerTools,
@@ -119,7 +140,9 @@ const sections = {
   education,
   projects: projectEntries,
   contributions,
-  email: '<a class="text-link resume-email" href="mailto:' + email + '">' + email + '</a>',
+  mergedCount,
+  emailIcon,
+  email,
   meetingUrl: extract(read("../dist/llms.txt"), /\[Book a meeting\]\((https:\/\/[^)\s]+)\)/, "meeting link"),
   contactLinks,
 };

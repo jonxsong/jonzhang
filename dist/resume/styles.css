@@ -58,7 +58,17 @@
 
 .resume-section { border-top: 1px solid var(--line); padding: 34px 0 40px; }
 .resume-section h2 { margin: 0 0 21px; font-size: 25px; letter-spacing: -.045em; }
-.resume-subheading { margin: 0; color: var(--muted); font: 500 11px "DM Mono", monospace; }
+.resume-subheading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 500 clamp(8px, 2.54vw, 11px) "DM Mono", monospace;
+}
+.resume-subheading h3 { margin: 0; font: inherit; }
+.resume-subheading span { text-align: right; }
 .resume-entry + .resume-entry { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
 .resume-entry summary {
   display: grid;
@@ -127,11 +137,13 @@
 
 .resume-contact-primary { align-items: center; margin-bottom: 12px; }
 .resume-contact-primary .resume-email { font-weight: 700; font-size: 14px; }
-.resume-contact-links { gap: 8px 16px; }
+.resume-contact-primary a { gap: 7px; }
+.resume-contact-primary .text-link:hover .contact-icon { transform: none; }
+.resume-contact-links { gap: 8px 12px; }
 .resume-contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--muted); font-size: 12px; }
 .resume-contact-links a:hover, .resume-contact-links a:focus-visible { color: var(--ink); }
-.resume-contact-links .contact-icon { width: 28px; height: 28px; border-radius: 7px; }
-.resume-contact-links .contact-icon svg { width: 14px; height: 14px; }
+.resume-page .contact-icon { width: 28px; height: 28px; border-radius: 7px; }
+.resume-page .contact-icon svg { width: 14px; height: 14px; }
 .resume-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 34px; border-top: 1px solid var(--line); }
 .resume-footer strong { font-size: 12px; }
 
@@ -159,4 +171,127 @@
     margin-top: 9px;
   }
   .resume-page .sky::after { opacity: .09; }
+}
+
+/* Travel shares the sky behind the résumé. Only the land and grid have a fill. */
+.travel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 21px; }
+.travel-heading h2 { margin: 0; }
+.travel-count { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font: 500 11px "DM Mono", monospace; }
+.travel-count svg, .travel-controls svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#travel [hidden] { display: none; }
+#travel button { border: 0; cursor: pointer; padding: 0; background: none; }
+#travel :is(a, button, .travel-map):focus-visible { outline: 2px solid var(--resume-accent); outline-offset: 2px; }
+.travel-map {
+  --map-blue: #255dd7;
+  --map-land: rgba(255,255,255,.64);
+  --map-stroke: rgba(50,83,130,.35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  min-height: 218px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  scroll-margin-top: 112px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.night .travel-map {
+  --map-blue: #315bc7;
+  --map-land: rgba(186,208,251,.25);
+  --map-stroke: rgba(224,234,255,.48);
+}
+.travel-map.can-pan { cursor: grab; touch-action: pinch-zoom; }
+.travel-map.can-pan:active { cursor: grabbing; }
+.travel-atlas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.travel-atlas use { fill: var(--map-land); stroke: var(--map-stroke); stroke-width: .55; }
+.travel-grid { fill: none; stroke: var(--map-stroke); stroke-dasharray: 1 3; stroke-width: .8; }
+.travel-static-pins { fill: var(--map-blue); }
+.travel-markers { position: absolute; inset: 0; }
+#travel .travel-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  font: 500 11px/1 "DM Mono", monospace;
+  transition: scale .16s ease;
+  transform-origin: 0 0;
+  touch-action: manipulation;
+}
+.travel-pin::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 19px;
+  height: 19px;
+  background: var(--map-blue);
+  border: 1.5px solid rgba(255,255,255,.95);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3.5px rgb(60 119 230 / .17), 0 2px 4px rgb(8 47 122 / .15);
+}
+.travel-pin:empty::before { width: 9px; height: 9px; }
+.travel-pin.is-current::before {
+  width: 12px;
+  height: 12px;
+  background: #ef5a38;
+  box-shadow: 0 0 0 5px rgba(255,120,70,.28), 0 0 0 10px rgba(255,120,70,.14);
+}
+.travel-pin:is(:hover, :focus-visible) { scale: 1.15; z-index: 1; }
+.travel-controls, .travel-caption {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15,29,60,.055);
+}
+.travel-controls { right: 10px; }
+.travel-controls button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; }
+.travel-controls button:not(:disabled):hover { color: var(--resume-accent); }
+#travel .travel-controls button:disabled { opacity: .4; cursor: default; }
+#travel .travel-controls button:last-child { border-left: 1px solid var(--line); border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.travel-caption { left: 10px; min-height: 34px; padding: 6px 11px; max-width: calc(100% - 130px); font-size: 12px; font-weight: 700; }
+.travel-caption:hover { color: var(--resume-accent); }
+.travel-places { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 14px; margin: 14px 0 0; padding: 0; }
+.travel-places a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  height: 100%;
+  padding: 5px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.travel-places svg { flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; }
+.travel-places a:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--resume-accent); background: color-mix(in srgb, var(--resume-accent) 8%, transparent); }
+.travel-places [aria-pressed=true] svg { outline: 2px solid var(--resume-accent); outline-offset: 2px; }
+.travel-more { margin-top: 16px; }
+.travel-more::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); }
+.travel-more[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+
+@media (max-width: 540px) {
+  .travel-places { gap: 4px 8px; }
+  .travel-places a { padding: 5px 2px; gap: 7px; }
+  .travel-places svg { width: 26px; height: 26px; }
+  .travel-controls button { width: 36px; height: 36px; }
+  .travel-caption { max-width: calc(100% - 140px); }
+}
+@media (max-width: 370px) {
+  .travel-places { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #travel .travel-pin { transition: none; }
 }
