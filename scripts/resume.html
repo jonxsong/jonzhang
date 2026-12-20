@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=continuous-1" />
-    <link rel="stylesheet" href="/resume/styles.css?v=6" />
+    <link rel="stylesheet" href="/resume/styles.css?v=7" />
     <script src="/sky.js?v=1"></script>
   </head>
   <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
@@ -81,30 +81,36 @@
           <h2 id="travel-title" data-zh="旅行">Travel</h2>
           <span class="travel-count">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-            <span data-zh="{{placeCount}} 个地点">{{placeCount}} places</span>
+            <span data-zh="已到访 {{countryCount}} 个国家">{{countryCount}} countries visited</span>
           </span>
         </div>
         <div class="travel-map" id="travel-map" role="group" aria-label="Places I’ve visited" data-label-zh="去过的地方">
-          <svg class="travel-atlas" viewBox="-1800 -900 3600 1800" aria-hidden="true">
+          <svg class="travel-atlas" viewBox="-1820 -985 3640 1820" aria-hidden="true">
             <use href="/resume/world.svg#world" />
             <path class="travel-grid" vector-effect="non-scaling-stroke" d="M-1500 -900v1800M-1200 -900v1800M-900 -900v1800M-600 -900v1800M-300 -900v1800M0 -900v1800M300 -900v1800M600 -900v1800M900 -900v1800M1200 -900v1800M1500 -900v1800M-1800 -600h3600M-1800 -300h3600M-1800 0h3600M-1800 300h3600M-1800 600h3600"/>
-            <g class="travel-static-pins">{{placePins}}</g>
           </svg>
-          <div class="travel-markers"></div>
+          <div class="travel-markers">{{placePins}}</div>
           <div class="travel-controls" hidden>
             <button type="button" data-action="in" aria-label="Zoom in" data-label-zh="放大"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
             <button type="button" data-action="out" aria-label="Zoom out" data-label-zh="缩小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
             <button type="button" data-action="world" aria-label="Show world map" data-label-zh="显示世界地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
           </div>
-          <a class="travel-caption" target="_blank" rel="noreferrer" aria-live="polite" hidden></a>
         </div>
-        <ul class="travel-places" id="travel-places" role="list">{{placeList}}</ul>
-        <button type="button" class="travel-more text-link" aria-controls="travel-places" hidden></button>
+        <div class="travel-selection" aria-live="polite" hidden>
+          <a class="travel-caption" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><use /></svg>
+            <span class="travel-name"></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button type="button" class="travel-clear" aria-label="Clear selection" data-label-zh="清除选择">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
       </section>
 
       <footer class="resume-footer"><strong>Jon Zhang</strong><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
     <script src="/app.js?v=continuous-1"></script>
-    <script src="/resume/travel.js?v=1"></script>
+    <script src="/resume/travel.js?v=2"></script>
   </body>
 </html>

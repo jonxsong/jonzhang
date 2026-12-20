@@ -2,100 +2,89 @@
   const travel = document.querySelector("#travel");
   const map = travel.querySelector(".travel-map");
   const atlas = map.querySelector(".travel-atlas");
-  const markers = map.querySelector(".travel-markers");
   const controls = map.querySelector(".travel-controls");
-  const caption = map.querySelector(".travel-caption");
-  const more = travel.querySelector(".travel-more");
+  const detail = travel.querySelector(".travel-selection");
+  const caption = detail.querySelector(".travel-caption");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const chinese = () => document.documentElement.lang.startsWith("zh");
-  const text = (en, zh) => chinese() ? zh : en;
-  const previewSize = 8;
-  const maxZoom = 18;
+  const zoomLevels = [1, 2, 4, 8, 16, 18];
+  const maxZoom = zoomLevels.at(-1);
   const worldWidth = 3640;
   // The SVG uses tenths of degrees, with the equator at y=0.
-  const places = [...travel.querySelectorAll(".travel-places a")].map(link => ({
-    link, name: link.querySelector("span"), x: link.dataset.lon * 10, y: link.dataset.lat * -10
+  const places = [...map.querySelectorAll(".travel-pin")].map(pin => ({
+    pin, x: pin.dataset.lon * 10, y: pin.dataset.lat * -10
   }));
   const world = { x: 0, y: -75, zoom: 1 };
+  // Keep a destination in frame when zooming from the world view with no selection.
+  const distanceToCenter = p => Math.hypot(p.x - world.x, p.y - world.y);
+  const firstCenter = places.reduce((a, b) => distanceToCenter(a) < distanceToCenter(b) ? a : b);
   let view = world;
+  let target = world;
   let selection = null;
-  let group = null;
-  let expanded = false;
   let frame;
   let drag;
 
-  function updateDirectory() {
-    const visible = group || (expanded ? places : places.slice(0, previewSize));
-    for (const place of places) {
-      place.link.parentElement.hidden = !visible.includes(place);
-      place.link.setAttribute("aria-pressed", String(place === selection));
-    }
-    more.hidden = !group && places.length <= previewSize;
-    more.setAttribute("aria-expanded", String(expanded && !group));
-    more.textContent = group ? text("Show all places", "显示所有地点")
-      : expanded ? text("View fewer", "收起")
-      : text(`View all ${places.length} places`, `查看全部 ${places.length} 个地点`);
-    caption.hidden = !selection;
-    if (selection) {
-      caption.href = selection.link.href;
-      caption.textContent = selection.name.textContent + " ↗";
-    }
+  function select(place) {
+    selection = place;
+    for (const { pin } of places) pin.setAttribute("aria-pressed", String(pin === place?.pin));
+    detail.hidden = !place;
+    caption.querySelector(".travel-name").textContent = place ? place.pin.getAttribute("aria-label") : "";
+    if (!place) return;
+    caption.href = place.pin.href;
+    caption.querySelector("use").setAttribute("href", "/resume/scenes.svg#" + place.pin.dataset.scene);
   }
 
-  // Combine nearby locations in screen space. Recompute at each zoom level
-  // so dense groups break into individual pins as the visitor gets closer.
-  function groupsAt(scale) {
-    const groups = places.map(place => ({ x: place.x, y: place.y, items: [place] }));
-    const radius = map.clientWidth < 440 ? 27 : 30;
-    for (;;) {
-      let pair;
-      let nearest = radius;
-      for (let i = 0; i < groups.length; i++) {
-        for (let j = i + 1; j < groups.length; j++) {
-          const a = groups[i], b = groups[j];
-          const distance = Math.hypot(a.x - b.x, a.y - b.y) * scale;
-          if (distance < nearest) {
-            nearest = distance;
-            pair = [i, j];
-          }
+  // Keep a permanent dot for each place. Only move dots that would overlap
+  // in screen space, leaving the underlying coordinates intact for zooming.
+  function positionPins(w, h, scale) {
+    const gap = 11;
+    const edge = 6;
+    const left = controls.offsetLeft - edge;
+    const top = controls.offsetTop - edge;
+    const points = [];
+    for (const { pin, x, y } of places) {
+      const px = (x - view.x) * scale + w / 2;
+      const py = (y - view.y) * scale + h / 2;
+      pin.hidden = px < 0 || px > w || py < 0 || py > h;
+      if (!pin.hidden) points.push({ pin, x: px, y: py });
+    }
+
+    for (let pass = 0; pass < 32; pass++) {
+      let moved = false;
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        for (let j = i + 1; j < points.length; j++) {
+          const b = points[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance >= gap - 0.01) continue;
+          const shift = (gap - distance) / 2;
+          const sx = distance ? dx / distance * shift : shift;
+          const sy = distance ? dy / distance * shift : 0;
+          a.x -= sx;
+          a.y -= sy;
+          b.x += sx;
+          b.y += sy;
+          moved = true;
         }
+        // Keep near-edge dots clear of the crop and the zoom controls.
+        const x = a.x, y = a.y;
+        a.x = Math.max(edge, Math.min(w - edge, x));
+        a.y = Math.max(edge, Math.min(h - edge, y));
+        if (a.x > left && a.y > top) {
+          if (a.x - left < a.y - top) a.x = left;
+          else a.y = top;
+        }
+        if (x !== a.x || y !== a.y) moved = true;
       }
-      if (!pair) return groups;
-      const [i, j] = pair;
-      const a = groups[i], b = groups[j];
-      const weight = b.items.length / (a.items.length + b.items.length);
-      a.x += (b.x - a.x) * weight;
-      a.y += (b.y - a.y) * weight;
-      a.items.push(...b.items);
-      groups.splice(j, 1);
+      if (!moved) break;
+    }
+    for (const { pin, x, y } of points) {
+      pin.style.left = x + "px";
+      pin.style.top = y + "px";
     }
   }
 
-  function drawPins(scale) {
-    const pins = groupsAt(scale).map(({ x, y, items }) => {
-      const active = items.includes(selection);
-      const pin = document.createElement("button");
-      pin.type = "button";
-      pin.className = "travel-pin";
-      pin.classList.toggle("is-current", active);
-      const label = items.map(place => place.name.textContent).join(" · ");
-      pin.title = label;
-      pin.setAttribute("aria-label", items.length === 1 ? label :
-        text(`Explore ${items.length} places`, `查看 ${items.length} 个地点`) + " — " + label);
-      if (items.length > 1 && !active) pin.textContent = items.length;
-      pin.dataset.x = active ? selection.x : x;
-      pin.dataset.y = active ? selection.y : y;
-      pin.addEventListener("click", () => {
-        if (items.length === 1) select(items[0]);
-        else showGroup(items);
-        map.focus({ preventScroll: true });
-      });
-      return pin;
-    });
-    markers.replaceChildren(...pins);
-  }
-
-  function paint(next, regroup = false) {
+  function paint(next) {
     const w = map.clientWidth, h = map.clientHeight;
     const width = worldWidth / next.zoom;
     const scale = w / width;
@@ -105,28 +94,26 @@
     const clamp = (n, max) => Math.min(max, Math.max(-max, n));
     view = { x: clamp(next.x, limitX), y: clamp(next.y + 75, limitY) - 75, zoom: next.zoom };
     atlas.setAttribute("viewBox", [view.x - width / 2, view.y - height / 2, width, height].join(" "));
-    if (regroup) drawPins(scale);
-    for (const pin of markers.children) {
-      const x = (pin.dataset.x - view.x) * scale + w / 2;
-      const y = (pin.dataset.y - view.y) * scale + h / 2;
-      pin.hidden = x < 6 || x > w - 6 || y < 6 || y > h - 6;
-      pin.style.left = x + "px";
-      pin.style.top = y + "px";
-    }
+    positionPins(w, h, scale);
     map.classList.toggle("can-pan", view.zoom > 1);
-    controls.querySelector('[data-action="in"]').disabled = view.zoom >= maxZoom;
-    controls.querySelector('[data-action="out"]').disabled = view.zoom <= 1;
   }
 
-  function goTo(target) {
+  function setTarget(next) {
+    target = next;
+    controls.querySelector('[data-action="in"]').disabled = target.zoom >= maxZoom;
+    controls.querySelector('[data-action="out"]').disabled = target.zoom <= 1;
+  }
+
+  function goTo(next) {
     cancelAnimationFrame(frame);
-    updateDirectory();
-    if (reduceMotion.matches) return paint(target, true);
+    setTarget(next);
+    if (reduceMotion.matches) return paint(target);
     const start = performance.now();
+    // The animation starts from the current frame if a previous zoom was interrupted.
     const from = view;
     function step(now) {
       const t = Math.min(1, (now - start) / 410);
-      if (t >= 1) return paint(target, true);
+      if (t >= 1) return paint(target);
       const ease = t * t * (3 - 2 * t);
       paint({
         x: from.x + (target.x - from.x) * ease,
@@ -138,68 +125,44 @@
     frame = requestAnimationFrame(step);
   }
 
-  function select(place) {
-    selection = place;
-    if (group && !group.includes(place)) group = null;
-    if (!group && places.indexOf(place) >= previewSize) expanded = true;
-    goTo({ x: place.x, y: place.y, zoom: Math.max(8, view.zoom) });
-    revealMap();
-  }
-
-  function revealMap() {
-    if (map.getBoundingClientRect().top < 104) {
-      map.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "instant" : "smooth" });
-    }
-  }
-
-  function showGroup(items) {
-    selection = null;
-    group = items;
-    const xs = items.map(p => p.x), ys = items.map(p => p.y);
-    const w = Math.max(...xs) - Math.min(...xs);
-    const h = Math.max(...ys) - Math.min(...ys);
-    const span = Math.max(w, h * map.clientWidth / map.clientHeight);
-    const zoom = Math.min(maxZoom, Math.max(view.zoom, 2300 / span));
-    goTo({ x: Math.min(...xs) + w / 2, y: Math.min(...ys) + h / 2, zoom });
-  }
-
   function reset() {
-    group = selection = null;
+    select(null);
     goTo(world);
   }
 
-  function zoomBy(factor) {
-    const zoom = Math.min(maxZoom, view.zoom * factor);
-    if (zoom <= 1) return reset();
-    if (factor < 1) group = null;
-    // Keep the northern clusters in view on the first zoom in.
-    goTo({ ...view, y: view.zoom === 1 ? -300 : view.y, zoom });
+  function zoomBy(direction) {
+    // Follow the same steps in both directions, including rapid clicks during a transition.
+    const zoom = direction > 0
+      ? zoomLevels.find(level => level > target.zoom) ?? maxZoom
+      : zoomLevels.findLast(level => level < target.zoom) ?? 1;
+    if (zoom === 1) return reset();
+    const center = selection || (target.zoom === 1 ? firstCenter : target);
+    goTo({ x: center.x, y: center.y, zoom });
   }
 
-  controls.querySelector('[data-action="in"]').onclick = () => zoomBy(2);
-  controls.querySelector('[data-action="out"]').onclick = () => zoomBy(0.5);
+  controls.querySelector('[data-action="in"]').onclick = () => zoomBy(1);
+  controls.querySelector('[data-action="out"]').onclick = () => zoomBy(-1);
   controls.querySelector('[data-action="world"]').onclick = reset;
-  more.addEventListener("click", () => {
-    expanded = group ? true : !expanded;
-    if (group || !expanded) {
-      reset();
-      revealMap();
-    } else updateDirectory();
-  });
+  detail.querySelector(".travel-clear").onclick = () => {
+    selection?.pin.focus({ preventScroll: true });
+    select(null);
+  };
 
   for (const place of places) {
-    const { link } = place;
-    link.setAttribute("role", "button");
-    link.setAttribute("aria-controls", "travel-map");
-    link.addEventListener("click", event => {
+    const { pin } = place;
+    pin.setAttribute("role", "button");
+    pin.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      select(place);
+      select(place === selection ? null : place);
+      if (selection && detail.getBoundingClientRect().bottom > window.innerHeight) {
+        detail.scrollIntoView({ block: "nearest", behavior: reduceMotion.matches ? "instant" : "smooth" });
+      }
     });
-    link.addEventListener("keydown", event => {
+    pin.addEventListener("keydown", event => {
       if (event.key === " ") {
         event.preventDefault();
-        link.click();
+        pin.click();
       }
     });
   }
@@ -214,11 +177,7 @@
   });
   map.addEventListener("pointermove", event => {
     if (!drag || !map.hasPointerCapture(event.pointerId)) return;
-    if (selection || group) {
-      group = selection = null;
-      updateDirectory();
-      drawPins(map.clientWidth * view.zoom / worldWidth);
-    }
+    if (selection) select(null);
     const units = worldWidth / (drag.view.zoom * map.clientWidth);
     paint({
       ...drag.view,
@@ -229,34 +188,35 @@
   map.addEventListener("lostpointercapture", () => {
     if (!drag) return;
     drag = null;
-    paint(view, true);
+    setTarget(view);
   });
   map.addEventListener("keydown", event => {
     if (event.key === "Escape") return reset();
-    if (event.target !== map) return;
-    if (event.key === "+" || event.key === "=") return zoomBy(2);
-    if (event.key === "-") return zoomBy(0.5);
+    if (event.key === "+" || event.key === "=") return zoomBy(1);
+    if (event.key === "-") return zoomBy(-1);
     const step = 400 / view.zoom;
     const delta = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowDown: [0, step], ArrowUp: [0, -step] }[event.key];
     if (!delta || view.zoom <= 1) return;
     event.preventDefault();
+    select(null);
     goTo({ ...view, x: view.x + delta[0], y: view.y + delta[1] });
   });
 
   const labels = [...travel.querySelectorAll("[data-zh]")].map(node => [node, node.textContent]);
   const controlsWithLabels = [...travel.querySelectorAll("[data-label-zh]")].map(node => [node, node.getAttribute("aria-label")]);
   function localize() {
-    for (const [node, en] of labels) node.textContent = text(en, node.dataset.zh);
+    const chinese = document.documentElement.lang.startsWith("zh");
+    for (const [node, en] of labels) node.textContent = chinese ? node.dataset.zh : en;
     for (const [node, en] of controlsWithLabels) {
-      node.setAttribute("aria-label", text(en, node.dataset.labelZh));
+      node.setAttribute("aria-label", chinese ? node.dataset.labelZh : en);
       if (node.tagName === "BUTTON") node.title = node.getAttribute("aria-label");
     }
-    updateDirectory();
-    paint(view, true);
+    select(selection);
   }
   controls.hidden = false;
-  atlas.querySelector(".travel-static-pins").remove();
   localize();
+  paint(world);
+  setTarget(world);
   new MutationObserver(localize).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  new ResizeObserver(() => paint(view, true)).observe(map);
+  new ResizeObserver(() => paint(view)).observe(map);
 })();

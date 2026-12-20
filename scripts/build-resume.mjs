@@ -115,21 +115,19 @@ const contactLinks = entries(directory, /<a\b([^>]*)>([\s\S]*?)<\/a>/g, "contact
   .map(({ link }) => link)
   .join("\n");
 
-const placeList = places.map(([name, zh, lat, lon, scene]) => {
+// Render individual map links so a destination still opens without JavaScript.
+const placePins = places.map(([name, zh, lat, lon, scene]) => {
   const mapUrl = `https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lon}#map=8/${lat}/${lon}`;
-  return `<li><a href="${mapUrl}" target="_blank" rel="noreferrer" data-lat="${lat}" data-lon="${lon}">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/resume/scenes.svg#${scene}"/></svg>
-    <span data-zh="${zh}">${name}</span>
-  </a></li>`;
+  const left = (50 + lon * 100 / 364).toFixed(4);
+  const offset = ((7.5 - lat) * 100 / 364).toFixed(4);
+  return `<a class="travel-pin" aria-label="${name}" data-label-zh="${zh}" data-scene="${scene}"
+    data-lat="${lat}" data-lon="${lon}" href="${mapUrl}" target="_blank" rel="noreferrer"
+    style="left:${left}%;top:calc(50% + ${offset}cqw)"></a>`;
 }).join("\n");
-const placePins = places.map(([name, , lat, lon]) =>
-  `<circle cx="${(lon * 10).toFixed(3)}" cy="${(-lat * 10).toFixed(3)}" r="27"><title>${name}</title></circle>`
-).join("\n");
 
 const sections = {
-  placeList,
   placePins,
-  placeCount: places.length,
+  countryCount: new Set(places.map(([, , , , , country]) => country)).size,
   title: extract(home, /<title>([^<]+)<\/title>/, "homepage title"),
   titleZh: extract(home, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
   headerTools,
