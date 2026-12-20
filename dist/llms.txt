@@ -7,6 +7,7 @@ Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, wh
 ## Portfolio
 
 - [Home](https://jonzhang.dev/): About me and selected work.
+- [Scrollable résumé](https://jonzhang.dev/resume/): Biography, work experience, education, projects, recent contributions, and contact details on one page.
 - [Work summary](https://jonzhang.dev/#work-summary): My current role and previous work.
 - [Experience](https://jonzhang.dev/experience/): Work experience, technical highlights, and education.
 - [Products I've shipped](https://jonzhang.dev/projects/): Project details and links to the products and their source code.

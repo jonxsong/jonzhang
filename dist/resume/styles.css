@@ -1,0 +1,121 @@
+.resume-page {
+  --reading-width: clamp(33rem, 36vw, 44rem);
+  --resume-accent: #254c9e;
+  isolation: isolate;
+}
+
+.resume-page.night { --resume-accent: #a8bbff; }
+.resume-column { width: min(calc(100% - 40px), var(--reading-width)); margin-inline: auto; }
+.resume-page .sky {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--sky-mid) 64%, var(--paper)), color-mix(in srgb, var(--sky-base) 76%, var(--paper)) 70%);
+}
+.resume-page .sky::after { display: none; }
+.resume-page .orb { opacity: .25; }
+
+.resume-atmosphere { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.resume-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--resume-accent) 0.7px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 66%, #000);
+  opacity: .17;
+}
+
+.resume-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(68vw, 770px);
+  aspect-ratio: 1;
+  transform: translate3d(var(--halo-x, 75vw), var(--halo-y, 24vh), 0) translate(-50%, -50%);
+  background: radial-gradient(circle closest-side, var(--orb-two), transparent);
+  opacity: .24;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume-halo { transition: transform .9s cubic-bezier(.15,.61,.38,1); }
+  .resume-page .orb-c { animation: resume-sky-drift 22s ease-in-out infinite alternate; }
+}
+@keyframes resume-sky-drift {
+  to { transform: translate3d(-8vw, 12vh, 0) scale(1.18); }
+}
+
+.resume-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--sky-base) 85%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+}
+.resume-bar-inner { min-height: 64px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; }
+.resume-bar .monogram { font-size: 34px; line-height: 1; }
+.resume-bar .header-tools { gap: 8px; }
+.resume-bar .layout-switch { color: var(--resume-accent); }
+.resume-navigation { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+.resume-navigation a { padding-block: 8px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.resume-navigation a:hover, .resume-navigation a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.resume-page :where(main, section, article)[id] { scroll-margin-top: 110px; }
+
+.resume-intro { padding: clamp(46px, 9vh, 90px) 0 48px; }
+.resume-intro-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(92px, 27%); align-items: end; gap: 24px; margin-bottom: 22px; }
+.resume-intro-copy { grid-column: 1; align-self: center; }
+.resume-intro-copy .eyebrow { color: var(--resume-accent); font-size: 10px; margin-bottom: 12px; }
+.resume-intro-copy h1 { margin: 0 0 14px; font-size: clamp(38px, 4vw, 54px); line-height: 1; letter-spacing: -.065em; }
+.resume-intro-copy .home-thesis { margin: 0; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.4; text-wrap: balance; }
+.resume-intro-copy .home-thesis br { display: none; }
+.resume-intro .home-portrait { width: 100%; max-width: 145px; justify-self: end; order: 0; }
+.resume-intro .home-bio { color: var(--ink); font-size: 14px; line-height: 1.8; }
+
+.resume-section { border-top: 1px solid var(--line); padding: 34px 0 40px; }
+.resume-section h2 { margin: 0 0 21px; font-size: 25px; letter-spacing: -.045em; }
+.resume-subheading { margin: 0; color: var(--muted); font: 500 11px "DM Mono", monospace; }
+.resume-entry + .resume-entry { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 22px; }
+.resume-entry h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+.resume-item-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.resume-employer { display: flex; align-items: center; gap: 12px; }
+.resume-employer .career-logo { width: 36px; height: 36px; padding: 5px; border-radius: 8px; }
+.resume-role { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.resume-job .career-meta { font-size: 9px; letter-spacing: .02em; }
+.resume-job .career-summary, .resume-project > p { margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: normal; }
+.resume-job .career-highlights { margin: 9px 0; color: var(--muted); }
+.resume-job .career-highlights li + li { margin-top: 4px; }
+.resume-job .career-impact { padding: 5px 10px; background: none; border-color: var(--resume-accent); font-size: 12px; }
+.resume-job .career-impact strong { color: var(--resume-accent); }
+
+.resume-education article { display: flex; gap: 18px; align-items: center; padding: 10px 0; }
+.resume-education img { width: min(35%, 142px); max-height: 31px; object-fit: contain; object-position: left center; }
+.resume-page.night .resume-education img { padding: 4px; border-radius: 4px; background: #f7f7f2; }
+.resume-education article div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.resume-education article div span { color: var(--muted); font-size: 12px; }
+
+.resume-project h3 a:hover, .resume-project h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.resume-project .resume-project-type { margin: 5px 0 7px; color: var(--resume-accent); font: 500 9px "DM Mono", monospace; letter-spacing: .06em; }
+.resume-project-links, .resume-contact-primary, .resume-contact-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.resume-project-links { margin-top: 8px; }
+.resume-page .text-link { color: var(--resume-accent); min-height: 30px; }
+.resume-page .text-link:hover, .resume-page .text-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.resume-all-contributions { margin-top: 10px; }
+
+.resume-contact-primary { align-items: center; margin-bottom: 12px; }
+.resume-contact-primary .resume-email { font-weight: 700; font-size: 14px; }
+.resume-contact-links { gap: 8px 16px; }
+.resume-contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--muted); font-size: 12px; }
+.resume-contact-links a:hover, .resume-contact-links a:focus-visible { color: var(--ink); }
+.resume-contact-links .contact-icon { width: 28px; height: 28px; border-radius: 7px; }
+.resume-contact-links .contact-icon svg { width: 14px; height: 14px; }
+.resume-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 34px; border-top: 1px solid var(--line); }
+.resume-footer strong { font-size: 12px; }
+
+@media (max-width: 540px) {
+  .resume-column { width: calc(100% - 32px); }
+  .resume-bar-inner { grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0 3px; }
+  .resume-navigation { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0 8px; }
+  .resume-bar .header-tools { grid-column: 2; grid-row: 1; }
+  .resume-intro-heading { gap: 14px; }
+  .resume-job .resume-item-header { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .resume-job .career-meta { flex-direction: row; flex-wrap: wrap; text-align: left; gap: 4px 9px; }
+  .resume-atmosphere::before { opacity: .09; }
+}

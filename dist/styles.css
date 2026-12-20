@@ -267,6 +267,32 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .primary-nav a:hover,.primary-nav a.active { color:var(--ink); }
 .primary-nav a:hover::after,.primary-nav a.active::after { transform:scaleX(1); }
 .header-tools { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
+.layout-control { position:relative; flex:0 0 auto; }
+.header-tools .time-theme-control { flex:0 0 40px; }
+.header-tools .layout-switch { width:40px; height:40px; }
+.header-tools :where(.time-button,.layout-switch):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.control-tooltip {
+  position:absolute;
+  top:calc(100% + 9px);
+  right:0;
+  z-index:6;
+  width:max-content;
+  max-width:min(210px, calc(100vw - 76px));
+  padding:7px 10px;
+  border-radius:7px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:11px;
+  font-weight:600;
+  line-height:1.4;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .15s ease, visibility .15s ease;
+}
+.header-tools :where(.layout-control,.time-theme-control):focus-within:not([data-tooltip-dismissed]) .control-tooltip { opacity:1; visibility:visible; }
+@media (hover: hover) {
+  .header-tools :where(.layout-control,.time-theme-control):hover:not([data-tooltip-dismissed]) .control-tooltip { opacity:1; visibility:visible; }
+}
 .language-switcher.compact { margin:0; gap:5px; }
 .language-switcher.compact .language-option { font-size:9px; }
 

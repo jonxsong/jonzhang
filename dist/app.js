@@ -346,8 +346,13 @@ const translationsZh = {
   "VIEW GITHUB ↗": "查看 GITHUB ↗",
   "OPEN RÉSUMÉ ↗": "打开简历 ↗",
   "Experience": "工作经历",
+  "Education": "教育背景",
   "Contact": "联系",
   "Open Source": "开源",
+  "Back to top": "返回顶部",
+  "Choose a time to change the sky color.": "选择一天中的时间来切换天空色彩。",
+  "Switch to the scrollable résumé.": "切换到可滚动的简历。",
+  "Switch to the original portfolio.": "切换回原版作品集。",
   "OPEN SOURCE": "开源",
   "EXPERIENCE": "工作经历",
   "PROJECTS": "项目",
@@ -611,6 +616,9 @@ const attributeTranslationsZh = {
   "Quick links": "快捷链接",
   "Time of day": "一天中的时间",
   "Choose time of day": "选择一天中的时间",
+  "Switch to scroll view": "切换到滚动视图",
+  "Switch to classic view": "切换到经典视图",
+  "Résumé sections": "简历章节",
   "Choose portfolio language": "选择作品集语言",
   "Jon Zhang on Instagram": "张凯淞的 Instagram",
   "Jon Zhang on Facebook": "张凯淞的 Facebook",
@@ -790,6 +798,47 @@ timeButton?.addEventListener("click", () => {
 document.addEventListener("click", (event) => {
   if (timeControl && !timeControl.contains(event.target)) timeControl.classList.remove("open");
 });
+
+const tooltipControls = document.querySelectorAll(".header-tools :is(.time-theme-control, .layout-control)");
+tooltipControls.forEach((control) => {
+  const allowTooltip = () => control.removeAttribute("data-tooltip-dismissed");
+  control.addEventListener("pointerleave", allowTooltip);
+  control.addEventListener("focusout", (event) => {
+    if (!control.contains(event.relatedTarget)) allowTooltip();
+  });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  tooltipControls.forEach((control) => {
+    if (control.matches(":hover, :focus-within")) control.setAttribute("data-tooltip-dismissed", "");
+  });
+});
+
+const resumeReturn = document.querySelector("[data-resume-return]");
+if (resumeReturn) {
+  const classicRoutes = new Map([
+    ["#experience", "/experience/"],
+    ["#education", "/experience/"],
+    ["#projects", "/projects/"],
+    ["#open-source", "/opensource/"],
+    ["#contact", "/contact/"],
+  ]);
+  function updateClassicRoute() {
+    resumeReturn.href = classicRoutes.get(location.hash) ?? "/";
+  }
+  updateClassicRoute();
+  window.addEventListener("hashchange", updateClassicRoute);
+}
+
+const resumeHalo = document.querySelector(".resume-halo");
+if (resumeHalo) {
+  const cursorMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  window.addEventListener("pointermove", (event) => {
+    if (!cursorMotion.matches) return;
+    resumeHalo.style.setProperty("--halo-x", event.clientX + "px");
+    resumeHalo.style.setProperty("--halo-y", event.clientY + "px");
+  }, { passive: true });
+}
 
 document.querySelectorAll(".meeting-button").forEach((button) => {
   button.addEventListener("click", () => {
