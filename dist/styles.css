@@ -456,11 +456,15 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 
 .education-strip { display:grid; grid-template-columns:.72fr 1.28fr; gap:70px; padding:76px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .education-list { display:grid; gap:12px; }
-.education-list article { min-height:96px; display:flex; align-items:center; gap:20px; padding:18px 22px; border:1px solid rgba(255,255,255,.58); border-radius:18px; background:rgba(255,255,255,.35); backdrop-filter:blur(14px); }
-.education-list img { width:160px; max-height:38px; object-fit:contain; object-position:left center; }
-.education-list article>div { display:flex; flex-direction:column; gap:5px; }
-.education-list strong { font-size:13px; }
-.education-list span { color:var(--muted); font-size:10px; }
+.school { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px 16px; }
+.school-logo { display:grid; place-items:center; width:56px; height:56px; padding:6px; border:1px solid var(--line); border-radius:13px; background:#fff; }
+.school-logo img { width:100%; height:100%; min-height:0; object-fit:contain; }
+.school-logo:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.school h3 { margin:0; font-size:17px; line-height:1.3; letter-spacing:-.025em; text-wrap:pretty; }
+.school p { margin:5px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+@media (min-width:541px) { .school p span::before { content:"· "; } }
+.school-years { color:var(--muted); font:500 11px "DM Mono",monospace; white-space:nowrap; }
+.education-list article { min-height:96px; padding:18px 22px; border:1px solid rgba(255,255,255,.58); border-radius:18px; background:rgba(255,255,255,.35); backdrop-filter:blur(14px); }
 .next-page { display:flex; justify-content:space-between; align-items:center; padding:62px 0; border-bottom:1px solid var(--line); }
 .next-page p { margin:0; color:var(--blue); font:500 10px "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
 .next-page a { font-size:clamp(20px,2.5vw,30px); line-height:1.1; letter-spacing:-.035em; }
@@ -533,12 +537,21 @@ body.night .contact-icon { background:rgba(255,255,255,.04); }
   .career-meta { text-align:left; }
   .career-card-body { grid-template-columns:1fr; gap:22px; padding:22px 20px 24px; }
   .career-tags { grid-column:1; }
-  .education-list article { align-items:flex-start; flex-direction:column; }
+  .education-list article { padding:16px; }
   .project-stack { padding-top:38px; }
   .project-stack .project-entry>summary,.project-stack .project-entry[open]>summary { grid-template-columns:1fr; }
   .project-stack .project-preview { height:220px; }
   .project-stack .project-detail { padding:24px 20px 28px; }
   .contact-primary-actions { justify-content:flex-start; }
+}
+
+@media (max-width:540px) {
+  .school { grid-template-columns:auto minmax(0,1fr); gap:6px 12px; }
+  .school-logo { grid-row:1 / 3; align-self:start; width:46px; height:46px; padding:5px; border-radius:10px; }
+  .school h3 { font-size:15px; }
+  .school p { font-size:12px; }
+  .school p span { display:block; }
+  .school-years { grid-column:2; font-size:10px; }
 }
 
 @media (max-width:430px) {
@@ -551,6 +564,5 @@ body.night .contact-icon { background:rgba(255,255,255,.04); }
   .project-index-meta { min-height:84px; }
   .career-logo { width:60px; height:50px; }
   .career-brand h2 { font-size:21px; }
-  .education-list img { width:145px; }
   .next-page { align-items:flex-start; flex-direction:column; gap:18px; }
 }

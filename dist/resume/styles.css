@@ -135,11 +135,11 @@
   }
 }
 
-.resume-education article { display: flex; gap: 18px; align-items: center; padding: 10px 0; }
-.resume-education img { width: min(35%, 142px); max-height: 31px; object-fit: contain; object-position: left center; }
-.resume-page.night .resume-education img { padding: 4px; border-radius: 4px; background: #f7f7f2; }
-.resume-education article div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-.resume-education article div span { color: var(--muted); font-size: 12px; }
+.resume-education .school { column-gap: 12px; }
+.resume-education .school + .school { margin-top: 22px; }
+.resume-education .school-logo { width: 46px; height: 46px; padding: 5px; border-radius: 10px; }
+.resume-education .school p { font-size: 12px; }
+.resume-education .school-years { font-size: 10px; }
 
 .resume-project-links, .resume-contact-primary, .resume-contact-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .resume-project-links { margin-top: 8px; }

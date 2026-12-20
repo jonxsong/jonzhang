@@ -33,7 +33,7 @@
 
 ## ✦ The experience
 
-The homepage introduces Jon and shows three animated project previews at a time, rotating through all nine projects. Dedicated pages cover his experience, the full project catalog, upstream open source contributions, and ways to get in touch.
+The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage starts with those same three projects and rotates through all nine. Dedicated pages cover his experience, the full project catalog, upstream open source contributions, and ways to get in touch.
 
 | Chapter | What visitors can explore |
 | --- | --- |
@@ -52,7 +52,7 @@ The homepage introduces Jon and shows three animated project previews at a time,
 - Static routes at `/experience`, `/projects`, `/opensource`, `/contact`, and `/resume`. GitHub Pages builds the résumé from the same portfolio pages.
 - Hash-addressable project cards that open directly from the homepage index
 - Portrait-led editorial layout with compact animated project previews
-- Local company, university, and project logos
+- Local company and project logos, with [Northwestern Wildcats](https://www.sportslogos.net/logos/view/2889/Northwestern-Wildcats-Logo/1981/Primary-Logo) and [UC San Diego Tritons](https://www.sportslogos.net/logos/view/681979422018/UC-San-Diego-Tritons-Logo/2018/Secondary-Logo) artwork via [Chris Creamer’s SportsLogos.Net](https://www.sportslogos.net/)
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it
