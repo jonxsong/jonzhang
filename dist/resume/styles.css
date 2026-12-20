@@ -10,33 +10,12 @@
 .resume-page .sky {
   background: linear-gradient(155deg, color-mix(in srgb, var(--sky-mid) 64%, var(--paper)), color-mix(in srgb, var(--sky-base) 76%, var(--paper)) 70%);
 }
-.resume-page .sky::after { display: none; }
 .resume-page .orb { --strength: .38; }
-
-.resume-atmosphere { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
-.resume-atmosphere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.resume-page .sky::after {
   background-image: radial-gradient(circle, var(--resume-accent) 0.7px, transparent 1px);
   background-size: 26px 26px;
   mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 66%, #000);
   opacity: .17;
-}
-
-.resume-halo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: min(68vw, 770px);
-  aspect-ratio: 1;
-  transform: translate3d(var(--halo-x, 75vw), var(--halo-y, 24vh), 0) translate(-50%, -50%);
-  background: radial-gradient(circle closest-side, var(--orb-two), transparent);
-  opacity: .24;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .resume-halo { transition: transform .9s cubic-bezier(.15,.61,.38,1); }
 }
 
 .resume-bar {
@@ -179,5 +158,5 @@
     gap: 4px 14px;
     margin-top: 9px;
   }
-  .resume-atmosphere::before { opacity: .09; }
+  .resume-page .sky::after { opacity: .09; }
 }

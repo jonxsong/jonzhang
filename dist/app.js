@@ -353,7 +353,7 @@ const translationsZh = {
   "Back to top": "返回顶部",
   "Choose a time to change the sky color.": "选择一天中的时间来切换天空色彩。",
   "Switch to the scrollable résumé.": "切换到可滚动的简历。",
-  "Switch to the original portfolio.": "切换回原版作品集。",
+  "Switch to page view.": "切换到分页视图。",
   "OPEN SOURCE": "开源",
   "EXPERIENCE": "工作经历",
   "PROJECTS": "项目",
@@ -626,7 +626,7 @@ const attributeTranslationsZh = {
   "Time of day": "一天中的时间",
   "Choose time of day": "选择一天中的时间",
   "Switch to scroll view": "切换到滚动视图",
-  "Switch to classic view": "切换到经典视图",
+  "Switch to page view": "切换到分页视图",
   "Résumé sections": "简历章节",
   "Choose portfolio language": "选择作品集语言",
   "Jon Zhang on Instagram": "张凯淞的 Instagram",
@@ -841,13 +841,13 @@ if (resumeReturn) {
   window.addEventListener("hashchange", updateClassicRoute);
 }
 
-const resumeHalo = document.querySelector(".resume-halo");
-if (resumeHalo) {
+const skyHalo = document.querySelector(".sky-halo");
+if (skyHalo) {
   const cursorMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   window.addEventListener("pointermove", (event) => {
-    if (!cursorMotion.matches) return;
-    resumeHalo.style.setProperty("--halo-x", event.clientX + "px");
-    resumeHalo.style.setProperty("--halo-y", event.clientY + "px");
+    if (!cursorMotion.matches || event.pointerType === "touch") return;
+    skyHalo.style.setProperty("--halo-x", event.clientX + "px");
+    skyHalo.style.setProperty("--halo-y", event.clientY + "px");
   }, { passive: true });
 }
 

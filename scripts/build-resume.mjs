@@ -23,9 +23,9 @@ function entries(html, pattern, name) {
 }
 
 const headerTools = extract(home, /(<div class="header-tools">[\s\S]*?)\s*<\/header>/, "header controls")
-  .replace('href="/resume/" aria-label="Switch to scroll view"', 'href="/" data-resume-return aria-label="Switch to classic view"')
+  .replace('href="/resume/" aria-label="Switch to scroll view"', 'href="/" data-resume-return aria-label="Switch to page view"')
   .replace('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h6"/>', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/>')
-  .replace("Switch to the scrollable résumé.", "Switch to the original portfolio.");
+  .replace("Switch to the scrollable résumé.", "Switch to page view.");
 if (!headerTools.includes("data-resume-return")) throw new Error("Résumé build could not set up the return link.");
 
 const introHeading = extract(home, /<div class="home-intro-copy">([\s\S]*?)<div class="home-bio">/, "intro heading");
