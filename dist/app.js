@@ -372,6 +372,7 @@ const translationsZh = {
   "View every project": "查看全部项目",
   "Proof of contribution": "开源贡献实录",
   "Pull requests and bug reports for SDKs, developer tools, and model evaluations. Each entry explains what I found and links to the upstream discussion.": "为 SDK、开发者工具和模型评估提交的拉取请求及缺陷报告。每项都说明我的发现，并附有上游讨论链接。",
+  "See all projects": "查看全部项目",
   "See open source contributions": "查看开源贡献",
   "Merged Pull Requests": "已合并的拉取请求",
   "28 pull requests in 9 repositories": "9 个仓库 · 28 个拉取请求",
@@ -768,8 +769,10 @@ function setSkyTime(hour) {
   root.style.setProperty("--orb-one", mixColor(current.one, next.one, amount));
   root.style.setProperty("--orb-two", mixColor(current.two, next.two, amount));
   root.style.setProperty("--orb-three", mixColor(current.three, next.three, amount));
-  document.body.classList.toggle("night", hour < 6 || hour >= 20);
-  if (portrait) portrait.dataset.lighting = hour < 5 || hour >= 21 ? "night" : "day";
+  const night = hour < 6 || hour >= 20;
+  document.body.classList.toggle("night", night);
+  document.body.classList.toggle("twilight", night && hour >= 2 && hour < 22);
+  if (portrait) portrait.dataset.lighting = night ? "night" : "day";
   const label = formatHour(hour);
   timeOutput.textContent = label;
   timeSlider.setAttribute("aria-valuetext", currentLanguage === "zh" ? `${label}，${describeHour(hour)}` : `${label}, ${describeHour(hour)}`);

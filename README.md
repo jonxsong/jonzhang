@@ -42,9 +42,9 @@ The homepage introduces Jon and shows three animated project previews at a time,
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
-| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with a centered column, in-page navigation, and a cursor-responsive sky |
+| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, three featured projects, and links to all projects and open source contributions |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
-| **Atmosphere** | A 24-hour interactive sky that shifts the page palette from sunrise through night |
+| **Atmosphere** | A 24-hour interactive sky with gentle motion in both layouts |
 
 ## ◎ Design details
 
@@ -52,7 +52,7 @@ The homepage introduces Jon and shows three animated project previews at a time,
 - Static routes at `/experience`, `/projects`, `/opensource`, `/contact`, and `/resume`. GitHub Pages builds the résumé from the same portfolio pages.
 - Hash-addressable project cards that open directly from the homepage index
 - Portrait-led editorial layout with compact animated project previews
-- Local company and university assets
+- Local company, university, and project logos
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it

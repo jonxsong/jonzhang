@@ -4,20 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Jon Zhang is a GenAI and Agentic AI engineer building AI products, data systems, and developer infrastructure." />
-    <meta property="og:title" content="Jon Zhang — Résumé" />
+    <meta property="og:title" content="{{title}}" />
     <meta property="og:url" content="https://jonzhang.dev/resume/" />
     <meta property="og:description" content="I engineer AI systems that orchestrate agents and automate workflows." />
     <meta property="og:image" content="https://jonzhang.dev/assets/social-preview.jpg?v=5" />
-    <title>Jon Zhang — Résumé</title>
+    <title>{{title}}</title>
     <link rel="canonical" href="https://jonzhang.dev/resume/" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=scroll-view-1" />
-    <link rel="stylesheet" href="/resume/styles.css?v=1" />
+    <link rel="stylesheet" href="/styles.css?v=scroll-view-2" />
+    <link rel="stylesheet" href="/resume/styles.css?v=2" />
   </head>
-  <body class="resume-page" data-page-title-en="Jon Zhang — Résumé" data-page-title-zh="张凯淞 — 简历">
+  <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
     <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="grain"></span></div>
     <div class="resume-atmosphere" aria-hidden="true"><span class="resume-halo"></span></div>
 
@@ -53,13 +53,14 @@
       <section class="resume-section" id="projects" aria-labelledby="resume-projects-title">
         <h2 id="resume-projects-title">Projects</h2>
         {{projects}}
+        <a class="text-link resume-see-all" href="/projects/">See all projects <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="resume-section" id="open-source" aria-labelledby="resume-open-source-title">
         <h2 id="resume-open-source-title">Open Source</h2>
         <h3 class="resume-subheading">Merged Pull Requests</h3>
         <ul class="contribution-list" role="list">{{contributions}}</ul>
-        <a class="text-link resume-all-contributions" href="/opensource/">See open source contributions <span aria-hidden="true">↗</span></a>
+        <a class="text-link resume-see-all" href="/opensource/">See open source contributions <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="resume-section" id="contact" aria-labelledby="resume-contact-title">
@@ -73,6 +74,6 @@
 
       <footer class="resume-footer"><strong>Jon Zhang</strong><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
-    <script src="/app.js?v=scroll-view-1"></script>
+    <script src="/app.js?v=scroll-view-2"></script>
   </body>
 </html>

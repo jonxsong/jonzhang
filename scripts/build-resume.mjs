@@ -30,38 +30,66 @@ if (!headerTools.includes("data-resume-return")) throw new Error("Résumé build
 
 const introHeading = extract(home, /<div class="home-intro-copy">([\s\S]*?)<div class="home-bio">/, "intro heading");
 const introBio = extract(home, /(<div class="home-bio">[\s\S]*?<\/div>)/, "intro biography");
-const portrait = extract(home, /(<svg class="home-portrait"[\s\S]*?<\/svg>)/, "ink portrait");
+// Frame the same ink layers around the head and shoulders in the narrow column.
+const portrait = extract(home, /(<svg class="home-portrait"[\s\S]*?<\/svg>)/, "ink portrait")
+  .replace('viewBox="0 0 1086 1448"', 'viewBox="192 18 720 744"');
+
+function resumeEntry({ id, kind, logo, title, subtitle, meta = "", description, body }) {
+  return `<details class="resume-entry resume-${kind}" id="${id}">
+    <summary>
+      ${logo}
+      <h3>${title}</h3>
+      <span class="resume-subtitle">${subtitle}</span>
+      ${meta}
+      <span class="resume-description">${description}</span>
+    </summary>
+    <div class="resume-details">${body}</div>
+  </details>`;
+}
 
 const career = entries(experience, /<article class="career-entry reveal" id="([^"]+)">([\s\S]*?)<\/article>/g, "experience entries")
   .map(([, id, html]) => {
-    const company = extract(html, /<h2>([\s\S]*?)<\/h2>/, id + " company");
-    const role = extract(html, /<\/h2><p>([\s\S]*?)<\/p>/, id + " role");
-    const logo = extract(html, /(<span class="career-logo">[\s\S]*?<\/span>)/, id + " logo");
-    const meta = extract(html, /(<div class="career-meta">[\s\S]*?<\/div>)/, id + " dates and location");
-    const summary = extract(html, /(<p class="career-summary">[\s\S]*?<\/p>)/, id + " summary");
+    const meta = extract(html, /<div class="career-meta">([\s\S]*?)<\/div>/, id + " dates and location");
     const highlights = extract(html, /(<ul class="career-highlights">[\s\S]*?<\/ul>)/, id + " highlights");
     const impact = extract(html, /(<p class="career-impact">[\s\S]*?<\/p>)/, id + " impact");
-    return '<article class="resume-entry resume-job" id="' + id + '">\n' +
-      '<header class="resume-item-header"><div class="resume-employer">' + logo + '<div><h3>' + company +
-      '</h3><p class="resume-role">' + role + '</p></div></div>' + meta + '</header>\n' +
-      summary + '\n' + highlights + '\n' + impact + '\n</article>';
+    return resumeEntry({
+      id,
+      kind: "job",
+      logo: extract(html, /(<span class="career-logo">[\s\S]*?<\/span>)/, id + " logo"),
+      title: extract(html, /<h2>([\s\S]*?)<\/h2>/, id + " company"),
+      subtitle: extract(html, /<\/h2><p>([\s\S]*?)<\/p>/, id + " role"),
+      meta: `<span class="career-meta">${meta}</span>`,
+      description: extract(html, /<p class="career-summary">([\s\S]*?)<\/p>/, id + " summary"),
+      body: highlights + "\n" + impact,
+    });
   }).join("\n");
 
 const education = extract(experience, /<div class="education-list">([\s\S]*?)<\/section>/, "education")
   .replace(/<\/div>\s*$/, "");
 
-const projectEntries = entries(projects, /<details class="project-entry[^"]*" id="([^"]+)">([\s\S]*?)<\/details>/g, "projects")
-  .map(([, id, html]) => {
-    const name = extract(html, /class="project-name">([^<]+)<\/strong>/, id + " name");
-    const description = extract(html, /class="project-description">([\s\S]*?)<\/span>/, id + " description");
-    const type = extract(html, /class="project-meta"><span>([^<]+)<\/span>/, id + " type");
+// Keep the featured projects in sync with the three initially visible homepage cards.
+const projectById = new Map(entries(projects, /<details class="project-entry[^"]*" id="([^"]+)">([\s\S]*?)<\/details>/g, "projects")
+  .map(([, id, html]) => [id, html]));
+const projectEntries = entries(home, /<a class="project-index-card" href="\/projects\/#([^"]+)"/g, "featured projects")
+  .slice(0, 3)
+  .map(([, id]) => {
+    const html = projectById.get(id);
+    if (!html) throw new Error("Missing featured project " + id);
+    const highlights = extract(html, /(<ul class="project-highlights">[\s\S]*?<\/ul>)/, id + " highlights");
+    const facts = extract(html, /<div class="project-spec">\s*(<dl>[\s\S]*?<\/dl>)/, id + " specifications");
     const actions = extract(html, /<div class="project-detail-actions">([\s\S]*?)<\/div>/, id + " links")
       .replace(/class="button button-(?:primary|ghost)"/g, 'class="text-link"');
-    return '<article class="resume-entry resume-project">\n' +
-      '<h3><a href="/projects/#' + id + '">' + name + '</a></h3>\n' +
-      '<p class="resume-project-type">' + type + '</p>\n' +
-      '<p>' + description + '</p>\n' +
-      '<div class="resume-project-links">' + actions + '</div>\n</article>';
+    return resumeEntry({
+      id,
+      kind: "project",
+      logo: extract(html, /(<img class="project-logo"[^>]+>)/, id + " logo"),
+      title: extract(html, /class="project-name"><img [^>]+>([^<]+)<\/strong>/, id + " name"),
+      subtitle: extract(html, /class="project-meta"><span>([^<]+)<\/span>/, id + " type"),
+      description: extract(html, /class="project-description">([\s\S]*?)<\/span>/, id + " description"),
+      body: `${highlights}
+        <div class="project-spec">${facts}</div>
+        <div class="resume-project-links">${actions}</div>`,
+    });
   }).join("\n");
 
 const mergedList = extract(openSource, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
@@ -81,6 +109,8 @@ const contactLinks = entries(directory, /<a\b([^>]*)>([\s\S]*?)<\/a>/g, "contact
   }).join("\n");
 
 const sections = {
+  title: extract(home, /<title>([^<]+)<\/title>/, "homepage title"),
+  titleZh: extract(home, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
   headerTools,
   introHeading,
   portrait,
