@@ -136,7 +136,7 @@
 .resume-see-all { margin-top: 18px; }
 
 .resume-contact-primary { align-items: center; margin-bottom: 12px; }
-.resume-contact-primary .resume-email { font-weight: 700; font-size: 14px; }
+#contact :is(a, button, p) { font-size: 12px; }
 .resume-contact-primary a { gap: 7px; }
 .resume-contact-primary .text-link:hover .contact-icon { transform: none; }
 .resume-email[aria-expanded]::after {
@@ -169,7 +169,6 @@
   border: 0;
   border-radius: 8px;
   color: var(--resume-accent);
-  font-size: 12px;
   font-weight: 600;
   background: transparent;
   cursor: pointer;
@@ -178,13 +177,13 @@
   background: color-mix(in srgb, var(--resume-accent) 9%, transparent);
 }
 #resume-email-actions svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
-#resume-email-actions p { grid-column: 1 / -1; margin: 4px; color: var(--muted); font-size: 12px; text-align: center; }
+#resume-email-actions p { grid-column: 1 / -1; margin: 4px; color: var(--muted); text-align: center; }
 @media (max-width: 470px) {
   #resume-email-actions:not([hidden]) { grid-template-columns: repeat(2, 1fr); }
   #resume-email-actions :is(a, button) { min-height: 42px; }
 }
 .resume-contact-links { gap: 8px 12px; }
-.resume-contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--muted); font-size: 12px; }
+.resume-contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--muted); }
 .resume-contact-links a:hover, .resume-contact-links a:focus-visible { color: var(--ink); }
 .resume-page .contact-icon { width: 28px; height: 28px; border-radius: 7px; }
 .resume-page .contact-icon svg { width: 14px; height: 14px; }
