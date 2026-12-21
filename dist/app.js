@@ -638,7 +638,6 @@ const attributeTranslationsZh = {
   "Jon Zhang on LinkedIn": "张凯淞的 LinkedIn",
   "Jon Zhang on GitHub": "张凯淞的 GitHub",
   "Hand-drawn portrait of Jon Zhang": "张凯淞的手绘肖像",
-  "View Jon Zhang's resume on Overleaf": "在 Overleaf 查看张凯淞的简历",
   "Life milestones": "人生里程碑",
   "Amdocs company image": "Amdocs 公司图片",
   "EIS Group company image": "EIS Group 公司图片",
