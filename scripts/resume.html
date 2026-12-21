@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=continuous-1" />
-    <link rel="stylesheet" href="/resume/styles.css?v=9" />
+    <link rel="stylesheet" href="/resume/styles.css?v=10" />
     <script src="/sky.js?v=1"></script>
   </head>
   <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
@@ -57,6 +57,11 @@
         <a class="text-link resume-see-all" href="/projects/">See all projects <span aria-hidden="true">↗</span></a>
       </section>
 
+      <section class="resume-section" id="tech-stack" aria-labelledby="resume-stack-title">
+        <h2 id="resume-stack-title">Tech Stack</h2>
+        {{techStack}}
+      </section>
+
       <section class="resume-section" id="open-source" aria-labelledby="resume-open-source-title">
         <h2 id="resume-open-source-title">Open Source</h2>
         <div class="resume-subheading">
@@ -65,25 +70,6 @@
         </div>
         <ul class="contribution-list" role="list">{{contributions}}</ul>
         <a class="text-link resume-see-all" href="/opensource/">See open source contributions <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section class="resume-section" id="contact" aria-labelledby="resume-contact-title">
-        <h2 id="resume-contact-title">Contact</h2>
-        <div class="resume-contact-primary">
-          <a class="text-link resume-email" href="mailto:{{email}}">{{emailIcon}}{{email}}</a>
-          <div id="resume-email-actions" hidden>
-            <a href="mailto:{{email}}">Mail app <span aria-hidden="true">↗</span></a>
-            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{email}}" target="_blank" rel="noreferrer">Gmail <span aria-hidden="true">↗</span></a>
-            <a href="https://outlook.live.com/mail/deeplink/compose?to={{email}}" target="_blank" rel="noreferrer">Outlook <span aria-hidden="true">↗</span></a>
-            <button type="button" aria-live="polite">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
-              <span>Copy email</span><span hidden>Copied</span>
-            </button>
-            <p role="status" hidden>Address selected. Copy it manually.</p>
-          </div>
-          <a class="text-link" href="{{meetingUrl}}" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>Book a meeting <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="resume-contact-links">{{contactLinks}}</div>
       </section>
 
       <section class="resume-section" id="travel" aria-labelledby="travel-title">
@@ -118,9 +104,28 @@
         </div>
       </section>
 
+      <section class="resume-section" id="contact" aria-labelledby="resume-contact-title">
+        <h2 id="resume-contact-title">Contact</h2>
+        <div class="resume-contact-primary">
+          <a class="text-link resume-email" href="mailto:{{email}}">{{emailIcon}}{{email}}</a>
+          <div id="resume-email-actions" hidden>
+            <a href="mailto:{{email}}">Mail app <span aria-hidden="true">↗</span></a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{email}}" target="_blank" rel="noreferrer">Gmail <span aria-hidden="true">↗</span></a>
+            <a href="https://outlook.live.com/mail/deeplink/compose?to={{email}}" target="_blank" rel="noreferrer">Outlook <span aria-hidden="true">↗</span></a>
+            <button type="button" aria-live="polite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
+              <span>Copy email</span><span hidden>Copied</span>
+            </button>
+            <p role="status" hidden>Address selected. Copy it manually.</p>
+          </div>
+          <a class="text-link" href="{{meetingUrl}}" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>Book a meeting <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="resume-contact-links">{{contactLinks}}</div>
+      </section>
+
       <footer class="resume-footer"><strong>Jon Zhang</strong><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </main>
-    <script src="/app.js?v=resume-email-1"></script>
+    <script src="/app.js?v=resume-stack-1"></script>
     <script src="/resume/travel.js?v=2"></script>
   </body>
 </html>

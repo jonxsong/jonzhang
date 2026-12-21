@@ -42,7 +42,7 @@ The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage 
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
-| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, featured projects, merged contributions, contact links and an [interactive travel map](https://jonzhang.dev/resume/#travel) |
+| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, featured projects, [tech stack](https://jonzhang.dev/resume/#tech-stack), merged contributions, an [interactive travel map](https://jonzhang.dev/resume/#travel) and contact links |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
 | **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
 
@@ -56,6 +56,7 @@ The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage 
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it
+- The [tech stack icons](dist/resume/tech-stack.svg) come from [my GitHub profile](https://github.com/jonxsong/jonxsong/tree/289651415ad9ecd46c06359081382a51bd9b3feb/assets/tech-stack) and follow the sky theme. See the [icon credits](dist/resume/THIRD-PARTY-NOTICES.txt).
 - The travel map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries via [world-atlas](https://github.com/topojson/world-atlas), with local illustrations and approximate locations from [scripts/travel.mjs](scripts/travel.mjs).
 - Contribution logos use GitHub organization avatars and the [Claude SEO plugin logo](https://github.com/AgriciDaniel/claude-seo/blob/main/assets/plugin-logo.png).
 - No application framework or runtime dependencies
@@ -96,7 +97,7 @@ jon-portfolio/
 │   │   └── logos/            # Company, school, project and contribution logos
 │   ├── app.js                # Language, time controls and preview animations
 │   ├── sky.js                # Shared sky palette, clock and cursor glow
-│   ├── resume/               # Scroll view styles, travel map and illustrations
+│   ├── resume/               # Scroll view styles, tech icons and travel map
 │   ├── contact/index.html    # Meeting and contact directory
 │   ├── experience/index.html # Experience route
 │   ├── opensource/index.html # Upstream contributions

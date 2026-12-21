@@ -93,6 +93,30 @@ const projectEntries = entries(home, /<a class="project-index-card" href="\/proj
     });
   }).join("\n");
 
+// Match the profile README's icon groups. Labels stay selectable and the
+// local SVG symbols follow the time of day selected on the portfolio.
+const stackGroups = [
+  ["Languages", "#679DFF", ["Python", "TypeScript", "SQL", "Go", "Rust"]],
+  ["AI &amp; Agents", "#2DD4BF", ["OpenAI Agents SDK", "Claude Agent SDK", "LangGraph", "MCP", "vLLM"]],
+  ["Frontend", "#54C7F2", ["React", "Next.js", "React Native", "Electron"]],
+  ["Backbone", "#5FD1A1", ["FastAPI", "Gin", "Node.js", "Tokio", "gRPC", "NATS"]],
+  ["Data", "#FF9671", ["PostgreSQL", "Redis", "Snowflake", "Fivetran", "dbt"]],
+  ["Cloud &amp; CI", "#679DFF", ["AWS", "Azure", "Cloudflare", "Docker", "GitHub Actions"]],
+  ["Tests &amp; Evals", "#E5B657", ["Langfuse", "RAGAS", "pytest"]],
+  ["Daily Drivers", "#B49AFF", ["Codex", "Claude", "Cursor"]],
+];
+const sharedMarks = { "React Native": "react", Claude: "claude-agent-sdk" };
+const techStack = stackGroups.map(([category, accent, tools]) => {
+  const badges = tools.map(name => {
+    const icon = sharedMarks[name] ?? name.toLowerCase().replaceAll(".", "").replaceAll(" ", "-");
+    return `<li><svg aria-hidden="true" width="16" height="16"><use href="/resume/tech-stack.svg#${icon}"/></svg>${name}</li>`;
+  });
+  return `<div class="stack-row" style="--stack-accent: ${accent}">
+          <h3>${category}</h3>
+          <ul role="list">${badges.join("\n            ")}</ul>
+        </div>`;
+}).join("\n        ");
+
 const mergedCount = extract(openSource, /id="merged-prs-title">[^<]*<\/h2>\s*<span>([^<]+)<\/span>/, "merged pull request count");
 const mergedList = extract(openSource, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
 const contributions = entries(mergedList, /(<li class="contribution">[\s\S]*?<\/li>)/g, "merged pull requests")
@@ -138,6 +162,7 @@ const sections = {
   experience: career,
   education,
   projects: projectEntries,
+  techStack,
   contributions,
   mergedCount,
   emailIcon,
