@@ -5,7 +5,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 // Read the published pages so résumé edits, project links, and contribution updates
 // appear in both layouts on the same deploy.
-const home = read("../dist/index.html");
+const pageHome = read("../dist/portfolio/index.html");
 const experience = read("../dist/experience/index.html");
 const projects = read("../dist/projects/index.html");
 const openSource = read("../dist/opensource/index.html");
@@ -23,16 +23,20 @@ function entries(html, pattern, name) {
   return matches;
 }
 
-const headerTools = extract(home, /(<div class="header-tools">[\s\S]*?)\s*<\/header>/, "header controls")
-  .replace('href="/resume/" aria-label="Switch to scroll view"', 'href="/" data-resume-return aria-label="Switch to page view"')
+// Share the page view's title, social cards and Person data with the homepage.
+const profileMeta = extract(pageHome, /(<meta name="description"[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>)/, "profile metadata")
+  .replace('property="og:url" content="https://jonzhang.dev/portfolio/"', 'property="og:url" content="https://jonzhang.dev/"');
+
+const headerTools = extract(pageHome, /(<div class="header-tools">[\s\S]*?)\s*<\/header>/, "header controls")
+  .replace('href="/" aria-label="Switch to scroll view"', 'href="/portfolio/" data-resume-return aria-label="Switch to page view"')
   .replace('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h6"/>', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/>')
   .replace("Switch to the scrollable résumé.", "Switch to page view.");
 if (!headerTools.includes("data-resume-return")) throw new Error("Résumé build could not set up the return link.");
 
-const introHeading = extract(home, /<div class="home-intro-copy">([\s\S]*?)<div class="home-bio">/, "intro heading");
-const introBio = extract(home, /(<div class="home-bio">[\s\S]*?<\/div>)/, "intro biography");
+const introHeading = extract(pageHome, /<div class="home-intro-copy">([\s\S]*?)<div class="home-bio">/, "intro heading");
+const introBio = extract(pageHome, /(<div class="home-bio">[\s\S]*?<\/div>)/, "intro biography");
 // Frame the same ink layers around the head and shoulders in the narrow column.
-const portrait = extract(home, /(<svg class="home-portrait"[\s\S]*?<\/svg>)/, "ink portrait")
+const portrait = extract(pageHome, /(<svg class="home-portrait"[\s\S]*?<\/svg>)/, "ink portrait")
   .replace('viewBox="0 0 1086 1448"', 'viewBox="192 18 720 744"');
 
 function resumeEntry({ id, kind, logo, title, subtitle, meta = "", description, body }) {
@@ -68,10 +72,10 @@ const career = entries(experience, /<article class="career-entry reveal" id="([^
 const education = extract(experience, /<div class="education-list">([\s\S]*?)<\/section>/, "education")
   .replace(/<\/div>\s*$/, "");
 
-// Keep the featured projects in sync with the three initially visible homepage cards.
+// Keep the featured projects in sync with the three initially visible page-view cards.
 const projectById = new Map(entries(projects, /<details class="project-entry[^"]*" id="([^"]+)">([\s\S]*?)<\/details>/g, "projects")
   .map(([, id, html]) => [id, html]));
-const projectEntries = entries(home, /<a class="project-index-card" href="\/projects\/#([^"]+)"/g, "featured projects")
+const projectEntries = entries(pageHome, /<a class="project-index-card" href="\/projects\/#([^"]+)"/g, "featured projects")
   .slice(0, 3)
   .map(([, id]) => {
     const html = projectById.get(id);
@@ -151,10 +155,11 @@ const placePins = places.map(([name, zh, lat, lon, scene]) => {
 }).join("\n");
 
 const sections = {
+  profileMeta,
   placePins,
   countryCount: new Set(places.map(([, , , , , country]) => country)).size,
-  title: extract(home, /<title>([^<]+)<\/title>/, "homepage title"),
-  titleZh: extract(home, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
+  title: extract(pageHome, /<title>([^<]+)<\/title>/, "homepage title"),
+  titleZh: extract(pageHome, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
   headerTools,
   introHeading,
   portrait,
@@ -176,6 +181,8 @@ const html = read("./resume.html").replace(/\{\{(\w+)\}\}/g, (_, name) => {
   return sections[name];
 });
 
-const output = new URL("../dist/resume/", import.meta.url);
-mkdirSync(output, { recursive: true });
+// Serve the same static document at the root and at existing /resume/ bookmarks.
+const output = new URL("../dist/", import.meta.url);
+mkdirSync(new URL("resume/", output), { recursive: true });
 writeFileSync(new URL("index.html", output), html);
+writeFileSync(new URL("resume/index.html", output), html);

@@ -33,24 +33,24 @@
 
 ## ✦ The experience
 
-The résumé features **afterglow.**, **Axion**, and **Omnigaze**. The homepage starts with those same three projects and rotates through all nine. Dedicated pages cover his experience, the full project catalog, upstream open source contributions, and ways to get in touch.
+The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze** as featured projects. Switch to page view next to the sky control to browse all nine animated previews and explore individual pages.
 
 | Chapter | What visitors can explore |
 | --- | --- |
-| **Homepage** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
+| **[Homepage](https://jonzhang.dev/)** | Scrollable résumé with expandable roles, featured projects, [tech stack](https://jonzhang.dev/#tech-stack), merged contributions, an [interactive travel map](https://jonzhang.dev/#travel) and contact links |
+| **[Page view](https://jonzhang.dev/portfolio/)** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
 | **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
 | **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
-| **[Scroll view](https://jonzhang.dev/resume/)** | One-page résumé with expandable roles, featured projects, [tech stack](https://jonzhang.dev/resume/#tech-stack), merged contributions, an [interactive travel map](https://jonzhang.dev/resume/#travel) and contact links |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
 | **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
 
 ## ◎ Design details
 
 - Responsive glass-and-gradient visual system
-- Static routes at `/experience`, `/projects`, `/opensource`, `/contact`, and `/resume`. GitHub Pages builds the résumé from the same portfolio pages.
-- Hash-addressable project cards that open directly from the homepage index
+- GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage and preserve existing `/resume/` links.
+- Hash-addressable project cards that open directly from page view
 - Portrait-led editorial layout with compact animated project previews
 - Local company and project logos, with [Northwestern Wildcats](https://www.sportslogos.net/logos/view/2889/Northwestern-Wildcats-Logo/1981/Primary-Logo) and [UC San Diego Tritons](https://www.sportslogos.net/logos/view/681979422018/UC-San-Diego-Tritons-Logo/2018/Secondary-Logo) artwork via [Chris Creamer’s SportsLogos.Net](https://www.sportslogos.net/)
 - Custom `JZ.` browser favicon
@@ -67,8 +67,8 @@ The portfolio is structured to answer four questions in order: **Who is Jon? Wha
 
 ```mermaid
 flowchart LR
-  A["01 · Discover<br/>About + positioning"] --> B["02 · Explore<br/>Living project previews"]
-  B --> C["03 · Validate<br/>Experience + upstream PRs"]
+  A["01 · Discover<br/>About + positioning"] --> B["02 · Explore<br/>Experience + projects"]
+  B --> C["03 · Validate<br/>Tech stack + upstream PRs"]
   C --> D["04 · Connect<br/>Meeting + professional links"]
 
   classDef stage fill:#F5F7FF,stroke:#3367FF,color:#111827,stroke-width:2px;
@@ -101,8 +101,9 @@ jon-portfolio/
 │   ├── contact/index.html    # Meeting and contact directory
 │   ├── experience/index.html # Experience route
 │   ├── opensource/index.html # Upstream contributions
+│   ├── portfolio/index.html  # Page view with rotating previews
 │   ├── projects/index.html   # Project case-card route
-│   ├── index.html            # About, project rotation, and next step
+│   ├── index.html            # Scrollable homepage, generated on deploy
 │   └── styles.css            # Layout and visual system
 ├── scripts/
 │   ├── build-resume.mjs      # Generate the scroll view from the portfolio

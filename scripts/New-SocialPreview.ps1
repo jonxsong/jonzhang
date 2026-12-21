@@ -15,13 +15,13 @@ if (-not $BrowserPath -or -not (Test-Path -LiteralPath $BrowserPath -PathType Le
 }
 
 $assets = Join-Path $PSScriptRoot '../dist/assets'
-$homepage = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $PSScriptRoot '../dist/index.html')
+$homepage = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $PSScriptRoot '../dist/portfolio/index.html')
 $source = [regex]::Match($homepage, '(?s)<svg class="home-portrait"[^>]*>.*?</svg>')
 if (-not $source.Success) {
     throw 'The homepage portrait SVG is missing.'
 }
 
-# Embed the homepage artwork, including its eye and jacket layers, for offline rendering.
+# Embed the full page-view portrait, including its eye and jacket layers, for offline rendering.
 $portrait = [regex]::Replace($source.Value, 'href="/assets/(?<file>[\w.-]+\.webp)(?:\?[^"]*)?"', {
     param($match)
     $bytes = [IO.File]::ReadAllBytes((Join-Path $assets $match.Groups['file'].Value))

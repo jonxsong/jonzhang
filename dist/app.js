@@ -873,6 +873,7 @@ if (emailActions) {
 
 const resumeReturn = document.querySelector("[data-resume-return]");
 if (resumeReturn) {
+  const pageHome = resumeReturn.getAttribute("href");
   const classicRoutes = new Map([
     ["#experience", "/experience/"],
     ["#education", "/experience/"],
@@ -882,7 +883,7 @@ if (resumeReturn) {
     ["#contact", "/contact/"],
   ]);
   function updateClassicRoute() {
-    resumeReturn.href = classicRoutes.get(location.hash) ?? "/";
+    resumeReturn.href = classicRoutes.get(location.hash) ?? pageHome;
   }
   updateClassicRoute();
   window.addEventListener("hashchange", updateClassicRoute);
