@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '17 0,18 * * *'
+      timezone: 'America/Los_Angeles'
 
 permissions:
   contents: read
@@ -27,6 +30,9 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Test the contribution calendar
+        run: node --test scripts/github-activity.test.mjs
 
       - name: Render the scrollable résumé
         run: node scripts/build-resume.mjs

@@ -357,3 +357,113 @@
 @media (max-width: 540px) {
   .travel-controls button, .travel-clear { width: 36px; height: 36px; }
 }
+
+/* GitHub activity */
+.github-activity {
+  container-type: inline-size;
+  margin-top: 30px;
+  color-scheme: light;
+  --activity-blue: #194db5;
+  --mid-blue: #90afe1;
+  --on-blue: white;
+}
+.night .github-activity {
+  color-scheme: dark;
+  --activity-blue: #b7d0ff;
+  --mid-blue: #4d6089;
+  --on-blue: #0a1428;
+}
+.github-activity .resume-subheading {
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+#activity-heading a { display: flex; align-items: center; gap: 6px; }
+#activity-heading a:hover, #activity-heading a:focus-visible { color: var(--resume-accent); }
+.activity-body {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  margin-top: 26px;
+}
+.activity-stat { display: grid; gap: 4px; font-size: 17px; line-height: 1.35; }
+.activity-stat strong { font-size: 44px; line-height: 1; letter-spacing: -.062em; }
+.activity-stat > span:first-of-type { font-weight: 600; letter-spacing: -.03em; }
+.activity-stat > span:last-of-type { color: var(--muted); font-size: 13px; }
+.activity-legend, .activity-weekday { color: var(--muted); font: 500 10px "DM Mono", monospace; }
+.activity-legend { display: flex; align-items: center; gap: 4px; margin-top: 18px; }
+.activity-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--shade); }
+.activity-legend span:first-child { margin-right: 3px; }
+.activity-legend span:last-child { margin-left: 3px; }
+
+.activity-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 28px repeat(5, 42px);
+}
+.activity-weekday { place-self: center; padding-bottom: 5px; }
+.github-activity [data-level="0"] { --shade: color-mix(in srgb, var(--muted) 12%, transparent); }
+.github-activity [data-level="1"] { --shade: color-mix(in srgb, var(--activity-blue) 27%, transparent); }
+.github-activity [data-level="2"] { --shade: var(--mid-blue); }
+.github-activity [data-level="3"] { --shade: color-mix(in srgb, var(--activity-blue) 81%, transparent); color: var(--on-blue); }
+.github-activity [data-level="4"] { --shade: var(--activity-blue); color: var(--on-blue); }
+.activity-calendar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  margin: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--shade);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.activity-calendar small { font: 500 9px/1 "DM Mono", monospace; }
+.activity-calendar button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .activity-calendar button { transition: transform .15s; }
+  .activity-calendar button:is(:focus-visible, :hover) { transform: translateY(-2px); }
+}
+.activity-tip {
+  position: fixed;
+  z-index: 12;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--paper);
+  background: var(--ink);
+  font: 500 11px "DM Mono", monospace;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@container (max-width: 480px) {
+  .activity-body { grid-template-columns: 33% minmax(0, 1fr); gap: 12px; }
+  .activity-calendar { grid-template-rows: 22px repeat(5, 36px); }
+  .activity-calendar button { font-size: 11px; margin: 1px; border-radius: 3px; }
+  .activity-stat { font-size: 14px; }
+  .activity-stat strong { font-size: 38px; }
+  .activity-stat > span:last-of-type { font-size: 11px; }
+  .activity-legend { gap: 2px; font-size: 9px; }
+  .activity-legend i { height: 8px; width: 8px; }
+}
+@container (max-width: 400px) {
+  .activity-body { grid-template-columns: 101px minmax(0, 1fr); gap: 8px; }
+  .activity-calendar { grid-template-rows: 21px repeat(5, 32px); }
+  .activity-calendar small { font-size: 8px; }
+}
+@container (max-width: 330px) {
+  .activity-body { grid-template-columns: 91px minmax(0, 1fr); gap: 4px; }
+  .activity-stat { font-size: 13px; }
+  .activity-stat strong { font-size: 33px; }
+  .activity-stat > span:last-of-type { font-size: 10px; }
+  .activity-legend i { width: 6px; height: 6px; }
+  .activity-weekday { font-size: 9px; }
+}

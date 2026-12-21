@@ -2,7 +2,7 @@
 
 > I engineer AI systems that orchestrate agents and automate workflows.
 
-Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, where I build multi-agent systems that automate enterprise workflows. Previously, I delivered enterprise AI and data solutions at EIS Group and shipped machine learning pipelines at Pandio.
+I’m an AI engineer at Amdocs, where I work on aOS, agentic workflows, and agentic services. Previously, I worked at EIS Group, Pandio, and interned at Intel.
 
 ## Portfolio
 

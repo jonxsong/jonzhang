@@ -365,9 +365,10 @@ const translationsZh = {
   "orchestrate agents": "编排智能体",
   "and": "和",
   "automate workflows.": "自动化工作流。",
-  "Based in San Jose, California, I work remotely as a GenAI Engineer at Amdocs, where I build multi-agent systems that automate enterprise workflows. Previously, I delivered enterprise AI and data solutions at EIS Group and shipped machine learning pipelines at Pandio.": "我常驻加利福尼亚州圣何塞，远程担任 Amdocs 的生成式 AI 工程师，构建用于自动化企业工作流的多智能体系统。此前，我在 EIS Group 交付企业级 AI 与数据解决方案，并在 Pandio 将机器学习管道投入使用。",
-  "Outside of work, I design and ship my own products. These projects give me the freedom to experiment with new technologies, tackle unfamiliar engineering challenges, and turn ideas into working software. I also report bugs and contribute fixes to open-source SDKs and developer tools.": "工作之外，我会设计并发布自己的产品。这些项目让我能够自由尝试新技术、攻克陌生的工程挑战，并将想法转化为真正可用的软件。我也会为开源 SDK 和开发者工具报告问题并贡献修复。",
-  "When I'm away from the keyboard, you'll usually find me on a basketball court, following the NBA, or listening to jazz. I'm a lifelong saxophonist, a seasonal snowboarder, and a gamer who loves getting lost in new worlds.": "离开键盘时，我通常会出现在篮球场上、关注 NBA，或沉浸在爵士乐中。我是一名长期坚持演奏的萨克斯手、雪季出没的单板滑雪爱好者，也是一名热爱沉浸探索新世界的玩家。",
+  "agentic workflows": "智能体工作流",
+  "agentic services": "智能体服务",
+  "I’m naturally curious about how things work and how people use them. Much of my time outside of work goes toward exploring ideas, building personal projects, and contributing to open source.": "我一直对事物的运作原理和人们使用它们的方式充满好奇。工作之余，我把大部分时间用来探索新想法、开发个人项目和参与开源社区。",
+  "Beyond software, my interests revolve around basketball, jazz, and gaming. I’m a lifelong saxophonist, a devoted NBA fan, and a snowboarder in the winter months.": "除了写代码，我还喜欢篮球、爵士乐和游戏。我从小就吹萨克斯，也是一名忠实的 NBA 球迷。到了冬天，我还会去滑单板。",
   "Explore my work": "了解我的工作",
   "View experience": "查看工作经历",
   "01 / SELECTED WORK": "01 / 精选作品",
@@ -667,6 +668,15 @@ const attributeTranslationsZh = {
   "Contact Jon Zhang for thoughtful conversations about GenAI, Agentic AI, data systems, and product development.": "欢迎联系张凯淞，交流生成式 AI、智能体 AI、数据系统和产品开发。"
 };
 
+// These text nodes surround the inline company links. Keep their punctuation local to this paragraph.
+const workSummaryZh = {
+  "I’m an AI engineer at": "我在 ",
+  ", where I work on": " 担任 AI 工程师，主要参与 ",
+  ",": "、",
+  ", and": "和",
+  ". Previously, I worked at EIS Group, Pandio, and interned at Intel.": "的开发。此前，我曾在 EIS Group 和 Pandio 工作，也在英特尔实习过。",
+};
+
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 let currentLanguage = localStorage.getItem("jon-language") === "zh" ? "zh" : "en";
@@ -680,9 +690,14 @@ function translatePageText(language) {
     const original = originalTextNodes.get(node);
     const key = original.trim();
     if (!key) continue;
+    if (language === "zh" && node.parentElement?.id === "work-summary") {
+      node.nodeValue = workSummaryZh[key] ?? original;
+      continue;
+    }
     const leading = original.match(/^\s*/)[0];
     const trailing = original.match(/\s*$/)[0];
-    node.nodeValue = language === "zh" && translationsZh[key] ? `${leading}${translationsZh[key]}${trailing}` : original;
+    const translation = node.parentElement?.dataset.zh ?? translationsZh[key];
+    node.nodeValue = language === "zh" && translation ? `${leading}${translation}${trailing}` : original;
   }
 
   document.querySelectorAll("[aria-label], [title], meta[name='description']").forEach((element) => {
@@ -698,7 +713,9 @@ function translatePageText(language) {
       const key = attribute === "aria-label" ? "ariaLabel" : attribute;
       const original = originals[key];
       if (original === null) return;
-      element.setAttribute(attribute, language === "zh" && attributeTranslationsZh[original] ? attributeTranslationsZh[original] : original);
+      const label = attribute === "aria-label" ? element.dataset.labelZh : null;
+      const translation = label ?? attributeTranslationsZh[original];
+      element.setAttribute(attribute, language === "zh" && translation ? translation : original);
     });
   });
 }

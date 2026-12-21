@@ -385,6 +385,8 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .home-bio { max-width:690px; color:var(--muted); font-size:14px; line-height:1.72; }
 .home-bio p { margin:0; }
 .home-bio p+p { margin-top:12px; }
+.home-bio a { color:var(--resume-accent,var(--ink)); font-weight:600; text-decoration:underline; text-decoration-color:color-mix(in srgb,currentColor 44%,transparent); text-underline-offset:.18em; }
+.home-bio a:is(:hover,:focus-visible) { text-decoration-color:currentColor; }
 .text-link { display:inline-flex; gap:9px; align-items:center; font-size:12px; font-weight:600; }
 .text-link span { transition:transform .2s ease; }
 .text-link:hover span { transform:translateX(4px); }

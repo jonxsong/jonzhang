@@ -1,4 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { getActivity, renderActivity } from "./github-activity.mjs";
 import { places } from "./travel.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -155,6 +156,7 @@ const placePins = places.map(([name, zh, lat, lon, scene]) => {
 }).join("\n");
 
 const sections = {
+  ...renderActivity(await getActivity()),
   profileMeta,
   placePins,
   countryCount: new Set(places.map(([, , , , , country]) => country)).size,

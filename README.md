@@ -50,6 +50,7 @@ The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze
 
 - Responsive glass-and-gradient visual system
 - GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage and preserve existing `/resume/` links.
+- The [Upstream calendar](https://jonzhang.dev/#upstream) refreshes from [my public GitHub profile](https://github.com/jonxsong) on each deploy and twice daily at 12:17 a.m. and 6:17 p.m. Pacific time. The grid ends today and covers 35 days. The monthly count covers the latest 30 days, and the total starts on November 11, 2026.
 - Hash-addressable project cards that open directly from page view
 - Portrait-led editorial layout with compact animated project previews
 - Experience uses compact marks from [Amdocs via CompaniesLogo](https://companieslogo.com/amdocs/logo/), [EIS](https://www.eisgroup.com/), [Pandio](https://pandio.com/) and [Intel](https://github.com/intel).
@@ -108,6 +109,7 @@ jon-portfolio/
 │   └── styles.css            # Layout and visual system
 ├── scripts/
 │   ├── build-resume.mjs      # Generate the scroll view from the portfolio
+│   ├── github-activity.mjs   # Fetch, validate and render GitHub activity
 │   ├── resume.html           # One-page template
 │   └── travel.mjs            # Destinations and map coordinates
 ├── docs/
