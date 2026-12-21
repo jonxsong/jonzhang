@@ -597,6 +597,10 @@ const translationsZh = {
   "Connect on LinkedIn": "在 LinkedIn 联系",
   "Ways to connect": "联系方式",
   "Email": "电子邮件",
+  "Mail app": "邮件应用",
+  "Copy email": "复制邮箱",
+  "Copied": "已复制",
+  "Address selected. Copy it manually.": "已选中邮箱地址，请手动复制。",
   "Work inquiries and collaborations.": "工作咨询与合作。",
   "Professional experience and updates.": "职业经历与动态。",
   "Projects, architecture, and source code.": "项目、架构与源代码。",
@@ -796,6 +800,68 @@ document.addEventListener("keydown", (event) => {
     if (control.matches(":hover, :focus-within")) control.setAttribute("data-tooltip-dismissed", "");
   });
 });
+
+// Keep the original mailto link usable without JavaScript and on modified clicks.
+const emailActions = document.querySelector("#resume-email-actions");
+if (emailActions) {
+  const emailLink = document.querySelector(".resume-email");
+  const copyEmail = emailActions.querySelector("button");
+  const [copyLabel, copiedLabel] = copyEmail.querySelectorAll("span");
+  const manualCopy = emailActions.querySelector('[role="status"]');
+  let feedbackTimer;
+
+  function showCopied(copied) {
+    copyLabel.hidden = copied;
+    copiedLabel.hidden = !copied;
+  }
+
+  function setEmailOpen(open) {
+    emailActions.hidden = !open;
+    emailLink.setAttribute("aria-expanded", String(open));
+    manualCopy.hidden = true;
+    showCopied(false);
+    clearTimeout(feedbackTimer);
+  }
+
+  emailLink.setAttribute("role", "button");
+  emailLink.setAttribute("aria-controls", emailActions.id);
+  setEmailOpen(false);
+  emailLink.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setEmailOpen(emailActions.hidden);
+  });
+  emailLink.addEventListener("keydown", event => {
+    if (event.key === " ") {
+      event.preventDefault();
+      emailLink.click();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!emailActions.hidden && !emailActions.contains(event.target) && !emailLink.contains(event.target)) {
+      setEmailOpen(false);
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !emailActions.hidden) {
+      setEmailOpen(false);
+      emailLink.focus({ preventScroll: true });
+    }
+  });
+  copyEmail.addEventListener("click", async () => {
+    clearTimeout(feedbackTimer);
+    manualCopy.hidden = true;
+    try {
+      await navigator.clipboard.writeText(emailLink.textContent.trim());
+      showCopied(true);
+      feedbackTimer = setTimeout(() => showCopied(false), 2200);
+    } catch {
+      showCopied(false);
+      window.getSelection()?.selectAllChildren(emailLink);
+      manualCopy.hidden = false;
+    }
+  });
+}
 
 const resumeReturn = document.querySelector("[data-resume-return]");
 if (resumeReturn) {

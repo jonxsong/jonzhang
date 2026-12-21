@@ -139,6 +139,50 @@
 .resume-contact-primary .resume-email { font-weight: 700; font-size: 14px; }
 .resume-contact-primary a { gap: 7px; }
 .resume-contact-primary .text-link:hover .contact-icon { transform: none; }
+.resume-email[aria-expanded]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.resume-email[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+#resume-email-actions:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  gap: 4px;
+  order: 1;
+  flex-basis: 100%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+#resume-email-actions :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--resume-accent);
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+#resume-email-actions :is(a, button):is(:hover, :focus-visible), #resume-email-actions button {
+  background: color-mix(in srgb, var(--resume-accent) 9%, transparent);
+}
+#resume-email-actions svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+#resume-email-actions p { grid-column: 1 / -1; margin: 4px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 470px) {
+  #resume-email-actions:not([hidden]) { grid-template-columns: repeat(2, 1fr); }
+  #resume-email-actions :is(a, button) { min-height: 42px; }
+}
 .resume-contact-links { gap: 8px 12px; }
 .resume-contact-links a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--muted); font-size: 12px; }
 .resume-contact-links a:hover, .resume-contact-links a:focus-visible { color: var(--ink); }
