@@ -518,8 +518,9 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .career-card { margin-bottom:14px; overflow:hidden; border:1px solid rgba(255,255,255,.58); border-radius:24px; background:rgba(255,255,255,.4); backdrop-filter:blur(16px); }
 .career-card-header { display:flex; justify-content:space-between; gap:30px; align-items:center; padding:25px 27px; border-bottom:1px solid var(--line); }
 .career-brand { display:flex; gap:17px; align-items:center; }
-.career-logo { width:68px; height:56px; display:grid; place-items:center; flex:0 0 auto; padding:10px; border:1px solid var(--line); border-radius:13px; background:white; }
-.career-logo img { max-width:100%; max-height:100%; object-fit:contain; }
+.career-logo { width:56px; height:56px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; border:1px solid var(--line); border-radius:13px; background:white; }
+.career-logo img { width:74%; height:74%; object-fit:contain; }
+#intel .career-logo img { width:90%; height:90%; }
 .career-brand h2 { margin:0 0 5px; font-size:25px; letter-spacing:-.04em; }
 .career-brand p { margin:0; color:var(--muted); font-size:12px; }
 .career-meta { display:flex; flex-direction:column; gap:7px; text-align:right; color:var(--muted); font:500 8px "DM Mono",monospace; letter-spacing:.08em; }
@@ -641,7 +642,7 @@ body.night .contact-icon { background:rgba(255,255,255,.04); }
   .contact-primary-actions { align-items:stretch; flex-direction:column; }
   .contact-primary-actions .button { width:100%; }
   .project-index-meta { min-height:84px; }
-  .career-logo { width:60px; height:50px; }
+  .career-logo { width:50px; height:50px; }
   .career-brand h2 { font-size:21px; }
   .next-page { align-items:flex-start; flex-direction:column; gap:18px; }
 }

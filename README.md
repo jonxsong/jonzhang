@@ -52,7 +52,8 @@ The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze
 - GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage and preserve existing `/resume/` links.
 - Hash-addressable project cards that open directly from page view
 - Portrait-led editorial layout with compact animated project previews
-- Local company and project logos, with [Northwestern Wildcats](https://www.sportslogos.net/logos/view/2889/Northwestern-Wildcats-Logo/1981/Primary-Logo) and [UC San Diego Tritons](https://www.sportslogos.net/logos/view/681979422018/UC-San-Diego-Tritons-Logo/2018/Secondary-Logo) artwork via [Chris Creamer’s SportsLogos.Net](https://www.sportslogos.net/)
+- Experience uses compact marks from [Amdocs via CompaniesLogo](https://companieslogo.com/amdocs/logo/), [EIS](https://www.eisgroup.com/), [Pandio](https://pandio.com/) and [Intel](https://github.com/intel).
+- Local project logos and school mascots, with [Northwestern Wildcats](https://www.sportslogos.net/logos/view/2889/Northwestern-Wildcats-Logo/1981/Primary-Logo) and [UC San Diego Tritons](https://www.sportslogos.net/logos/view/681979422018/UC-San-Diego-Tritons-Logo/2018/Secondary-Logo) artwork via [Chris Creamer’s SportsLogos.Net](https://www.sportslogos.net/)
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it

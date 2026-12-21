@@ -1,0 +1,114 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1548 1142" width="1548" height="1142">
+	<title>DOX_BIG</title>
+	<defs>
+		<linearGradient id="g1" x2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1152.149,0,0,1140.653,.806,-5.832)">
+			<stop offset="0" stop-color="#fdb516"/>
+			<stop offset=".01" stop-color="#fdb517"/>
+			<stop offset=".02" stop-color="#fdb518"/>
+			<stop offset=".03" stop-color="#fdb41a"/>
+			<stop offset=".04" stop-color="#fdb41b"/>
+			<stop offset=".05" stop-color="#fdb41d"/>
+			<stop offset=".06" stop-color="#fdb31e"/>
+			<stop offset=".07" stop-color="#fdb320"/>
+			<stop offset=".08" stop-color="#fdb321"/>
+			<stop offset=".09" stop-color="#fcb222"/>
+			<stop offset=".1" stop-color="#fcb224"/>
+			<stop offset=".11" stop-color="#fcb225"/>
+			<stop offset=".12" stop-color="#fcb127"/>
+			<stop offset=".13" stop-color="#fcb129"/>
+			<stop offset=".14" stop-color="#fcb02a"/>
+			<stop offset=".15" stop-color="#fcb02c"/>
+			<stop offset=".16" stop-color="#fcaf2d"/>
+			<stop offset=".17" stop-color="#fcaf2f"/>
+			<stop offset=".18" stop-color="#fcae31"/>
+			<stop offset=".19" stop-color="#fcad32"/>
+			<stop offset=".2" stop-color="#fbad34"/>
+			<stop offset=".21" stop-color="#fbac35"/>
+			<stop offset=".22" stop-color="#fbab37"/>
+			<stop offset=".23" stop-color="#fbaa39"/>
+			<stop offset=".24" stop-color="#fba93b"/>
+			<stop offset=".25" stop-color="#fba83d"/>
+			<stop offset=".26" stop-color="#faa83e"/>
+			<stop offset=".27" stop-color="#faa640"/>
+			<stop offset=".28" stop-color="#faa642"/>
+			<stop offset=".29" stop-color="#faa444"/>
+			<stop offset=".3" stop-color="#faa345"/>
+			<stop offset=".31" stop-color="#f9a247"/>
+			<stop offset=".32" stop-color="#f9a149"/>
+			<stop offset=".33" stop-color="#f9a04b"/>
+			<stop offset=".34" stop-color="#f99e4d"/>
+			<stop offset=".35" stop-color="#f99d4e"/>
+			<stop offset=".36" stop-color="#f89b50"/>
+			<stop offset=".37" stop-color="#f89a52"/>
+			<stop offset=".38" stop-color="#f89954"/>
+			<stop offset=".39" stop-color="#f89755"/>
+			<stop offset=".4" stop-color="#f79657"/>
+			<stop offset=".41" stop-color="#f79459"/>
+			<stop offset=".42" stop-color="#f7925b"/>
+			<stop offset=".43" stop-color="#f7915c"/>
+			<stop offset=".44" stop-color="#f68f5e"/>
+			<stop offset=".45" stop-color="#f68d5f"/>
+			<stop offset=".46" stop-color="#f68b61"/>
+			<stop offset=".47" stop-color="#f68a62"/>
+			<stop offset=".48" stop-color="#f58864"/>
+			<stop offset=".49" stop-color="#f58566"/>
+			<stop offset=".5" stop-color="#f58467"/>
+			<stop offset=".51" stop-color="#f48169"/>
+			<stop offset=".52" stop-color="#f47f6b"/>
+			<stop offset=".53" stop-color="#f47d6c"/>
+			<stop offset=".54" stop-color="#f37b6d"/>
+			<stop offset=".55" stop-color="#f3796f"/>
+			<stop offset=".56" stop-color="#f37670"/>
+			<stop offset=".57" stop-color="#f37571"/>
+			<stop offset=".58" stop-color="#f27273"/>
+			<stop offset=".59" stop-color="#f27074"/>
+			<stop offset=".6" stop-color="#f26e75"/>
+			<stop offset=".61" stop-color="#f26c76"/>
+			<stop offset=".62" stop-color="#f16977"/>
+			<stop offset=".63" stop-color="#f16778"/>
+			<stop offset=".64" stop-color="#f16479"/>
+			<stop offset=".65" stop-color="#f1627a"/>
+			<stop offset=".66" stop-color="#f0607b"/>
+			<stop offset=".67" stop-color="#f05e7c"/>
+			<stop offset=".68" stop-color="#f05b7d"/>
+			<stop offset=".69" stop-color="#f0587e"/>
+			<stop offset=".7" stop-color="#ef567f"/>
+			<stop offset=".71" stop-color="#ef5380"/>
+			<stop offset=".72" stop-color="#ef5181"/>
+			<stop offset=".73" stop-color="#ef4f82"/>
+			<stop offset=".74" stop-color="#ef4d82"/>
+			<stop offset=".75" stop-color="#ee4a83"/>
+			<stop offset=".76" stop-color="#ee4784"/>
+			<stop offset=".77" stop-color="#ee4584"/>
+			<stop offset=".78" stop-color="#ee4285"/>
+			<stop offset=".79" stop-color="#ee4085"/>
+			<stop offset=".8" stop-color="#ee3e86"/>
+			<stop offset=".81" stop-color="#ee3c86"/>
+			<stop offset=".82" stop-color="#ed3987"/>
+			<stop offset=".83" stop-color="#ed3688"/>
+			<stop offset=".84" stop-color="#ed3488"/>
+			<stop offset=".85" stop-color="#ed3288"/>
+			<stop offset=".86" stop-color="#ed3089"/>
+			<stop offset=".87" stop-color="#ed2e89"/>
+			<stop offset=".88" stop-color="#ed2b89"/>
+			<stop offset=".89" stop-color="#ed288a"/>
+			<stop offset=".9" stop-color="#ed268a"/>
+			<stop offset=".91" stop-color="#ec238a"/>
+			<stop offset=".92" stop-color="#ec218a"/>
+			<stop offset=".93" stop-color="#ec1e8b"/>
+			<stop offset=".94" stop-color="#ec1c8b"/>
+			<stop offset=".95" stop-color="#ec198b"/>
+			<stop offset=".96" stop-color="#ec178b"/>
+			<stop offset=".97" stop-color="#ec138c"/>
+			<stop offset=".98" stop-color="#ec0e8c"/>
+			<stop offset=".99" stop-color="#ec0a8c"/>
+			<stop offset="1" stop-color="#ec008c"/>
+		</linearGradient>
+	</defs>
+	<style>
+		.s0 { fill: url(#g1) }
+		.s1 { fill: #ec008c }
+	</style>
+	<path id="path256" class="s0" d="m132.1 0.9l66.1 225.4h608.5c61.5 0 114 51.9 114 112.7v112.7h-574.1c-192.4 4.6-346 156.1-346 347.2 0 191.1 153.6 342.6 346 342.6h460.1c188.5 0 346-151.5 346-342.6v-225.4-112.7-117.2c-3.9-191.1-157.5-342.7-346-342.7zm101 798c0-60.9 52.5-112.7 114.1-112.7h573.4v112.7c0 60.9-52.5 112.7-114 112.7h-459.4c-61.6 0-114.1-51.8-114.1-112.7z"/>
+	<path id="path257" fill-rule="evenodd" class="s1" d="m1481.8 456.3h-210.6v225.4h276.1z"/>
+</svg>

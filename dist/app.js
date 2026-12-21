@@ -376,7 +376,6 @@ const translationsZh = {
   "Proof of contribution": "开源贡献实录",
   "Pull requests and bug reports for SDKs, developer tools, and model evaluations. Each entry explains what I found and links to the upstream discussion.": "为 SDK、开发者工具和模型评估提交的拉取请求及缺陷报告。每项都说明我的发现，并附有上游讨论链接。",
   "See all projects": "查看全部项目",
-  "Tech Stack": "技术栈",
   "Languages": "编程语言",
   "AI & Agents": "人工智能与智能体",
   "Frontend": "前端开发",
