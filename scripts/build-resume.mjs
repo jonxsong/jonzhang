@@ -104,14 +104,15 @@ const directory = extract(contact, /<section class="contact-directory[^"]*"[^>]*
 const email = extract(directory, /href="mailto:([^"]+)"/, "email address");
 const contactIcon = (html) => extract(html, /(<span class="contact-icon"[\s\S]*?<\/span>)/, "contact icon");
 const emailIcon = contactIcon(extract(directory, /href="mailto:[^"]+">([\s\S]*?)<\/a>/, "email link"));
+// In scroll view, put the résumé first and X last, preserving directory order in between.
+const contactRank = ({ label }) => label === "Résumé" ? -1 : label === "X" ? 1 : 0;
 const contactLinks = entries(directory, /<a\b([^>]*)>([\s\S]*?)<\/a>/g, "contact links")
   .filter(([, attributes]) => !attributes.includes('href="mailto:'))
   .map(([, attributes, html]) => {
     const label = extract(html, /<strong>([\s\S]*?)<\/strong>/, "contact label");
     return { label, link: "<a" + attributes + ">" + contactIcon(html) + "<span>" + label + "</span></a>" };
   })
-  // In scroll view, Facebook precedes X. Keep the other links in directory order.
-  .sort((a, b) => Number(a.label === "X") - Number(b.label === "X"))
+  .sort((a, b) => contactRank(a) - contactRank(b))
   .map(({ link }) => link)
   .join("\n");
 
