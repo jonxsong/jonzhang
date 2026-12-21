@@ -41,7 +41,7 @@ The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze
 | **[Page view](https://jonzhang.dev/portfolio/)** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
 | **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
-| **[Open Source](https://jonzhang.dev/opensource/)** | Upstream pull requests and bug reports, with GitHub links, statuses, and concise summaries |
+| **[Upstream](https://jonzhang.dev/opensource/)** | Open-source pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
 | **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
@@ -77,7 +77,7 @@ flowchart LR
   linkStyle default stroke:#7C8DB5,stroke-width:2px;
 ```
 
-The homepage gives a concise overview, then guides visitors toward detailed projects, work experience, and contributions. The Open Source page connects each summary to the upstream GitHub discussion.
+The homepage gives a concise overview, then guides visitors toward detailed projects, work experience, and contributions. The Upstream page connects each summary to the original GitHub discussion.
 
 ## ⌘ Project map
 
