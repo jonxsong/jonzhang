@@ -41,7 +41,7 @@ The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze
 | **[Page view](https://jonzhang.dev/portfolio/)** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
 | **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
 | **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
-| **[Upstream](https://jonzhang.dev/opensource/)** | Open-source pull requests and bug reports, with GitHub links, statuses, and concise summaries |
+| **[Upstream](https://jonzhang.dev/upstream/)** | Open-source pull requests and bug reports, with GitHub links, statuses, and concise summaries |
 | **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
 | **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
 | **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
@@ -101,7 +101,7 @@ jon-portfolio/
 │   ├── resume/               # Scroll view styles, tech icons and travel map
 │   ├── contact/index.html    # Meeting and contact directory
 │   ├── experience/index.html # Experience route
-│   ├── opensource/index.html # Upstream contributions
+│   ├── upstream/index.html   # Upstream contributions
 │   ├── portfolio/index.html  # Page view with rotating previews
 │   ├── projects/index.html   # Project case-card route
 │   ├── index.html            # Scrollable homepage, generated on deploy

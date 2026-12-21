@@ -8,7 +8,7 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const pageHome = read("../dist/portfolio/index.html");
 const experience = read("../dist/experience/index.html");
 const projects = read("../dist/projects/index.html");
-const openSource = read("../dist/opensource/index.html");
+const upstream = read("../dist/upstream/index.html");
 const contact = read("../dist/contact/index.html");
 
 function extract(html, pattern, name) {
@@ -121,8 +121,8 @@ const techStack = stackGroups.map(([category, accent, tools]) => {
         </div>`;
 }).join("\n        ");
 
-const mergedCount = extract(openSource, /id="merged-prs-title">[^<]*<\/h2>\s*<span>([^<]+)<\/span>/, "merged pull request count");
-const mergedList = extract(openSource, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
+const mergedCount = extract(upstream, /id="merged-prs-title">[^<]*<\/h2>\s*<span>([^<]+)<\/span>/, "merged pull request count");
+const mergedList = extract(upstream, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
 const contributions = entries(mergedList, /(<li class="contribution">[\s\S]*?<\/li>)/g, "merged pull requests")
   .slice(0, 3)
   .map(([, row]) => row)

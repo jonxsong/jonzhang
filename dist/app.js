@@ -878,10 +878,15 @@ if (resumeReturn) {
     ["#education", "/experience/"],
     ["#projects", "/projects/"],
     ["#tech-stack", "/projects/"],
-    ["#open-source", "/opensource/"],
+    ["#upstream", "/upstream/"],
     ["#contact", "/contact/"],
   ]);
   function updateClassicRoute() {
+    // Retarget bookmarks made before the Upstream rename without adding a history entry.
+    if (location.hash === "#open-source") {
+      location.replace("#upstream");
+      return;
+    }
     resumeReturn.href = classicRoutes.get(location.hash) ?? pageHome;
   }
   updateClassicRoute();
