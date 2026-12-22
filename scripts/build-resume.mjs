@@ -14,17 +14,38 @@ function render(template, fields) {
   });
 }
 
-const sections = { experience: "Experience", projects: "Projects", upstream: "Upstream", contact: "Contact" };
+const sections = {
+  top: "Home", experience: "Experience", education: "Education", projects: "Projects",
+  "tech-stack": "Stack", upstream: "Upstream", travel: "Atlas", contact: "Contact",
+};
+
+const icons = {
+  top: '<path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/>',
+  experience: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12q9 4 18 0M12 13v3"/>',
+  education: '<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/>',
+  projects: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  "tech-stack": '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  upstream: '<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 7.5v9M18 16.5V9a4 4 0 0 0-4-4h-3m3-3-3 3 3 3"/>',
+  travel: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
+  contact: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+
+function sectionLink(slug, id) {
+  if (!slug) return "#" + id;
+  if (slug === id) return "#top";
+  if (id === "top") return "/";
+  return ["projects", "upstream"].includes(id) ? `/${id}/` : "/#" + id;
+}
+
 function writePage({ slug = "", title, titleZh, description, socialDescription = description, body }) {
   const navigation = Object.entries(sections).map(([id, label]) => {
-    if (slug === id) return `<a href="#top" aria-current="page">${label}</a>`;
-    const href = !slug ? "#" + id : ["projects", "upstream"].includes(id) ? `/${id}/` : "/#" + id;
-    return `<a href="${href}">${label}</a>`;
+    const current = id === slug ? ' aria-current="page"' : "";
+    const icon = `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">${icons[id]}</svg>`;
+    return `<a href="${sectionLink(slug, id)}"${current}>${icon}${label}</a>`;
   }).join("\n          ");
   const path = slug ? slug + "/" : "";
   const html = render(layout, {
     title, titleZh, description, socialDescription, path, navigation,
-    home: slug ? "/" : "#top",
     content: body,
     person: slug ? "" : content("person"),
     homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',

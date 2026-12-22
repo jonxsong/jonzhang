@@ -68,6 +68,10 @@ const translationsZh = {
   "Created model-evaluation dashboards that made precision, recall, and prediction lead time easier for engineers to compare.": "创建模型评估看板，帮助工程师更直观地比较精确率、召回率和预测提前量。",
   "Partnered with analysts and engineering stakeholders to translate model findings into clear operational recommendations.": "与分析师和工程团队协作，将模型洞察转化为清晰的运营建议。",
   "02 / SELECTED WORK": "02 / 精选项目",
+  "Menu": "菜单",
+  "Close": "关闭",
+  "Home": "首页",
+  "Atlas": "旅行地图",
   "Projects": "项目",
   "Built to be useful,": "以实用为出发点，",
   "designed to feel inevitable.": "让体验自然发生。",
@@ -793,6 +797,62 @@ document.addEventListener("click", (event) => {
   if (timeControl && !timeControl.contains(event.target)) timeControl.classList.remove("open");
 });
 
+const sectionMenu = document.querySelector(".section-menu");
+const menuTrigger = sectionMenu.querySelector("summary");
+const menuLinks = [...sectionMenu.querySelectorAll("nav a")];
+
+// Collection pages already mark their active page. On the résumé, follow
+// the reading position, including the short Contact section at the bottom.
+if (!sectionMenu.querySelector('[aria-current="page"]')) {
+  const targets = menuLinks.map(link => document.getElementById(link.hash.slice(1)));
+  function markSection() {
+    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = targets.findLastIndex(el => el.getBoundingClientRect().top <= Math.max(112, innerHeight * .22));
+    let current = menuLinks[Math.max(0, index)];
+    if (atEnd) {
+      // Multiple short sections may share the last possible scroll position.
+      const selected = menuLinks.findIndex(link => link.hash === location.hash);
+      const anchored = selected >= 0 && targets[selected].getBoundingClientRect().top >= 109;
+      current = anchored ? menuLinks[selected] : menuLinks.at(-1);
+    }
+    if (current.hasAttribute("aria-current")) return;
+    sectionMenu.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "location");
+  }
+  sectionMenu.addEventListener("toggle", () => {
+    if (sectionMenu.open) {
+      markSection();
+      window.addEventListener("scroll", markSection, { passive: true });
+    } else {
+      window.removeEventListener("scroll", markSection);
+    }
+  });
+}
+
+document.addEventListener("click", event => {
+  if (sectionMenu.open && (!sectionMenu.contains(event.target) || event.target.closest("a"))) {
+    sectionMenu.open = false;
+  }
+});
+document.addEventListener("focusin", event => {
+  if (!sectionMenu.contains(event.target)) sectionMenu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (sectionMenu.open && event.key === "Escape") {
+    event.preventDefault();
+    sectionMenu.open = false;
+    menuTrigger.focus({ preventScroll: true });
+  }
+});
+sectionMenu.addEventListener("keydown", event => {
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  sectionMenu.open = true;
+  const index = menuLinks.indexOf(event.target);
+  const next = event.key === "ArrowDown" ? index + 1 : index <= 0 ? menuLinks.length - 1 : index - 1;
+  menuLinks[next % menuLinks.length].focus();
+});
+
 const tooltipControls = document.querySelectorAll(".header-tools .time-theme-control");
 tooltipControls.forEach((control) => {
   const allowTooltip = () => control.removeAttribute("data-tooltip-dismissed");
@@ -919,7 +979,7 @@ if (returnLink) {
       const saved = {
         section: "#" + link.closest("section").id,
         offset: link.getBoundingClientRect().top,
-        open: [...document.querySelectorAll("details[open]")].map(entry => entry.id),
+        open: [...document.querySelectorAll(".resume-entry[open]")].map(entry => entry.id),
       };
       savePosition(event, saved);
       history.replaceState({ position: saved }, "");
@@ -932,7 +992,7 @@ if (returnLink) {
     const link = document.getElementById(saved.section.slice(1))?.querySelector("[data-collection]");
     if (link) {
       document.documentElement.classList.add("restoring-position");
-      for (const entry of document.querySelectorAll("details")) entry.open = saved.open.includes(entry.id);
+      for (const entry of document.querySelectorAll("details.resume-entry")) entry.open = saved.open.includes(entry.id);
       window.addEventListener("pageshow", async () => {
         await document.fonts.ready;
         requestAnimationFrame(() => {

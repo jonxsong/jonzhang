@@ -19,6 +19,25 @@ test("every page uses the scrollable layout and has unique anchors", () => {
   }
 });
 
+test("the JZ menu lists every section in order and routes between collections", () => {
+  const labels = ["Home", "Experience", "Education", "Projects", "Stack", "Upstream", "Atlas", "Contact"];
+  for (const [page, current, hrefs] of [
+    [home, null, ["#top", "#experience", "#education", "#projects", "#tech-stack", "#upstream", "#travel", "#contact"]],
+    [projects, "Projects", ["/", "/#experience", "/#education", "#top", "/#tech-stack", "/upstream/", "/#travel", "/#contact"]],
+    [upstream, "Upstream", ["/", "/#experience", "/#education", "/projects/", "/#tech-stack", "#top", "/#travel", "/#contact"]],
+  ]) {
+    const menu = page.match(/<details class="section-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? "";
+    assert.match(page, /<a class="monogram" href="#top"[^>]*>JZ<span>\.<\/span><\/a>/);
+    assert.match(menu, /<summary\b[^>]*>[\s\S]*>Menu<[\s\S]*>Close<[\s\S]*<\/summary>/);
+    assert.doesNotMatch(menu, /class="monogram"/);
+    const nav = menu.match(/<nav class="resume-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    const links = [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.deepEqual(links.map(([, , text]) => text.replace(/<[^>]*>/g, "").trim()), labels);
+    assert.deepEqual(links.map(([, attrs]) => attrs.match(/href="([^"]+)"/)?.[1]), hrefs);
+    if (current) assert.match(links[labels.indexOf(current)][1], /aria-current="page"/);
+  }
+});
+
 test("each collection has a link from home and a return link to its section", () => {
   for (const [section, page] of Object.entries({ projects, upstream })) {
     assert.ok(home.includes('<section class="resume-section" id="' + section + '"'));
