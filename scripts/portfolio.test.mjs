@@ -76,7 +76,9 @@ test("the JZ menu lists every section in order and routes between collections", 
   ]) {
     const menu = page.match(/<details class="section-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? "";
     assert.match(page, /<a class="monogram" href="#top"[^>]*>JZ<span>\.<\/span><\/a>/);
-    assert.match(menu, /<summary\b[^>]*>[\s\S]*>Menu<[\s\S]*>Close<[\s\S]*<\/summary>/);
+    assert.match(menu, /<summary[^>]+aria-controls="section-links"[^>]+aria-label="Menu"[^>]+data-label-zh="菜单"/);
+    assert.match(page, /<button class="language-toggle"[^>]+aria-label="Switch to Chinese [^"]+" data-label-zh="切换至英文 [^"]+"/);
+    assert.match(page, /<button[^>]+id="time-button"[^>]*>\s*<svg class="sun-icon"[\s\S]*?<svg class="moon-icon"/);
     assert.doesNotMatch(menu, /class="monogram"/);
     const nav = menu.match(/<nav class="resume-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
     const links = [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];

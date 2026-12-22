@@ -68,8 +68,6 @@ const translationsZh = {
   "Created model-evaluation dashboards that made precision, recall, and prediction lead time easier for engineers to compare.": "创建模型评估看板，帮助工程师更直观地比较精确率、召回率和预测提前量。",
   "Partnered with analysts and engineering stakeholders to translate model findings into clear operational recommendations.": "与分析师和工程团队协作，将模型洞察转化为清晰的运营建议。",
   "02 / SELECTED WORK": "02 / 精选项目",
-  "Menu": "菜单",
-  "Close": "关闭",
   "Home": "首页",
   "Atlas": "旅行地图",
   "Projects": "项目",
@@ -638,7 +636,6 @@ const attributeTranslationsZh = {
   "Time of day": "一天中的时间",
   "Choose time of day": "选择一天中的时间",
   "Résumé sections": "简历章节",
-  "Choose portfolio language": "选择作品集语言",
   "Jon Zhang on Instagram": "张凯淞的 Instagram",
   "Jon Zhang on Facebook": "张凯淞的 Facebook",
   "Jon Zhang on LinkedIn": "张凯淞的 LinkedIn",
@@ -679,7 +676,6 @@ function translatePageText(language) {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement?.closest(".language-switcher")) continue;
     if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
     const original = originalTextNodes.get(node);
     const key = original.trim();
@@ -720,11 +716,6 @@ function setLanguage(language, persist = true) {
   const pageTitle = currentLanguage === "zh" ? document.body.dataset.pageTitleZh : document.body.dataset.pageTitleEn;
   document.title = pageTitle || (currentLanguage === "zh" ? "张凯淞 — 生成式 AI / 智能体 AI 工程师" : "Jon Zhang — GenAI / Agentic AI Engineer");
   translatePageText(currentLanguage);
-  document.querySelectorAll(".language-option").forEach((button) => {
-    const selected = button.dataset.language === currentLanguage;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
   if (persist) localStorage.setItem("jon-language", currentLanguage);
 }
 
@@ -735,7 +726,7 @@ const timeOutput = document.querySelector("#time-output");
 const portrait = document.querySelector(".home-portrait");
 
 // Track the last turning point so deliberate slow swipes count and minor
-// trackpad reversals don't flicker the bar. Ignore overscroll at either end.
+// trackpad reversals don't flicker the controls. Ignore overscroll at either end.
 const resumeBar = document.querySelector(".resume-bar");
 let scrollPivot = 0;
 function updateHeader() {
@@ -799,11 +790,9 @@ window.addEventListener("pageshow", event => {
   }
 });
 setLanguage(currentLanguage, false);
-document.querySelectorAll(".language-option").forEach((button) => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.language);
-    if (timeSlider) setSkyTime(Number(timeSlider.value));
-  });
+document.querySelector(".language-toggle").addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+  if (timeSlider) setSkyTime(Number(timeSlider.value));
 });
 timeSlider?.addEventListener("input", () => {
   setSkyTime(timeSlider.valueAsNumber);
