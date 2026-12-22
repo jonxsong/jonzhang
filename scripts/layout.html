@@ -28,14 +28,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=scroll-1" />
-    <link rel="stylesheet" href="/resume/styles.css?v=18" />
-    <script src="/sky.js?v=3"></script>
+    <link rel="stylesheet" href="/resume/styles.css?v=19" />
+    <script src="/sky.js?v=4"></script>
   </head>
   <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
     <div class="sky" aria-hidden="true">
       <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
       <div class="pacific">
-        <span class="sky-disc"></span>
         {{ridges}}
         <span class="pacific-mist"></span>
       </div>
@@ -58,7 +57,7 @@
           <button class="language-option active" type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button class="language-option" type="button" data-language="zh" aria-pressed="false">中文</button>
         </div>
         <div class="time-theme-control" id="time-theme-control">
-          <div class="time-theme-panel"><div class="time-theme-body"><output id="time-output" for="time-slider">1 PM</output><input id="time-slider" type="range" min="0" max="23" step="1" value="13" aria-label="Time of day" aria-valuetext="1 PM, midday" /></div>
+          <div class="time-theme-panel"><div class="time-theme-body"><output id="time-output" for="time-slider">1 PM</output><input id="time-slider" type="range" min="6" max="24" step="1" value="13" aria-label="Time of day" aria-valuetext="1 PM, midday" /></div>
             <button class="icon-button time-button" id="time-button" type="button" aria-label="Choose time of day" aria-describedby="sky-tooltip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
           </div>
           <span class="control-tooltip" id="sky-tooltip" role="tooltip">Choose a time to change the sky color.</span>
@@ -73,6 +72,6 @@
     </main>
     {{homeScripts}}
     <script src="/footer.js?v=6"></script>
-    <script src="/app.js?v=menu-1"></script>
+    <script src="/app.js?v=sky-2"></script>
   </body>
 </html>

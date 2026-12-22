@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 // Run after build-resume.mjs. Check the actual pages served by GitHub Pages.
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8").replace(/\r?\n[ \t]*/g, "\n");
@@ -22,13 +23,48 @@ test("every page uses the scrollable layout and has unique anchors", () => {
 test("every page has the same decorative Pacific sky and seven layered ridges", () => {
   const landscape = html => html.match(/<div class="sky" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1];
   const sky = landscape(home);
-  assert.match(sky, /class="sky-disc"/);
+  for (const name of ["sky-sun", "sky-moon", "cirrus", "cloud-bank"]) {
+    assert.ok(sky.includes('class="' + name + '"'));
+  }
   assert.match(sky, /class="stars"/);
   assert.match(sky, /class="pacific-mist"/);
   assert.equal(sky.match(/<path style="--depth:/g)?.length, 7);
   assert.doesNotMatch(sky, /NaN|Infinity|contour-/);
   assert.equal(landscape(projects), sky);
   assert.equal(landscape(upstream), sky);
+});
+
+test("the sky slider runs from sunrise through midnight on every page", () => {
+  for (const html of [home, projects, upstream]) {
+    assert.match(html, /id="time-slider" type="range" min="6" max="24" step="1"/);
+  }
+});
+
+test("the Pacific clock and previous overnight preferences have valid endpoints", () => {
+  const theme = read("../dist/sky.js");
+  const props = new Map();
+  let saved = null;
+  const sky = runInNewContext(theme + "\nportfolioSky", {
+    localStorage: { getItem: () => saved },
+    document: {
+      documentElement: { style: {setProperty: (name, value) => props.set(name, value)} },
+      body: { classList: {toggle() {}} }
+    }
+  });
+  for (const [value, hour] of [["0", 24], ["4", 6], ["6", 6], ["19", 19], ["24", 24]]) {
+    saved = value;
+    assert.equal(sky.readHour(), hour);
+  }
+  const ramps = new Set();
+  for (let hour = 6; hour <= 24; hour++) {
+    props.clear();
+    assert.equal(sky.apply(hour), hour >= 20);
+    for (const key of ["--sky-top", "--cloud-light", "--activity-high", "--activity-mid"]) {
+      assert.match(props.get(key), /^rgb\(\d+, \d+, \d+\)$/);
+    }
+    if ([6, 12, 19, 24].includes(hour)) ramps.add(props.get("--activity-high"));
+  }
+  assert.equal(ramps.size, 4);
 });
 
 test("the JZ menu lists every section in order and routes between collections", () => {

@@ -1,84 +1,157 @@
 .resume-page {
   --reading-width: clamp(33rem, 36vw, 44rem);
   --resume-accent: #1e418d;
-  --muted: #424f60;
+  --muted: #303b50;
   isolation: isolate;
 }
 
-.resume-page.night { --resume-accent: #b6c7ff; --muted: #bec9dc; }
+.resume-page.night { --resume-accent: #b6c7ff; --muted: #cfdaef; }
 .resume-column { width: min(calc(100% - 40px), var(--reading-width)); margin-inline: auto; }
-.resume-page .sky {
-  --horizon: max(18%, (100% - var(--reading-width)) / 2);
-  --far: #aeadbf;
+/* Interpolate the sky itself when the hour changes, in addition to the drifting layers. */
+@property --sky-top { syntax: "<color>"; inherits: true; initial-value: #a9d3ff; }
+@property --sky-mid { syntax: "<color>"; inherits: true; initial-value: #dcecff; }
+@property --sky-base { syntax: "<color>"; inherits: true; initial-value: #f7f7f2; }
+:root {
+  --far: #779abc;
   --near: #294e6e;
-  --disc: #fffdf0;
-  --glow: #ffad7c;
-  --mist: #fff0dc;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--sky-mid) 65%, var(--paper)), color-mix(in srgb, var(--sky-base) 82%, var(--paper)) 72%);
+  --glow: #ffcb94;
+  --cloud-light: #fff;
+  --cloud-shade: #83a6c8;
+  --activity-high: #194db5;
+  --activity-mid: #90afe1;
+}
+.resume-page .sky {
+  --gutter: max(18%, (100% - var(--reading-width)) / 2);
+  --orb-one: var(--glow);
+  --orb-two: var(--cloud-light);
+  --orb-three: var(--sky-base);
+  --veil: rgb(255 252 246 / 56%);
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 34%, var(--sky-base) 61%, color-mix(in srgb, var(--sky-base) 48%, var(--far)));
 }
 .resume-page.night .sky {
-  --far: #778cc2;
-  --near: #0c1a35;
-  --disc: #eff5ff;
-  --glow: #8da7f4;
-  --mist: #96b4ff;
+  --veil: rgb(5 13 33 / 62%);
+  --orb-one: var(--far);
+  --orb-three: var(--sky-mid);
 }
-.resume-page .orb { --strength: .22; }
-.resume-page .sky-halo { opacity: .14; }
+.resume-page .orb { --strength: .13; }
+.resume-page .sky-halo { opacity: .12; }
+
+/* Keep the landscape continuous behind the type, with softer contrast in the valley. */
 .resume-page .sky::after {
-  background: linear-gradient(90deg, transparent, var(--paper) 42% 58%, transparent);
-  mask-image: none;
-  opacity: .5;
+  background: var(--veil);
+  mask-image: linear-gradient(90deg, transparent 8%, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 92%);
 }
-.pacific {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mask-image: linear-gradient(to right, #000, #000e calc(var(--horizon) * .48),
-    #0001 var(--horizon), transparent 50%, #0001 calc(100% - var(--horizon)),
-    #000 calc(100% - var(--horizon) * .59), #000);
+.pacific, .stars, .pacific-ridges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stars {
+  color: #f2f6ff;
+  opacity: var(--starlight, 0);
+  mask-image: linear-gradient(#000 28%, transparent 62%);
 }
-.sky-disc {
+.stars path:nth-of-type(2) { stroke: #b2d3ff; }
+.stars path:nth-of-type(3) { stroke: #fff1d1; }
+.sky-moon, .sky-sun {
   position: absolute;
-  top: var(--disc-height, 26%);
-  right: calc(var(--horizon) * .46);
-  translate: 50% -50%;
-  width: clamp(38px, 5.5vw, 76px);
+  width: clamp(38px, 4.7vw, 72px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--disc);
 }
-.sky-disc::before, .sky-disc::after {
+.sky-sun {
+  left: calc(var(--gutter) * .48);
+  top: max(108px, var(--sun-height, 22%));
+  translate: -50% -50%;
+  background: radial-gradient(circle closest-side, #fffef9 80%, #fffdeb 94%, #ffedb5);
+  box-shadow: 0 0 5px 1px #fffbe2, 0 0 25px 10px #fff5cada, 0 0 96px 55px var(--glow);
+}
+.sky-sun::before, .sky-moon::before {
   content: "";
   position: absolute;
+  inset: -470%;
   border-radius: 50%;
+  background: radial-gradient(closest-side, #fffbe680 5%, color-mix(in srgb, var(--glow) 49%, transparent) 26%, transparent);
 }
-.sky-disc::before { inset: -480%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .72; }
-.sky-disc::after { inset: -185%; background: radial-gradient(closest-side, var(--disc), transparent); opacity: .6; }
-.pacific-ridges { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-moon {
+  right: calc(var(--gutter) * .47);
+  top: max(108px, var(--moon-height, 25%));
+  translate: 50% -50%;
+  opacity: 0;
+  filter: brightness(1.22);
+  background: #e2ebff url("../assets/pacific-moon.jpg") center / 118% no-repeat;
+  box-shadow: inset 0 0 12px #f4f5ffbf, 0 0 8px 1px #ebf6ff91, 0 0 32px 6px #ceebff52, 0 0 100px 36px #90b6ff30;
+}
+.sky-moon::before {
+  background: radial-gradient(closest-side, #f2f9ff9e 6%, #a9cdff32 19%, transparent 88%);
+}
+.night .sky-sun { opacity: 0; }
+.night .sky-moon { opacity: 1; }
+
+/* Wind shears the high clouds past a lower layer with separate shadow and light. */
+.cirrus, .cloud-bank {
+  position: absolute;
+  inset: 0 -12% auto;
+  height: 64%;
+}
+.cirrus {
+  mask: url("../assets/cirrus.webp") center / 100% 100%;
+  background: var(--cloud-light);
+  opacity: .23;
+}
+.cloud-bank {
+  opacity: .8;
+  mask-image: linear-gradient(to right, #000 22%, #0006 37% 63%, #000 78%);
+}
+.cloud-bank::before, .cloud-bank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: var(--texture) center / 100% 100%;
+}
+.cloud-bank::before { --texture: url("../assets/cumulus.webp"); background: var(--cloud-shade); }
+.cloud-bank::after { --texture: url("../assets/sunlight.webp"); background: var(--cloud-light); }
+.night .cirrus { opacity: .18; }
+.night .cloud-bank { opacity: .55; }
+.pacific-ridges {
+  mask-image: linear-gradient(to right, #000 8%, #0007 var(--gutter), #0006 50%, #0007 calc(100% - var(--gutter)), #000 92%);
+}
 .mountains path { fill: color-mix(in srgb, var(--near) var(--depth), var(--far)); }
-.stars { color: #c5d8ff; opacity: 0; }
-.night .stars { opacity: .8; }
 .pacific-mist {
   position: absolute;
-  inset: 43% -8% -5%;
-  background:
-    radial-gradient(ellipse 28% 42% at 17% 40%, var(--mist), transparent),
-    radial-gradient(ellipse 33% 48% at 82% 60%, var(--mist), transparent);
-  opacity: .26;
+  inset: 48% -15% -10%;
+  mask: url("../assets/cirrus.webp") center / 100% 100%;
+  background: linear-gradient(transparent, var(--cloud-light) 25%, transparent 85%);
+  opacity: .18;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sky-disc { transition: top .75s ease, background .45s ease; }
-  .pacific-mist { animation: ridge-mist 52s ease-in-out infinite; }
+  :root:has(.time-theme-control:is(:focus-within, :hover, .open)) { transition: --sky-top .36s ease, --sky-mid .36s ease, --sky-base .36s ease; }
+  .mountains path { transition: fill .4s ease; }
+  .cloud-bank::before, .cloud-bank::after, .cirrus { transition: background-color .4s ease; }
+  .stars { transition: opacity .6s ease; }
+  .sky-sun, .sky-moon { transition: top .65s ease, opacity .35s ease; }
+  .cirrus { animation: wind 38s ease-in-out infinite alternate; }
+  .cloud-bank { animation: wind 71s -18s ease-in-out infinite alternate; }
+  .pacific-mist { animation: wind 48s -31s ease-in-out infinite alternate; }
+  .night .stars path:nth-of-type(2) { animation: shimmer 5.8s ease-in-out infinite alternate; }
+  .night .stars path:nth-of-type(3) { animation: shimmer 4.1s -2s ease-in-out infinite alternate; }
+  .night .stars .star-glow { animation: shimmer 3.5s ease-in-out infinite alternate; }
 }
-@keyframes ridge-mist {
-  0%, 100% { transform: translate(-3%, 2%); opacity: .18; }
-  50% { transform: translate(4%, -4%); opacity: .34; }
+@keyframes wind {
+  from { transform: translate3d(-7%, 0, 0); }
+  to { transform: translate3d(7%, -2%, 0); }
 }
+@keyframes shimmer { from { opacity: .26; } to { opacity: .92; } }
 @media (max-width: 780px) {
-  .pacific { mask-image: linear-gradient(to right, #000c, #0002 16%, transparent 42% 58%, #0002 84%, #000c); }
-  .sky-disc { right: 7%; width: clamp(25px, 5vw, 36px); opacity: .72; }
-  .pacific-ridges { height: 75%; top: 25%; opacity: .67; }
+  .resume-page .sky { --gutter: 9%; }
+  .resume-page .sky::after { mask-image: none; }
+  .resume-page.at-intro .sky::after {
+    mask-image: linear-gradient(transparent 92px, #000 166px);
+  }
+  .sky-sun, .sky-moon { width: clamp(27px, 6vw, 36px); }
+  .sky-sun { left: 11%; top: clamp(99px, 60px + var(--sun-height) * .16, 126px); }
+  .sky-moon { right: 11%; top: clamp(99px, 60px + var(--moon-height) * .16, 126px); }
+  .cloud-bank, .night .cloud-bank { opacity: .32; mask: none; }
+  .night .cirrus, .cirrus { opacity: .15; }
+  .stars, .cirrus, .cloud-bank, .pacific-mist { left: -50%; width: 200%; }
+  .stars { top: 0; height: 90%; }
+  .pacific-ridges { mask-image: none; opacity: .61; width: 164%; left: -24%; }
 }
 
 .resume-bar {
@@ -110,8 +183,15 @@
 .resume-bar .time-theme-control:is(:hover, :focus-within, .open) .time-theme-panel {
   background: color-mix(in srgb, var(--paper) 85%, var(--sky-base));
 }
-/* Keep the slider clear of the monogram on narrow screens. */
-@media (max-width: 440px) {
+
+/* Leave the language controls accessible while adjusting the light. */
+.resume-bar #time-slider { accent-color: var(--activity-high); }
+.resume-bar .time-theme-control:has(#time-slider:focus) .control-tooltip { visibility: hidden; }
+@media (min-width: 551px) {
+  .resume-bar .time-theme-control { transition: flex-basis .26s ease; }
+  .resume-bar .time-theme-control:is(:hover, :focus-within, .open) { flex-basis: 238px; }
+}
+@media (max-width: 550px) {
   .resume-bar .time-theme-control .time-theme-panel {
     width: 40px;
     overflow: visible;
@@ -538,7 +618,6 @@
   .resume-intro-copy .eyebrow { align-self: end; margin-bottom: 10px; font-size: clamp(8px, 2.44vw, 10px); }
   .resume-intro .home-portrait { grid-column: 2; grid-row: 1 / 3; }
   .resume-intro-copy .home-thesis { grid-column: 1 / -1; margin-top: 16px; font-size: min(17px, 4.75cqi); }
-  .resume-page .orb { --strength: .3; }
   .resume-entry summary { grid-template-columns: 36px 1fr 16px; gap: 3px 10px; }
   .resume-entry summary::after { grid-column: 3; }
   .resume-job .career-meta {
@@ -550,7 +629,6 @@
     gap: 4px 14px;
     margin-top: 9px;
   }
-  .resume-page .sky::after { opacity: .09; }
 }
 
 /* Travel shares the sky behind the résumé. Only the land and grid have a fill. */
@@ -639,15 +717,11 @@
   container-type: inline-size;
   margin-top: 30px;
   color-scheme: light;
-  --activity-blue: #194db5;
-  --mid-blue: #90afe1;
-  --on-blue: white;
+  --activity-contrast: white;
 }
 .night .github-activity {
   color-scheme: dark;
-  --activity-blue: #b7d0ff;
-  --mid-blue: #4d6089;
-  --on-blue: #0a1428;
+  --activity-contrast: #0a1428;
 }
 .github-activity .resume-subheading {
   align-items: center;
@@ -703,11 +777,11 @@
   grid-template-rows: var(--weekday-height) repeat(5, 42px);
 }
 .activity-weekday { place-self: center; padding-bottom: 5px; }
-.github-activity [data-level="0"] { --shade: color-mix(in srgb, var(--muted) 12%, transparent); }
-.github-activity [data-level="1"] { --shade: color-mix(in srgb, var(--activity-blue) 27%, transparent); }
-.github-activity [data-level="2"] { --shade: var(--mid-blue); }
-.github-activity [data-level="3"] { --shade: color-mix(in srgb, var(--activity-blue) 81%, transparent); color: var(--on-blue); }
-.github-activity [data-level="4"] { --shade: var(--activity-blue); color: var(--on-blue); }
+.github-activity [data-level="0"] { --shade: color-mix(in srgb, var(--activity-mid) 20%, var(--paper)); }
+.github-activity [data-level="1"] { --shade: color-mix(in srgb, var(--activity-mid) 56%, var(--paper)); }
+.github-activity [data-level="2"] { --shade: var(--activity-mid); }
+.github-activity [data-level="3"] { --shade: color-mix(in srgb, var(--activity-high) 76%, var(--activity-mid)); color: var(--activity-contrast); }
+.github-activity [data-level="4"] { --shade: var(--activity-high); color: var(--activity-contrast); }
 .activity-calendar button {
   display: flex;
   flex-direction: column;

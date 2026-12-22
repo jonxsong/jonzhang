@@ -48,7 +48,7 @@ The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or 
 ## ◎ Design details
 
 - Switch between English and Simplified Chinese. The browser remembers your language preference.
-- Set the sky to any hour of the day. Pacific Ridges follows your chosen hour with a sun or moon above seven layers of mountains. The mist drifts continuously across pages and stays still when reduced motion is enabled.
+- Slide from 6 AM to midnight. The sun rises on the left, the moon rises on the right, and the GitHub calendar follows the changing light. Clouds, stars and valley mist stay in sync across pages and settle when reduced motion is enabled.
 - GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage, its `/resume/` alias, and both collection pages as static HTML.
 - The [Upstream calendar](https://jonzhang.dev/#upstream) refreshes from [my public GitHub profile](https://github.com/jonxsong) on each deploy and twice daily at 12:17 a.m. and 6:17 p.m. Pacific time. The grid ends today and covers 35 days. The monthly count covers the latest 30 days, and the total starts on November 11, 2026.
 - Each project covers Focus, Stack, Data, Systems and Status, with a link to its source code.
@@ -60,6 +60,7 @@ The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or 
 - The footer draws my signature on scroll and shows local time in San Jose. Click the signature to replay it.
 - A shared counter shows visits and the previous visitor’s country when available. The site stores a timestamp in the browser to avoid counting reloads or page changes within 30 minutes. The counter keeps a total and a country code, with no city, IP address, or individual visit history.
 - The [tech stack icons](dist/resume/tech-stack.svg) come from [my GitHub profile](https://github.com/jonxsong/jonxsong/tree/289651415ad9ecd46c06359081382a51bd9b3feb/assets/tech-stack) and follow the sky theme. See the [icon credits](dist/resume/THIRD-PARTY-NOTICES.txt).
+- The lunar texture is the [Full Moon frame](https://science.nasa.gov/svs/moon-phase-and-libration-2025/#the-named-phases) from NASA Goddard’s Scientific Visualization Studio, visualized by Ernie Wright.
 - The travel map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries via [world-atlas](https://github.com/topojson/world-atlas), with local illustrations and approximate locations from [scripts/travel.mjs](scripts/travel.mjs).
 - Contribution logos use GitHub organization avatars and the [Claude SEO plugin logo](https://github.com/AgriciDaniel/claude-seo/blob/main/assets/plugin-logo.png).
 - Static HTML, CSS and vanilla JavaScript in the browser
@@ -118,6 +119,7 @@ jon-portfolio/
 │   ├── content/              # Shared portfolio content
 │   ├── github-activity.mjs   # Fetch, validate and render GitHub activity
 │   ├── layout.html           # Shared navigation, metadata and footer
+│   ├── pacific-ridges.mjs    # Mountain silhouettes and the night sky
 │   ├── portfolio.test.mjs    # Generated page checks
 │   ├── resume.html           # Homepage template
 │   └── travel.mjs            # Destinations and map coordinates

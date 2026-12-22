@@ -734,7 +734,16 @@ const timeSlider = document.querySelector("#time-slider");
 const timeOutput = document.querySelector("#time-output");
 const portrait = document.querySelector(".home-portrait");
 
+// On phones the sun and moon occupy the clear area above the introduction.
+// Soften them when the reader scrolls the text into that area.
+if (portrait) {
+  const updateSkyContrast = () => document.body.classList.toggle("at-intro", scrollY < 18);
+  updateSkyContrast();
+  window.addEventListener("scroll", updateSkyContrast, { passive: true });
+}
+
 function formatHour(hour) {
+  hour %= 24;
   if (currentLanguage === "zh") return `${String(hour).padStart(2, "0")}:00`;
   if (hour === 0) return "12 AM";
   if (hour === 12) return "12 PM";
@@ -743,14 +752,12 @@ function formatHour(hour) {
 
 function describeHour(hour) {
   if (currentLanguage === "zh") {
-    if (hour < 5) return "夜间";
     if (hour < 8) return "日出";
     if (hour < 12) return "上午";
     if (hour < 17) return "中午";
     if (hour < 20) return "日落";
     return "夜间";
   }
-  if (hour < 5) return "night";
   if (hour < 8) return "sunrise";
   if (hour < 12) return "morning";
   if (hour < 17) return "midday";
@@ -765,7 +772,6 @@ function setSkyTime(hour) {
   const label = formatHour(hour);
   timeOutput.textContent = label;
   timeSlider.setAttribute("aria-valuetext", currentLanguage === "zh" ? `${label}，${describeHour(hour)}` : `${label}, ${describeHour(hour)}`);
-  localStorage.setItem("jon-sky-hour", String(hour));
 }
 
 function syncTimeControl() {
@@ -788,7 +794,10 @@ document.querySelectorAll(".language-option").forEach((button) => {
     if (timeSlider) setSkyTime(Number(timeSlider.value));
   });
 });
-timeSlider?.addEventListener("input", (event) => setSkyTime(Number(event.target.value)));
+timeSlider?.addEventListener("input", () => {
+  setSkyTime(timeSlider.valueAsNumber);
+  localStorage.setItem("jon-sky-hour", timeSlider.value);
+});
 timeButton?.addEventListener("click", () => {
   const isOpen = timeControl?.classList.toggle("open");
   if (isOpen) timeSlider?.focus();

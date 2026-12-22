@@ -1,54 +1,56 @@
 // Apply the saved sky before the page content paints.
 const portfolioSky = (() => {
-  const skyKeyframes = [
-    { hour: 0, top: "#050713", mid: "#111827", base: "#080c15", one: "#26335d", two: "#19245c", three: "#33416f" },
-    { hour: 5, top: "#20295a", mid: "#8a6b78", base: "#f0a66d", one: "#f2b47f", two: "#75598d", three: "#e99c89" },
-    { hour: 7, top: "#f39a7e", mid: "#f8cfa4", base: "#edf6ff", one: "#fff0cf", two: "#e69b9c", three: "#b9ddff" },
-    { hour: 12, top: "#73b8ff", mid: "#cfe8ff", base: "#f7f7f2", one: "#ffffff", two: "#4b9dff", three: "#b7ebff" },
-    { hour: 17, top: "#81bdf6", mid: "#f6c69c", base: "#fff3d2", one: "#fff5d8", two: "#ed9d7f", three: "#f7d2a2" },
-    { hour: 19, top: "#5966ae", mid: "#e78384", base: "#ffd5ad", one: "#f7b5a0", two: "#4d4f9c", three: "#ef8b91" },
-    { hour: 22, top: "#111936", mid: "#20244d", base: "#0b1020", one: "#33406a", two: "#172358", three: "#263157" },
-    { hour: 24, top: "#050713", mid: "#111827", base: "#080c15", one: "#26335d", two: "#19245c", three: "#33416f" }
-  ];
-
-  function hexToRgb(hex) {
-    const value = parseInt(hex.slice(1), 16);
-    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
-  }
-
-  function mixColor(a, b, amount) {
-    const start = hexToRgb(a);
-    const end = hexToRgb(b);
-    const values = start.map((value, index) => Math.round(value + (end[index] - value) * amount));
-    return `rgb(${values.join(", ")})`;
-  }
+  // Each stop describes the same scene from the zenith down to the foothills.
+  // The cloud shadow, sunlit edges and calendar inks share the hour's light.
+  const colors = ["sky-top", "sky-mid", "sky-base", "far", "near", "cloud-shade", "cloud-light", "glow", "activity-high", "activity-mid"];
+  const stops = [
+    [ 6, "797bb4 eba2a1 ffe4ad bd7e8a 373557 b17388 ffd59e ff9658 98391b eeaa70"],
+    [ 7, "809fce ffc497 ffedc2 b78e99 364562 c48f92 fff2bf ffab57 984118 f2b574"],
+    [ 9, "73b1e8 b7dcf3 ffeece 7899b6 29476b 91aec3 fffdf0 ffd287 196486 85c8d6"],
+    [12, "508fd2 a4d5f8 f1f7f5 7a9fc3 223f63 8daeca ffffff fff2bd 194da6 92b8e9"],
+    [15, "629bd3 b3d7f3 fff3db 82a1b8 223f63 8da4be fffbf2 ffdf99 215c92 8fbde3"],
+    [17, "839ccf f1c6a2 ffe3ae ab858a 3e415e b48c94 ffe3b3 ffad52 984512 f1b474"],
+    [18, "787da9 f69979 ffc889 b16c75 3b3457 985f78 ffc689 ff7941 aa3c25 f7a57a"],
+    [19, "595887 dd7789 ffa26a 995e7c 312b50 824970 ffad75 ff632b 962748 ed93a2"],
+    [20, "273058 816194 f08a72 68547c 1e2749 4d456b f2a38d f98769 ffbd96 86455e"],
+    [21, "101d42 384777 957c9d 636399 111c3b 283665 9a9bc9 bbd2ff ddbeff 63518a"],
+    [22, "0a1531 203963 465988 7086b8 0b1831 15284b 799acb a7c8ff b9ceff 415986"],
+    [24, "050b1c 102143 344975 637caa 071329 101b38 5b79ab 9dbfff a8e1ee 295774"]
+  ].map(([hour, row]) => ({
+    hour, palette: row.split(" ").map(hex => hex.match(/../g).map(c => parseInt(c, 16)))
+  }));
 
   function apply(hour) {
-    const current = skyKeyframes.find((frame, index) => hour >= frame.hour && hour <= skyKeyframes[index + 1]?.hour) || skyKeyframes[0];
-    const next = skyKeyframes[skyKeyframes.indexOf(current) + 1] || skyKeyframes[0];
-    const amount = (hour - current.hour) / (next.hour - current.hour || 1);
-    const root = document.documentElement;
-    root.style.setProperty("--sky-top", mixColor(current.top, next.top, amount));
-    root.style.setProperty("--sky-mid", mixColor(current.mid, next.mid, amount));
-    root.style.setProperty("--sky-base", mixColor(current.base, next.base, amount));
-    root.style.setProperty("--orb-one", mixColor(current.one, next.one, amount));
-    root.style.setProperty("--orb-two", mixColor(current.two, next.two, amount));
-    root.style.setProperty("--orb-three", mixColor(current.three, next.three, amount));
-    const night = hour < 6 || hour >= 20;
-    // The sun peaks at noon and the moon peaks at midnight.
-    const distanceFromPeak = night ? Math.min(hour, 24 - hour) : Math.abs(hour - 12);
-    root.style.setProperty("--disc-height", (24 + 18 * (distanceFromPeak / 7) ** 2) + "%");
+    const nextIndex = stops.findIndex(stop => stop.hour >= hour);
+    const next = stops[nextIndex];
+    const prev = stops[Math.max(0, nextIndex - 1)];
+    const blend = (hour - prev.hour) / (next.hour - prev.hour || 1);
+    const style = document.documentElement.style;
+    colors.forEach((name, i) => {
+      const rgb = prev.palette[i].map((c, j) => Math.round(c + (next.palette[i][j] - c) * blend));
+      style.setProperty("--" + name, "rgb(" + rgb.join(", ") + ")");
+    });
+
+    const night = hour >= 20;
+    const elevation = Math.max(0, Math.sin(Math.PI * (hour - 6) / 13));
+    style.setProperty("--sun-height", (52 - 33 * elevation) + "%");
+    style.setProperty("--moon-height", (47 - Math.max(0, hour - 19) * 5.5) + "%");
+    style.setProperty("--starlight", Math.min(1, Math.max(0, (hour - 19) / 3)));
     document.body.classList.toggle("night", night);
-    document.body.classList.toggle("twilight", night && hour >= 2 && hour < 22);
     return night;
   }
 
   function readHour() {
-    const hour = Number(localStorage.getItem("jon-sky-hour"));
-    if (Number.isInteger(hour) && hour >= 0 && hour <= 23) return hour;
-    return Number(new Intl.DateTimeFormat("en-US", {
+    const saved = localStorage.getItem("jon-sky-hour");
+    const hour = saved?.trim() ? Number(saved) : NaN;
+    if (Number.isInteger(hour) && hour >= 0 && hour <= 24) {
+      // Map old overnight selections to the nearest end of the shorter dial.
+      return hour < 3 ? 24 : Math.max(6, hour);
+    }
+    const pacific = Number(new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23"
     }).format(new Date()));
+    return pacific < 6 ? 24 : pacific;
   }
 
   function start() {
@@ -59,9 +61,10 @@ const portfolioSky = (() => {
       // The document timeline starts at performance.timeOrigin. Using it directly
       // keeps a slow first frame from introducing a phase offset.
       for (const animation of sky.getAnimations({ subtree: true })) {
-        if (!["sky-breathe", "ridge-mist"].includes(animation.animationName)) continue;
-        const { duration } = animation.effect.getTiming();
-        animation.startTime = -(performance.timeOrigin % duration);
+        if (!animation.animationName) continue;
+        const { duration, direction } = animation.effect.getTiming();
+        const period = direction === "alternate" ? duration * 2 : duration;
+        animation.startTime = -(performance.timeOrigin % period);
       }
     }
 
