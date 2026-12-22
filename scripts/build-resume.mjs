@@ -47,6 +47,9 @@ function writePage({ slug = "", title, titleZh, description, socialDescription =
   const path = slug ? slug + "/" : "";
   const html = render(layout, {
     title, titleZh, description, socialDescription, path, navigation, ridges,
+    homeHref: sectionLink(slug, "top"),
+    monogramLabel: slug ? "Jon Zhang — return to homepage" : "Jon Zhang — back to top",
+    monogramLabelZh: slug ? "张凯淞 — 返回首页" : "张凯淞 — 返回顶部",
     content: body,
     person: slug ? "" : content("person"),
     homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',

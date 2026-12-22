@@ -75,7 +75,8 @@ test("the JZ menu lists every section in order and routes between collections", 
     [upstream, "Upstream", ["/", "/#experience", "/#education", "/projects/", "/#tech-stack", "#top", "/#travel", "/#contact"]],
   ]) {
     const menu = page.match(/<details class="section-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? "";
-    assert.match(page, /<a class="monogram" href="#top"[^>]*>JZ<span>\.<\/span><\/a>/);
+    const monogram = page.match(/<a class="monogram" href="([^"]+)"[^>]*>JZ<span>\.<\/span><\/a>/);
+    assert.equal(monogram?.[1], hrefs[0], "JZ should have the same destination as Home");
     assert.match(menu, /<summary[^>]+aria-controls="section-links"[^>]+aria-label="Menu"[^>]+data-label-zh="菜单"/);
     assert.match(page, /<button class="language-toggle"[^>]+aria-label="Switch to Chinese [^"]+" data-label-zh="切换至英文 [^"]+"/);
     assert.match(page, /<button[^>]+id="time-button"[^>]*>\s*<svg class="sun-icon"[\s\S]*?<svg class="moon-icon"/);
@@ -89,6 +90,7 @@ test("the JZ menu lists every section in order and routes between collections", 
 });
 
 test("each collection has a link from home and a return link to its section", () => {
+  assert.match(home, /data-collection href="\/upstream\/">See all open source contributions /);
   for (const [section, page] of Object.entries({ projects, upstream })) {
     assert.ok(home.includes('<section class="resume-section" id="' + section + '"'));
     const onward = home.match(/<a\b[^>]*\bdata-collection\b[^>]*>/g) ?? [];

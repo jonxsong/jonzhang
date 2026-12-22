@@ -380,7 +380,7 @@ const translationsZh = {
   "Cloud & CI": "云与持续集成",
   "Tests & Evals": "测试与评估",
   "Daily Drivers": "日常工具",
-  "See upstream contributions": "查看上游贡献",
+  "See all open source contributions": "查看全部开源贡献",
   "Merged Pull Requests": "已合并的拉取请求",
   "Open Pull Requests": "开放的拉取请求",
   "Issues Found": "发现的问题",

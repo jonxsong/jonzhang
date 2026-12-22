@@ -33,7 +33,7 @@
 
 ## ✦ The experience
 
-The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See upstream contributions**. The link at the bottom of either page takes you back to the section you left.
+The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See all open source contributions**. On either page, select **JZ.** to go home or use the link at the bottom to return to the section you left.
 
 | Section | What you’ll find |
 | --- | --- |
