@@ -734,13 +734,24 @@ const timeSlider = document.querySelector("#time-slider");
 const timeOutput = document.querySelector("#time-output");
 const portrait = document.querySelector(".home-portrait");
 
-// On phones the sun and moon occupy the clear area above the introduction.
-// Soften them when the reader scrolls the text into that area.
-if (portrait) {
-  const updateSkyContrast = () => document.body.classList.toggle("at-intro", scrollY < 18);
-  updateSkyContrast();
-  window.addEventListener("scroll", updateSkyContrast, { passive: true });
+// Track the last turning point so deliberate slow swipes count and minor
+// trackpad reversals don't flicker the bar. Ignore overscroll at either end.
+const resumeBar = document.querySelector(".resume-bar");
+let scrollPivot = 0;
+function updateHeader() {
+  const limit = document.documentElement.scrollHeight - innerHeight;
+  const y = Math.max(0, Math.min(scrollY, limit));
+  if (portrait) document.body.classList.toggle("at-intro", y < 18);
+
+  const retracted = resumeBar.classList.contains("is-retracted");
+  scrollPivot = retracted ? Math.max(scrollPivot, y) : Math.min(scrollPivot, y);
+  if (y <= 12 || Math.abs(y - scrollPivot) >= 16) {
+    resumeBar.classList.toggle("is-retracted", y > 12 && y > scrollPivot);
+    scrollPivot = y;
+  }
 }
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
 
 function formatHour(hour) {
   hour %= 24;

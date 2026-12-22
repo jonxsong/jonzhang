@@ -145,8 +145,8 @@
     mask-image: linear-gradient(transparent 92px, #000 166px);
   }
   .sky-sun, .sky-moon { width: clamp(27px, 6vw, 36px); }
-  .sky-sun { left: 11%; top: clamp(99px, 60px + var(--sun-height) * .16, 126px); }
-  .sky-moon { right: 11%; top: clamp(99px, 60px + var(--moon-height) * .16, 126px); }
+  .sky-sun { left: 11%; top: clamp(91px, 60px + var(--sun-height) * .1, 102px); }
+  .sky-moon { right: 11%; top: clamp(91px, 60px + var(--moon-height) * .1, 102px); }
   .cloud-bank, .night .cloud-bank { opacity: .32; mask: none; }
   .night .cirrus, .cirrus { opacity: .15; }
   .stars, .cirrus, .cloud-bank, .pacific-mist { left: -50%; width: 200%; }
@@ -177,6 +177,25 @@
   box-shadow: 0 5px 18px rgb(12 28 62 / 7%);
 }
 .resume-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+/* Blend the edge of scrolled content into the sky above the floating bar. */
+.resume-page:not(.at-intro) .resume-bar::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--inset)) -16px -26px;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(black calc(100% - 16px), transparent),
+    linear-gradient(90deg, transparent, black 16px, black calc(100% - 16px), transparent);
+  mask-composite: intersect;
+}
+.resume-bar.is-retracted:not(:has(.section-menu[open], :focus-visible, .time-theme-control:is(.open, :focus-within))) {
+  transform: translateY(calc(-100% - var(--inset) - 30px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resume-bar:not(:has(:focus-visible)) { transition: transform .24s cubic-bezier(.22,.7,.25,1); }
+}
 .resume-bar .monogram {
   position: relative;
   display: flex;
@@ -334,7 +353,11 @@
 }
 .resume-page :where(main, section, details, #work-summary)[id] { scroll-margin-top: 110px; }
 
-.resume-intro { padding: clamp(46px, 9vh, 90px) 0 48px; }
+.resume-intro { padding: 32px 0 48px; }
+@media (max-width: 780px) {
+  /* Keep a narrow strip of sky for the sun and moon above the portrait. */
+  .resume-intro { padding-top: 48px; }
+}
 .resume-intro-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 33%); align-items: end; gap: 24px; margin-bottom: 22px; }
 .resume-intro-copy { grid-column: 1; align-self: center; container-type: inline-size; }
 .resume-intro-copy .eyebrow { color: var(--resume-accent); font-size: 10px; margin-bottom: 12px; }
