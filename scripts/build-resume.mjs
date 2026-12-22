@@ -1,13 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { getActivity, renderActivity } from "./github-activity.mjs";
-import { contourMask } from "./contours.mjs";
+import { ridges } from "./pacific-ridges.mjs";
 import { places } from "./travel.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-
-for (const [side, phase] of [["west", -.8], ["east", 1.2]]) {
-  writeFileSync(new URL(`../dist/resume/contour-${side}.svg`, import.meta.url), contourMask(phase));
-}
 
 const layout = read("./layout.html");
 const content = name => read(`./content/${name}.html`).trim();
@@ -50,7 +46,7 @@ function writePage({ slug = "", title, titleZh, description, socialDescription =
   }).join("\n          ");
   const path = slug ? slug + "/" : "";
   const html = render(layout, {
-    title, titleZh, description, socialDescription, path, navigation,
+    title, titleZh, description, socialDescription, path, navigation, ridges,
     content: body,
     person: slug ? "" : content("person"),
     homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',

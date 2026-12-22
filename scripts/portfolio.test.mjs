@@ -19,19 +19,16 @@ test("every page uses the scrollable layout and has unique anchors", () => {
   }
 });
 
-test("every page has both decorative contour layers and their generated artwork", () => {
-  const css = read("../dist/resume/styles.css");
-  for (const side of ["west", "east"]) {
-    const asset = "contour-" + side + ".svg";
-    assert.ok(css.includes(asset));
-    const mask = read("../dist/resume/" + asset);
-    assert.match(mask, /<path [^>]*d="M/);
-    assert.doesNotMatch(mask, /NaN|Infinity/);
-    for (const page of [home, projects, upstream]) {
-      const sky = page.match(/<div class="sky" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1];
-      assert.ok(sky?.includes("contour-" + side));
-    }
-  }
+test("every page has the same decorative Pacific sky and seven layered ridges", () => {
+  const landscape = html => html.match(/<div class="sky" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1];
+  const sky = landscape(home);
+  assert.match(sky, /class="sky-disc"/);
+  assert.match(sky, /class="stars"/);
+  assert.match(sky, /class="pacific-mist"/);
+  assert.equal(sky.match(/<path style="--depth:/g)?.length, 7);
+  assert.doesNotMatch(sky, /NaN|Infinity|contour-/);
+  assert.equal(landscape(projects), sky);
+  assert.equal(landscape(upstream), sky);
 });
 
 test("the JZ menu lists every section in order and routes between collections", () => {

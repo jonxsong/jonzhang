@@ -35,6 +35,9 @@ const portfolioSky = (() => {
     root.style.setProperty("--orb-two", mixColor(current.two, next.two, amount));
     root.style.setProperty("--orb-three", mixColor(current.three, next.three, amount));
     const night = hour < 6 || hour >= 20;
+    // The sun peaks at noon and the moon peaks at midnight.
+    const distanceFromPeak = night ? Math.min(hour, 24 - hour) : Math.abs(hour - 12);
+    root.style.setProperty("--disc-height", (24 + 18 * (distanceFromPeak / 7) ** 2) + "%");
     document.body.classList.toggle("night", night);
     document.body.classList.toggle("twilight", night && hour >= 2 && hour < 22);
     return night;
@@ -49,14 +52,14 @@ const portfolioSky = (() => {
   }
 
   function start() {
-    // Keep the sky and contours in phase between pages, preserving CSS delays.
+    // Keep the sky and mountain mist in phase between pages, preserving CSS delays.
     // A new document and a restored history entry can have different timelines.
     const sky = document.querySelector(".sky");
     function syncBreathing() {
       // The document timeline starts at performance.timeOrigin. Using it directly
       // keeps a slow first frame from introducing a phase offset.
       for (const animation of sky.getAnimations({ subtree: true })) {
-        if (!["sky-breathe", "contour-drift"].includes(animation.animationName)) continue;
+        if (!["sky-breathe", "ridge-mist"].includes(animation.animationName)) continue;
         const { duration } = animation.effect.getTiming();
         animation.startTime = -(performance.timeOrigin % duration);
       }

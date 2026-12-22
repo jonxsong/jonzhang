@@ -28,13 +28,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=scroll-1" />
-    <link rel="stylesheet" href="/resume/styles.css?v=17" />
-    <script src="/sky.js?v=2"></script>
+    <link rel="stylesheet" href="/resume/styles.css?v=18" />
+    <script src="/sky.js?v=3"></script>
   </head>
   <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
     <div class="sky" aria-hidden="true">
       <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
-      <span class="contour contour-west"></span><span class="contour contour-east"></span>
+      <div class="pacific">
+        <span class="sky-disc"></span>
+        {{ridges}}
+        <span class="pacific-mist"></span>
+      </div>
       <span class="sky-halo"></span><span class="grain"></span>
     </div>
     <script>portfolioSky.start();</script>

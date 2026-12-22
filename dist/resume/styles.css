@@ -8,64 +8,77 @@
 .resume-page.night { --resume-accent: #b6c7ff; --muted: #bec9dc; }
 .resume-column { width: min(calc(100% - 40px), var(--reading-width)); margin-inline: auto; }
 .resume-page .sky {
-  --west: #258b89;
-  --east: #3967a3;
-  --gutter: max(0px, (100vw - var(--reading-width)) / 2);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--sky-mid) 64%, var(--paper)), color-mix(in srgb, var(--sky-base) 76%, var(--paper)) 70%);
+  --horizon: max(18%, (100% - var(--reading-width)) / 2);
+  --far: #aeadbf;
+  --near: #294e6e;
+  --disc: #fffdf0;
+  --glow: #ffad7c;
+  --mist: #fff0dc;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--sky-mid) 65%, var(--paper)), color-mix(in srgb, var(--sky-base) 82%, var(--paper)) 72%);
 }
-.resume-page.night .sky { --west: #5de4d2; --east: #91bafb; }
-.resume-page .orb { --strength: .32; }
+.resume-page.night .sky {
+  --far: #778cc2;
+  --near: #0c1a35;
+  --disc: #eff5ff;
+  --glow: #8da7f4;
+  --mist: #96b4ff;
+}
+.resume-page .orb { --strength: .22; }
+.resume-page .sky-halo { opacity: .14; }
 .resume-page .sky::after {
   background: linear-gradient(90deg, transparent, var(--paper) 42% 58%, transparent);
   mask-image: none;
-  opacity: .36;
+  opacity: .5;
 }
-
-/* A fixed fade keeps the moving ridges in the margins at every reading width. */
-.contour {
-  --summit: 65%;
-  --tint: var(--west);
-  --map: url("./contour-west.svg");
+.pacific {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: max(20vw, var(--gutter) + 40px);
-  background: radial-gradient(ellipse 98% 55% at 14% var(--summit), color-mix(in srgb, var(--tint) 23%, transparent), transparent);
-  mask-image: linear-gradient(to right, #000 8%, rgb(0 0 0 / 75%) 51%, transparent 100%);
+  inset: 0;
   pointer-events: none;
+  mask-image: linear-gradient(to right, #000, #000e calc(var(--horizon) * .48),
+    #0001 var(--horizon), transparent 50%, #0001 calc(100% - var(--horizon)),
+    #000 calc(100% - var(--horizon) * .59), #000);
 }
-.contour-east {
-  --summit: 36%;
-  --tint: var(--east);
-  --map: url("./contour-east.svg");
-  inset: 0 0 0 auto;
-  transform: scaleX(-1);
+.sky-disc {
+  position: absolute;
+  top: var(--disc-height, 26%);
+  right: calc(var(--horizon) * .46);
+  translate: 50% -50%;
+  width: clamp(38px, 5.5vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--disc);
 }
-.contour::before {
+.sky-disc::before, .sky-disc::after {
   content: "";
   position: absolute;
-  left: 19%;
-  top: var(--summit);
-  width: max(700px, 140%);
-  height: max(1200px, 166vh, 76vw);
-  translate: -16.6667% -50%;
-  transform-origin: 16.6667% 50%;
-  background: var(--tint);
-  mask: var(--map) center / 100% 100% no-repeat;
+  border-radius: 50%;
+}
+.sky-disc::before { inset: -480%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .72; }
+.sky-disc::after { inset: -185%; background: radial-gradient(closest-side, var(--disc), transparent); opacity: .6; }
+.pacific-ridges { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mountains path { fill: color-mix(in srgb, var(--near) var(--depth), var(--far)); }
+.stars { color: #c5d8ff; opacity: 0; }
+.night .stars { opacity: .8; }
+.pacific-mist {
+  position: absolute;
+  inset: 43% -8% -5%;
+  background:
+    radial-gradient(ellipse 28% 42% at 17% 40%, var(--mist), transparent),
+    radial-gradient(ellipse 33% 48% at 82% 60%, var(--mist), transparent);
+  opacity: .26;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .contour::before { animation: contour-drift 32s ease-in-out infinite; }
-  .contour-east::before { animation-delay: -12s; }
+  .sky-disc { transition: top .75s ease, background .45s ease; }
+  .pacific-mist { animation: ridge-mist 52s ease-in-out infinite; }
 }
-@keyframes contour-drift {
-  0%, 100% { transform: translate(-.5%, -.5%) rotate(-2deg) scale(.98); }
-  50% { transform: translate(1%, .6%) rotate(2deg) scale(1.04); }
+@keyframes ridge-mist {
+  0%, 100% { transform: translate(-3%, 2%); opacity: .18; }
+  50% { transform: translate(4%, -4%); opacity: .34; }
 }
 @media (max-width: 780px) {
-  .contour {
-    width: 22vw;
-    mask-image: linear-gradient(to right, #000, rgb(0 0 0 / 30%) 28%, rgb(0 0 0 / 10%) 60%, transparent 100%);
-  }
-  .contour::before { width: 535px; height: max(1010px, 166svh); }
+  .pacific { mask-image: linear-gradient(to right, #000c, #0002 16%, transparent 42% 58%, #0002 84%, #000c); }
+  .sky-disc { right: 7%; width: clamp(25px, 5vw, 36px); opacity: .72; }
+  .pacific-ridges { height: 75%; top: 25%; opacity: .67; }
 }
 
 .resume-bar {
