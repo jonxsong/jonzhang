@@ -1,5 +1,6 @@
 const firstDay = "2026-11-11";
 const dayMs = 86_400_000;
+const monthDays = 30;
 
 export function pacificToday(now = new Date()) {
   return now.toLocaleDateString("sv-SE", { timeZone: "America/Los_Angeles" });
@@ -55,7 +56,7 @@ export async function getActivity(today = pacificToday(), load = fetchCalendar) 
   }
   if (days.length < 35) throw new Error("Expected at least five weeks of GitHub activity");
   const sum = rows => rows.reduce((total, day) => total + day.count, 0);
-  return { days: days.slice(-35), recent: sum(days.slice(-30)), total: sum(days) };
+  return { days: days.slice(-35), recent: sum(days.slice(-monthDays)), total: sum(days) };
 }
 
 const utc = { timeZone: "UTC" };
@@ -63,7 +64,15 @@ const shortDay = new Intl.DateTimeFormat("en-US", { ...utc, weekday: "short" });
 const shortMonth = new Intl.DateTimeFormat("en-US", { ...utc, month: "short" });
 const number = n => n.toLocaleString("en-US");
 
+const level = count => count === 0 ? 0 : count < 4 ? 1 : count < 10 ? 2 : count < 20 ? 3 : 4;
+
 export function renderActivity({ days, recent, total }) {
+  const recentDays = days.slice(-monthDays);
+  const peak = Math.max(1, ...recentDays.map(day => day.count));
+  const bars = recentDays.map(({ count }) => {
+    const height = Math.round(10000 * count / peak) / 100;
+    return `<i data-level="${level(count)}" style="height:${height}%"></i>`;
+  });
   const weekdays = days.slice(0, 7).map(({ date }) => {
     const day = new Date(date);
     return `<span class="activity-weekday" data-zh="${"日一二三四五六"[day.getUTCDay()]}">${shortDay.format(day)}</span>`;
@@ -76,14 +85,14 @@ export function renderActivity({ days, recent, total }) {
     const label = `${month} ${d} · ${number(count)} contribution${count === 1 ? "" : "s"}`;
     const zh = `${monthNumber}月${d}日 · ${number(count)} 次贡献`;
     const prefix = i === 0 || d === 1 ? `<small data-zh="${monthNumber}月">${month}</small>` : "";
-    const level = count === 0 ? 0 : count < 4 ? 1 : count < 10 ? 2 : count < 20 ? 3 : 4;
-    return `<button type="button" data-level="${level}" aria-label="${label}" data-label-zh="${zh}" title="${label}">
+    return `<button type="button" data-level="${level(count)}" aria-label="${label}" data-label-zh="${zh}" title="${label}">
             ${prefix}<time datetime="${date}">${d}</time>
           </button>`;
   });
   return {
     activityTotal: number(total),
     activityMonth: number(recent),
+    activityBars: bars.join(""),
     activityCalendar: [...weekdays, ...cells].join("\n          "),
   };
 }

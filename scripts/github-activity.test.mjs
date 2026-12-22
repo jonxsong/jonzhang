@@ -55,3 +55,25 @@ test("the rolling month crosses January 1 and leap day", async () => {
   assert.equal(mar.days.at(-2).date, "2028-02-29");
   assert.equal(mar.recent, 30);
 });
+
+test("daily bars use the last 30 dates, their own peak and the calendar's color levels", async () => {
+  const counts = yearOfOnes(2026);
+  counts.set("2026-11-21", 100); // Visible in the calendar, outside the monthly window.
+  counts.set("2026-11-22", 4);
+  counts.set("2026-12-01", 0);
+  counts.set("2026-12-06", 20);
+  counts.set("2026-12-21", 10);
+  const activity = await getActivity("2026-12-21", () => counts);
+  const { activityBars, activityCalendar } = renderActivity(activity);
+  const levels = html => Array.from(html.matchAll(/data-level="([0-4])"/g), match => match[1]);
+  const heights = Array.from(activityBars.matchAll(/height:\s*([\d.]+)%/g), match => Number(match[1]));
+  assert.deepEqual(levels(activityBars), levels(activityCalendar).slice(-30));
+  assert.deepEqual(heights, activity.days.slice(-30).map(day => day.count * 5));
+});
+
+test("an inactive month renders 30 zero-height bars", async () => {
+  const counts = yearOfOnes(2026);
+  for (const date of counts.keys()) counts.set(date, 0);
+  const { activityBars } = renderActivity(await getActivity("2026-12-21", () => counts));
+  assert.equal(activityBars.match(/height:\s*0(?:\.0+)?%/g)?.length, 30);
+});

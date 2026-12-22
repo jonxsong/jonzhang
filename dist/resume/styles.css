@@ -382,18 +382,41 @@
 #activity-heading a { display: flex; align-items: center; gap: 6px; }
 #activity-heading a:hover, #activity-heading a:focus-visible { color: var(--resume-accent); }
 .activity-body {
+  --weekday-height: 28px;
   display: grid;
   grid-template-columns: 37% minmax(0, 1fr);
   align-items: center;
   gap: 15px;
   margin-top: 26px;
 }
-.activity-stat { display: grid; gap: 4px; font-size: 17px; line-height: 1.35; }
-.activity-stat strong { font-size: 44px; line-height: 1; letter-spacing: -.062em; }
-.activity-stat > span:first-of-type { font-weight: 600; letter-spacing: -.03em; }
-.activity-stat > span:last-of-type { color: var(--muted); font-size: 13px; }
+.activity-stat {
+  min-width: 0;
+  padding: var(--weekday-height) 13% 0 3%;
+  font-size: 13px;
+}
+.activity-stat strong { display: block; font-size: 46px; line-height: 1; letter-spacing: -.065em; }
+.activity-caption {
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.55;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.activity-caption b { color: var(--ink); font-weight: 600; }
+.activity-caption span { white-space: nowrap; }
+.activity-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: end;
+  height: 42px;
+  gap: 2px;
+  margin-top: 16px;
+}
+.activity-bars i { min-height: 2px; border-radius: 2px; background: var(--shade); }
+.activity-bars i.is-active { background: var(--ink); }
 .activity-legend, .activity-weekday { color: var(--muted); font: 500 10px "DM Mono", monospace; }
-.activity-legend { display: flex; align-items: center; gap: 4px; margin-top: 18px; }
+.activity-legend { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
 .activity-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--shade); }
 .activity-legend span:first-child { margin-right: 3px; }
 .activity-legend span:last-child { margin-left: 3px; }
@@ -401,7 +424,7 @@
 .activity-calendar {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-template-rows: 28px repeat(5, 42px);
+  grid-template-rows: var(--weekday-height) repeat(5, 42px);
 }
 .activity-weekday { place-self: center; padding-bottom: 5px; }
 .github-activity [data-level="0"] { --shade: color-mix(in srgb, var(--muted) 12%, transparent); }
@@ -445,25 +468,23 @@
   white-space: nowrap;
 }
 @container (max-width: 480px) {
-  .activity-body { grid-template-columns: 33% minmax(0, 1fr); gap: 12px; }
-  .activity-calendar { grid-template-rows: 22px repeat(5, 36px); }
+  .activity-body { --weekday-height: 22px; gap: 10px; }
+  .activity-calendar { grid-template-rows: var(--weekday-height) repeat(5, 36px); }
   .activity-calendar button { font-size: 11px; margin: 1px; border-radius: 3px; }
-  .activity-stat { font-size: 14px; }
-  .activity-stat strong { font-size: 38px; }
-  .activity-stat > span:last-of-type { font-size: 11px; }
-  .activity-legend { gap: 2px; font-size: 9px; }
+  .activity-stat { padding-inline: 0 4%; font-size: 11px; }
+  .activity-stat strong { font-size: 37px; }
+  .activity-bars { height: 34px; gap: 1px; margin-top: 12px; }
+  .activity-legend { gap: 2px; font-size: 9px; margin-top: 9px; }
   .activity-legend i { height: 8px; width: 8px; }
 }
 @container (max-width: 400px) {
-  .activity-body { grid-template-columns: 101px minmax(0, 1fr); gap: 8px; }
-  .activity-calendar { grid-template-rows: 21px repeat(5, 32px); }
+  .activity-body { --weekday-height: 21px; gap: 6px; }
+  .activity-calendar { grid-template-rows: var(--weekday-height) repeat(5, 32px); }
   .activity-calendar small { font-size: 8px; }
 }
 @container (max-width: 330px) {
-  .activity-body { grid-template-columns: 91px minmax(0, 1fr); gap: 4px; }
-  .activity-stat { font-size: 13px; }
-  .activity-stat strong { font-size: 33px; }
-  .activity-stat > span:last-of-type { font-size: 10px; }
+  .activity-stat { font-size: 10px; }
+  .activity-stat strong { font-size: 34px; }
   .activity-legend i { width: 6px; height: 6px; }
   .activity-weekday { font-size: 9px; }
 }
