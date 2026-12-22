@@ -86,7 +86,7 @@
   // The clock always follows San Jose, even when the visitor changes the sky.
   const clock = strip.querySelector("time");
   const timeFormat = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short",
+    timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short",
   });
   let timer;
   function updateClock() {
@@ -94,7 +94,7 @@
     if (document.hidden) return;
     const now = new Date();
     clock.dateTime = now.toISOString();
-    clock.textContent = timeFormat.format(now);
+    clock.textContent = timeFormat.format(now).replace(/\s+(?=[AP]M)/, "");
     timer = setTimeout(updateClock, 60000 - now.getTime() % 60000);
   }
   updateClock();
