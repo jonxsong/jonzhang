@@ -48,7 +48,7 @@ The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or 
 ## ◎ Design details
 
 - Switch between English and Simplified Chinese. The browser remembers your language preference.
-- Set the sky to any hour of the day. The background follows that choice across pages.
+- Set the sky to any hour of the day. The contour lines drift slowly along the edges, stay in sync across pages, and settle into place when reduced motion is enabled.
 - GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage, its `/resume/` alias, and both collection pages as static HTML.
 - The [Upstream calendar](https://jonzhang.dev/#upstream) refreshes from [my public GitHub profile](https://github.com/jonxsong) on each deploy and twice daily at 12:17 a.m. and 6:17 p.m. Pacific time. The grid ends today and covers 35 days. The monthly count covers the latest 30 days, and the total starts on November 11, 2026.
 - Each project covers Focus, Stack, Data, Systems and Status, with a link to its source code.

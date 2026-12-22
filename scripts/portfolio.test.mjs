@@ -19,6 +19,21 @@ test("every page uses the scrollable layout and has unique anchors", () => {
   }
 });
 
+test("every page has both decorative contour layers and their generated artwork", () => {
+  const css = read("../dist/resume/styles.css");
+  for (const side of ["west", "east"]) {
+    const asset = "contour-" + side + ".svg";
+    assert.ok(css.includes(asset));
+    const mask = read("../dist/resume/" + asset);
+    assert.match(mask, /<path [^>]*d="M/);
+    assert.doesNotMatch(mask, /NaN|Infinity/);
+    for (const page of [home, projects, upstream]) {
+      const sky = page.match(/<div class="sky" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(sky?.includes("contour-" + side));
+    }
+  }
+});
+
 test("the JZ menu lists every section in order and routes between collections", () => {
   const labels = ["Home", "Experience", "Education", "Projects", "Stack", "Upstream", "Atlas", "Contact"];
   for (const [page, current, hrefs] of [

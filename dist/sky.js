@@ -49,14 +49,14 @@ const portfolioSky = (() => {
   }
 
   function start() {
-    // Tie each orb to the same ten-second clock, preserving its CSS delay.
+    // Keep the sky and contours in phase between pages, preserving CSS delays.
     // A new document and a restored history entry can have different timelines.
     const sky = document.querySelector(".sky");
     function syncBreathing() {
       // The document timeline starts at performance.timeOrigin. Using it directly
       // keeps a slow first frame from introducing a phase offset.
       for (const animation of sky.getAnimations({ subtree: true })) {
-        if (animation.animationName !== "sky-breathe") continue;
+        if (!["sky-breathe", "contour-drift"].includes(animation.animationName)) continue;
         const { duration } = animation.effect.getTiming();
         animation.startTime = -(performance.timeOrigin % duration);
       }

@@ -8,14 +8,64 @@
 .resume-page.night { --resume-accent: #b6c7ff; --muted: #bec9dc; }
 .resume-column { width: min(calc(100% - 40px), var(--reading-width)); margin-inline: auto; }
 .resume-page .sky {
+  --west: #258b89;
+  --east: #3967a3;
+  --gutter: max(0px, (100vw - var(--reading-width)) / 2);
   background: linear-gradient(155deg, color-mix(in srgb, var(--sky-mid) 64%, var(--paper)), color-mix(in srgb, var(--sky-base) 76%, var(--paper)) 70%);
 }
-.resume-page .orb { --strength: .38; }
+.resume-page.night .sky { --west: #5de4d2; --east: #91bafb; }
+.resume-page .orb { --strength: .32; }
 .resume-page .sky::after {
-  background-image: radial-gradient(circle, var(--resume-accent) 0.7px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 66%, #000);
-  opacity: .17;
+  background: linear-gradient(90deg, transparent, var(--paper) 42% 58%, transparent);
+  mask-image: none;
+  opacity: .36;
+}
+
+/* A fixed fade keeps the moving ridges in the margins at every reading width. */
+.contour {
+  --summit: 65%;
+  --tint: var(--west);
+  --map: url("./contour-west.svg");
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(20vw, var(--gutter) + 40px);
+  background: radial-gradient(ellipse 98% 55% at 14% var(--summit), color-mix(in srgb, var(--tint) 23%, transparent), transparent);
+  mask-image: linear-gradient(to right, #000 8%, rgb(0 0 0 / 75%) 51%, transparent 100%);
+  pointer-events: none;
+}
+.contour-east {
+  --summit: 36%;
+  --tint: var(--east);
+  --map: url("./contour-east.svg");
+  inset: 0 0 0 auto;
+  transform: scaleX(-1);
+}
+.contour::before {
+  content: "";
+  position: absolute;
+  left: 19%;
+  top: var(--summit);
+  width: max(700px, 140%);
+  height: max(1200px, 166vh, 76vw);
+  translate: -16.6667% -50%;
+  transform-origin: 16.6667% 50%;
+  background: var(--tint);
+  mask: var(--map) center / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contour::before { animation: contour-drift 32s ease-in-out infinite; }
+  .contour-east::before { animation-delay: -12s; }
+}
+@keyframes contour-drift {
+  0%, 100% { transform: translate(-.5%, -.5%) rotate(-2deg) scale(.98); }
+  50% { transform: translate(1%, .6%) rotate(2deg) scale(1.04); }
+}
+@media (max-width: 780px) {
+  .contour {
+    width: 22vw;
+    mask-image: linear-gradient(to right, #000, rgb(0 0 0 / 30%) 28%, rgb(0 0 0 / 10%) 60%, transparent 100%);
+  }
+  .contour::before { width: 535px; height: max(1010px, 166svh); }
 }
 
 .resume-bar {
