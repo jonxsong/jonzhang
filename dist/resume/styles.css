@@ -210,7 +210,7 @@
     transition: opacity .2s ease var(--delay, 0s), filter .23s ease var(--delay, 0s),
       translate .24s ease var(--delay, 0s), color .15s ease, flex-basis .32s cubic-bezier(.2,.8,.2,1);
   }
-  .section-menu summary path { transition: transform .22s ease; }
+  .section-menu summary path, .language-toggle path { transition: transform .22s ease; }
 }
 .resume-bar :is(.monogram, .section-menu summary, .language-toggle) {
   position: relative;
@@ -238,6 +238,14 @@
   stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+/* Orbit the two upright glyphs so the active language leads. */
+.language-toggle svg { overflow: visible; --turn: 0deg; }
+.language-toggle:lang(zh) svg { --turn: 180deg; }
+.language-toggle .glyph-en { --offset: -5.75px, -3px; }
+.language-toggle .glyph-zh { --offset: 5.75px, 3px; }
+.language-toggle path {
+  transform: rotate(var(--turn)) translate(var(--offset)) rotate(calc(-1 * var(--turn)));
 }
 .resume-bar .moon-icon, .night .resume-bar .sun-icon { display: none; }
 .night .resume-bar .moon-icon { display: block; }
@@ -285,7 +293,7 @@
   user-select: none;
 }
 .section-menu summary::-webkit-details-marker { display: none; }
-.section-menu summary path { transform-origin: center; }
+.section-menu summary path, .language-toggle path { transform-origin: center; }
 .section-menu[open] summary path:first-child { transform: rotate(45deg) translateY(3.5px); }
 .section-menu[open] summary path:last-child { transform: rotate(-45deg) translateY(-3.5px); }
 .section-menu summary::after, .language-toggle::after { content: attr(aria-label); }

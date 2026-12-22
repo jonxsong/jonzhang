@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=scroll-2" />
-    <link rel="stylesheet" href="/resume/styles.css?v=22" />
+    <link rel="stylesheet" href="/resume/styles.css?v=23" />
     <script src="/sky.js?v=4"></script>
   </head>
   <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
@@ -54,7 +54,10 @@
       </details>
       <div class="header-tools">
         <button class="language-toggle" type="button" aria-label="Switch to Chinese (中文)" data-label-zh="切换至英文 (English)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2.5V5m4 0c-1 5.3-4.8 9.8-10 12m2.5-9c1.7 3.5 3.5 5.4 6.5 7M12 21l4.5-11.5L21 21m-7.5-4h6"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="glyph-en" d="M7.5 17.75 12 6.25l4.5 11.5M9 13.75h6"/>
+            <path class="glyph-zh" d="M6.5 8h11M12 5.5V8m3.75 0C14.7 12.7 11.5 16.25 6.5 18.5M8.75 11c1.6 3.5 4.5 5.9 8.75 7.5"/>
+          </svg>
         </button>
         <div class="time-theme-control" id="time-theme-control">
           <div class="time-theme-panel"><div class="time-theme-body"><output id="time-output" for="time-slider">1 PM</output><input id="time-slider" type="range" min="6" max="24" step="1" value="13" aria-label="Time of day" aria-valuetext="1 PM, midday" /></div>
