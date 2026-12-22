@@ -1,55 +1,11 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    {{profileMeta}}
-    <link rel="canonical" href="https://jonzhang.dev/" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=signoff-2" />
-    <link rel="stylesheet" href="/resume/styles.css?v=14" />
-    <script src="/sky.js?v=1"></script>
-  </head>
-  <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
-    <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="sky-halo"></span><span class="grain"></span></div>
-    <script>portfolioSky.start();</script>
+{{intro}}
 
-    <header class="resume-bar" aria-label="Site header">
-      <div class="resume-column resume-bar-inner">
-        <a class="monogram" href="#top" aria-label="Jon Zhang — go to top">JZ<span>.</span></a>
-        <nav class="resume-navigation" aria-label="Résumé sections">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#upstream">Upstream</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        {{headerTools}}
-      </div>
-    </header>
-
-    <main class="resume-column" id="top">
-      <section class="resume-intro" aria-labelledby="intro-title">
-        <div class="resume-intro-heading"><div class="resume-intro-copy">{{introHeading}}</div>{{portrait}}</div>
-        {{introBio}}
-      </section>
-
-      <section class="resume-section" id="experience" aria-labelledby="resume-experience-title">
-        <h2 id="resume-experience-title">Experience</h2>
-        {{experience}}
-      </section>
-
-      <section class="resume-section resume-education" id="education" aria-labelledby="resume-education-title">
-        <h2 id="resume-education-title">Education</h2>
-        {{education}}
-      </section>
+      {{experience}}
 
       <section class="resume-section" id="projects" aria-labelledby="resume-projects-title">
         <h2 id="resume-projects-title">Projects</h2>
         {{projects}}
-        <a class="text-link resume-see-all" href="/projects/">See all projects <span aria-hidden="true">↗</span></a>
+        <a class="text-link resume-see-all" data-collection href="/projects/">See all projects <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="resume-section" id="tech-stack" aria-labelledby="resume-stack-title">
@@ -59,12 +15,8 @@
 
       <section class="resume-section" id="upstream" aria-labelledby="resume-upstream-title">
         <h2 id="resume-upstream-title">Upstream</h2>
-        <div class="resume-subheading">
-          <h3>Merged Pull Requests</h3>
-          <span>{{mergedCount}}</span>
-        </div>
-        <ul class="contribution-list" role="list">{{contributions}}</ul>
-        <a class="text-link resume-see-all" href="/upstream/">See upstream contributions <span aria-hidden="true">↗</span></a>
+        {{contributions}}
+        <a class="text-link resume-see-all" data-collection href="/upstream/">See upstream contributions <span aria-hidden="true">↗</span></a>
         <div class="github-activity" role="group" aria-labelledby="activity-heading">
           <div class="resume-subheading">
             <h3 id="activity-heading">
@@ -127,30 +79,4 @@
         </div>
       </section>
 
-      <section class="resume-section" id="contact" aria-labelledby="resume-contact-title">
-        <h2 id="resume-contact-title">Contact</h2>
-        <div class="resume-contact-primary">
-          <a class="text-link resume-email" href="mailto:{{email}}">{{emailIcon}}{{email}}</a>
-          <div id="resume-email-actions" hidden>
-            <a href="mailto:{{email}}">Mail app <span aria-hidden="true">↗</span></a>
-            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{email}}" target="_blank" rel="noreferrer">Gmail <span aria-hidden="true">↗</span></a>
-            <a href="https://outlook.live.com/mail/deeplink/compose?to={{email}}" target="_blank" rel="noreferrer">Outlook <span aria-hidden="true">↗</span></a>
-            <button type="button" aria-live="polite">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>
-              <span>Copy email</span><span hidden>Copied</span>
-            </button>
-            <p role="status" hidden>Address selected. Copy it manually.</p>
-          </div>
-          <a class="text-link" href="{{meetingUrl}}" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span>Book a meeting <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="resume-contact-links">{{contactLinks}}</div>
-      </section>
-
-      <footer class="resume-footer"><strong>Jon Zhang</strong><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-    </main>
-    <script src="/resume/activity.js?v=2"></script>
-    <script src="/footer.js?v=4"></script>
-    <script src="/app.js?v=bio-1"></script>
-    <script src="/resume/travel.js?v=2"></script>
-  </body>
-</html>
+      {{contact}}

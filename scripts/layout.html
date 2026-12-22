@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#080c15" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jon Zhang" />
+    <meta property="og:url" content="https://jonzhang.dev/{{path}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{socialDescription}}" />
+    <meta property="og:image" content="https://jonzhang.dev/assets/social-preview.jpg?v=5" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jon Zhang, GenAI / Agentic AI Engineer. An ink portrait on a dusk gradient." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{socialDescription}}" />
+    <meta name="twitter:image" content="https://jonzhang.dev/assets/social-preview-x.jpg?v=5" />
+    <meta name="twitter:image:alt" content="Jon Zhang, GenAI / Agentic AI Engineer. An ink portrait on a dusk gradient." />
+    <title>{{title}}</title>
+    {{person}}
+    <link rel="canonical" href="https://jonzhang.dev/{{path}}" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=scroll-1" />
+    <link rel="stylesheet" href="/resume/styles.css?v=15" />
+    <script src="/sky.js?v=1"></script>
+  </head>
+  <body class="resume-page" data-page-title-en="{{title}}" data-page-title-zh="{{titleZh}}">
+    <div class="sky" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="sky-halo"></span><span class="grain"></span></div>
+    <script>portfolioSky.start();</script>
+
+    <header class="resume-bar" aria-label="Site header">
+      <div class="resume-column resume-bar-inner">
+        <a class="monogram" href="{{home}}" aria-label="Jon Zhang — home" data-label-zh="张凯淞首页">JZ<span>.</span></a>
+        <nav class="resume-navigation" aria-label="Résumé sections">
+          {{navigation}}
+        </nav>
+        <div class="header-tools">
+          <div class="language-switcher compact" role="group" aria-label="Choose portfolio language">
+            <button class="language-option active" type="button" data-language="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button class="language-option" type="button" data-language="zh" aria-pressed="false">中文</button>
+          </div>
+          <div class="time-theme-control" id="time-theme-control">
+            <div class="time-theme-panel"><div class="time-theme-body"><output id="time-output" for="time-slider">1 PM</output><input id="time-slider" type="range" min="0" max="23" step="1" value="13" aria-label="Time of day" aria-valuetext="1 PM, midday" /></div>
+              <button class="icon-button time-button" id="time-button" type="button" aria-label="Choose time of day" aria-describedby="sky-tooltip"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
+            </div>
+            <span class="control-tooltip" id="sky-tooltip" role="tooltip">Choose a time to change the sky color.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="resume-column" id="top">
+      {{content}}
+
+      <footer class="resume-footer"><strong>Jon Zhang</strong><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </main>
+    {{homeScripts}}
+    <script src="/footer.js?v=6"></script>
+    <script src="/app.js?v=scroll-1"></script>
+  </body>
+</html>

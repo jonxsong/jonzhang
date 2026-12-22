@@ -1,7 +1,3 @@
-const siteConfig = {
-  meetingUrl: "https://calendar.app.google/avn783Ta5CCPeqHj7"
-};
-
 const translationsZh = {
   "Hi, I’m Jon Zhang": "你好，我是张凯淞",
   "Jon Zhang": "张凯淞",
@@ -352,8 +348,6 @@ const translationsZh = {
   "Upstream": "上游贡献",
   "Back to top": "返回顶部",
   "Choose a time to change the sky color.": "选择一天中的时间来切换天空色彩。",
-  "Switch to the scrollable résumé.": "切换到可滚动的简历。",
-  "Switch to page view.": "切换到分页视图。",
   "UPSTREAM": "上游贡献",
   "EXPERIENCE": "工作经历",
   "PROJECTS": "项目",
@@ -386,11 +380,9 @@ const translationsZh = {
   "Daily Drivers": "日常工具",
   "See upstream contributions": "查看上游贡献",
   "Merged Pull Requests": "已合并的拉取请求",
-  "28 pull requests in 9 repositories": "9 个仓库 · 28 个拉取请求",
-  "Open pull requests": "开放的拉取请求",
-  "16 pull requests in 13 repositories": "13 个仓库 · 16 个拉取请求",
+  "Open Pull Requests": "开放的拉取请求",
   "Issues Found": "发现的问题",
-  "30 issues in 15 repositories": "15 个仓库 · 30 个问题",
+  "Back to portfolio": "返回主页",
   "View more": "查看更多",
   "Show fewer": "收起",
   "Open": "开放",
@@ -641,8 +633,6 @@ const attributeTranslationsZh = {
   "Quick links": "快捷链接",
   "Time of day": "一天中的时间",
   "Choose time of day": "选择一天中的时间",
-  "Switch to scroll view": "切换到滚动视图",
-  "Switch to page view": "切换到分页视图",
   "Résumé sections": "简历章节",
   "Choose portfolio language": "选择作品集语言",
   "Jon Zhang on Instagram": "张凯淞的 Instagram",
@@ -734,16 +724,6 @@ function setLanguage(language, persist = true) {
   if (persist) localStorage.setItem("jon-language", currentLanguage);
 }
 
-const toast = document.querySelector("#toast");
-let toastTimer;
-function showToast(message) {
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
-}
-
 const timeControl = document.querySelector("#time-theme-control");
 const timeButton = document.querySelector("#time-button");
 const timeSlider = document.querySelector("#time-slider");
@@ -792,7 +772,10 @@ function syncTimeControl() {
 }
 syncTimeControl();
 window.addEventListener("pageshow", event => {
-  if (event.persisted) syncTimeControl();
+  if (event.persisted) {
+    setLanguage(localStorage.getItem("jon-language"), false);
+    syncTimeControl();
+  }
 });
 setLanguage(currentLanguage, false);
 document.querySelectorAll(".language-option").forEach((button) => {
@@ -810,7 +793,7 @@ document.addEventListener("click", (event) => {
   if (timeControl && !timeControl.contains(event.target)) timeControl.classList.remove("open");
 });
 
-const tooltipControls = document.querySelectorAll(".header-tools :is(.time-theme-control, .layout-control)");
+const tooltipControls = document.querySelectorAll(".header-tools .time-theme-control");
 tooltipControls.forEach((control) => {
   const allowTooltip = () => control.removeAttribute("data-tooltip-dismissed");
   control.addEventListener("pointerleave", allowTooltip);
@@ -887,99 +870,80 @@ if (emailActions) {
   });
 }
 
-const resumeReturn = document.querySelector("[data-resume-return]");
-if (resumeReturn) {
-  const pageHome = resumeReturn.getAttribute("href");
-  const classicRoutes = new Map([
-    ["#experience", "/experience/"],
-    ["#education", "/experience/"],
-    ["#projects", "/projects/"],
-    ["#tech-stack", "/projects/"],
-    ["#upstream", "/upstream/"],
-    ["#contact", "/contact/"],
-  ]);
-  function updateClassicRoute() {
-    // Retarget bookmarks made before the Upstream rename without adding a history entry.
-    if (location.hash === "#open-source") {
-      location.replace("#upstream");
-      return;
-    }
-    resumeReturn.href = classicRoutes.get(location.hash) ?? pageHome;
+// Keep old bookmarks useful, including links to individual projects and jobs.
+function followBookmark() {
+  if (location.hash === "#open-source") {
+    location.replace("#upstream");
+    return;
   }
-  updateClassicRoute();
-  window.addEventListener("hashchange", updateClassicRoute);
+  const entry = document.getElementById(location.hash.slice(1));
+  if (entry?.matches("details.resume-entry")) {
+    document.documentElement.classList.add("restoring-position");
+    entry.open = true;
+    entry.scrollIntoView({ behavior: "instant" });
+    document.documentElement.classList.remove("restoring-position");
+  }
+}
+followBookmark();
+window.addEventListener("hashchange", followBookmark);
+
+// Carry the visible link's position across a round trip. Ordinary links still
+// work for bookmarks, new tabs and visitors who block session storage.
+const positionKey = "jon-portfolio-position";
+function takePosition() {
+  try {
+    const value = sessionStorage.getItem(positionKey);
+    sessionStorage.removeItem(positionKey);
+    return JSON.parse(value);
+  } catch { return null; }
 }
 
-document.querySelectorAll(".meeting-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (siteConfig.meetingUrl) window.open(siteConfig.meetingUrl, "_blank", "noopener,noreferrer");
-    else showToast("Meeting link is ready to connect — add your calendar URL in app.js.");
-  });
-});
-
-const projectEntries = document.querySelectorAll(".project-entry");
-projectEntries.forEach((entry) => {
-  entry.addEventListener("toggle", () => {
-    if (!entry.open) return;
-    projectEntries.forEach((other) => {
-      if (other !== entry) other.open = false;
-    });
-    requestAnimationFrame(() => entry.scrollIntoView({ behavior: "smooth", block: "start" }));
-  });
-});
-
-function openProjectFromHash() {
-  const key = decodeURIComponent(window.location.hash.slice(1));
-  if (!key) return;
-  const entry = document.getElementById(key);
-  if (!(entry instanceof HTMLDetailsElement) || !entry.classList.contains("project-entry")) return;
-  entry.open = true;
-  window.setTimeout(() => entry.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+function savePosition(event, position) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+  try { sessionStorage.setItem(positionKey, JSON.stringify(position)); } catch { /* Use the section link. */ }
 }
 
-openProjectFromHash();
-window.addEventListener("hashchange", openProjectFromHash);
-
-const marketSignal = document.querySelector("[data-market-signal]");
-const winProbability = document.querySelector("[data-win-probability]");
-const winBar = document.querySelector("[data-win-bar]");
-const orbitAlignment = document.querySelector("[data-orbit-alignment]");
-const orbitBar = document.querySelector("[data-orbit-bar]");
-const marketValues = ["+18.4%", "+21.7%", "+16.9%", "+24.2%", "+19.8%"];
-const winValues = [72, 61, 78, 68, 84, 74];
-const orbitValues = [86, 91, 88, 94, 89];
-let projectMetricStep = 0;
-
-function animateMetric(element, value) {
-  if (!element) return;
-  element.textContent = value;
-  element.classList.add("metric-tick");
-  window.setTimeout(() => element.classList.remove("metric-tick"), 420);
-}
-
-function advanceProjectMetrics() {
-  if (document.hidden) return;
-  projectMetricStep += 1;
-  animateMetric(marketSignal, marketValues[projectMetricStep % marketValues.length]);
-  const winValue = winValues[projectMetricStep % winValues.length];
-  animateMetric(winProbability, `${winValue}%`);
-  if (winBar) winBar.style.width = `${winValue}%`;
-  const orbitValue = orbitValues[projectMetricStep % orbitValues.length];
-  animateMetric(orbitAlignment, `${orbitValue}%`);
-  if (orbitBar) orbitBar.style.width = `${orbitValue}%`;
-}
-
-window.setInterval(advanceProjectMetrics, 2200);
-
-const experienceEntries = document.querySelectorAll(".experience-entry");
-experienceEntries.forEach((entry) => {
-  entry.addEventListener("toggle", () => {
-    if (!entry.open) return;
-    experienceEntries.forEach((other) => {
-      if (other !== entry) other.open = false;
+const returnLink = document.querySelector("[data-return]");
+const position = takePosition();
+if (returnLink) {
+  if (position?.section === returnLink.hash) {
+    history.replaceState({ position }, "");
+  }
+  const saved = history.state?.position;
+  if (saved?.section === returnLink.hash) {
+    returnLink.addEventListener("click", event => savePosition(event, saved));
+  }
+} else {
+  document.querySelectorAll("[data-collection]").forEach(link => {
+    link.addEventListener("click", event => {
+      const saved = {
+        section: "#" + link.closest("section").id,
+        offset: link.getBoundingClientRect().top,
+        open: [...document.querySelectorAll("details[open]")].map(entry => entry.id),
+      };
+      savePosition(event, saved);
+      history.replaceState({ position: saved }, "");
     });
   });
-});
+
+  const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+  const saved = back ? history.state?.position : position;
+  if (saved && (back || saved.section === location.hash)) {
+    const link = document.getElementById(saved.section.slice(1))?.querySelector("[data-collection]");
+    if (link) {
+      document.documentElement.classList.add("restoring-position");
+      for (const entry of document.querySelectorAll("details")) entry.open = saved.open.includes(entry.id);
+      window.addEventListener("pageshow", async () => {
+        await document.fonts.ready;
+        requestAnimationFrame(() => {
+          window.scrollBy({ top: link.getBoundingClientRect().top - saved.offset, behavior: "instant" });
+          link.focus({ preventScroll: true });
+          document.documentElement.classList.remove("restoring-position");
+        });
+      }, { once: true });
+    }
+  }
+}
 
 const portraitPreview = new URLSearchParams(window.location.search).get("portrait") === "play";
 const portraitMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -1005,111 +969,6 @@ if (portrait && (portraitPreview || !portraitMotion.matches)) {
 }
 document.documentElement.classList.remove("portrait-pending");
 
-const projectGrid = document.getElementById("selected-projects-grid");
-const projectSlots = [...(projectGrid?.querySelectorAll(".project-index-slot") ?? [])].map((slot) => ({
-  cards: [...slot.querySelectorAll(".project-index-card")],
-  current: 0
-}));
-if (projectSlots.length > 0) {
-  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  const rotationDelay = 1500;
-  const fadeDuration = 950;
-  let nextSlot = 0;
-  const activePointers = new Set();
-  let activeFade;
-  let timer;
-
-  function canRotateProjects() {
-    return !document.hidden
-      && activePointers.size === 0 && !projectGrid.contains(document.activeElement);
-  }
-
-  function commitProjectCard(slot, index, incoming, outgoing) {
-    outgoing.hidden = true;
-    incoming.hidden = false;
-    slot.current = index;
-    nextSlot = (nextSlot + 1) % projectSlots.length;
-  }
-
-  function finishProjectFade(commit) {
-    if (!activeFade) return;
-    const { slot, index, incoming, outgoing, animations } = activeFade;
-    activeFade = undefined;
-    if (commit) {
-      commitProjectCard(slot, index, incoming, outgoing);
-    } else {
-      incoming.hidden = true;
-    }
-    incoming.inert = false;
-    animations.forEach((animation) => animation.cancel());
-  }
-
-  function rotateProjectSlot() {
-    if (activeFade || !canRotateProjects()) return;
-    const slot = projectSlots[nextSlot];
-    const index = (slot.current + 1) % slot.cards.length;
-    const incoming = slot.cards[index];
-    const outgoing = slot.cards[slot.current];
-    if (motionPreference.matches || typeof incoming.animate !== "function") {
-      commitProjectCard(slot, index, incoming, outgoing);
-      return;
-    }
-    // Keep the outgoing link in place and make the overlaid incoming card non-interactive.
-    incoming.inert = true;
-    incoming.hidden = false;
-    const options = { duration: fadeDuration, easing: "ease-in-out", fill: "both" };
-    const animations = [
-      incoming.animate([{ opacity: 0 }, { opacity: 1 }], options),
-      outgoing.animate([{ opacity: 1 }, { opacity: .85, offset: .5 }, { opacity: 0 }], options)
-    ];
-    const fade = { slot, index, incoming, outgoing, animations };
-    activeFade = fade;
-    Promise.all(animations.map((animation) => animation.finished)).then(() => {
-      if (activeFade !== fade) return;
-      finishProjectFade(canRotateProjects());
-    }, () => {});
-  }
-
-  function scheduleRotation() {
-    clearInterval(timer);
-    if (document.readyState !== "complete" || !canRotateProjects()) {
-      finishProjectFade(false);
-      return;
-    }
-    timer = setInterval(rotateProjectSlot, rotationDelay);
-  }
-
-  // Idle hover must not freeze the carousel. A press keeps the link stable through the click.
-  projectGrid.addEventListener("pointerdown", (event) => {
-    activePointers.add(event.pointerId);
-    scheduleRotation();
-  });
-  function releaseProjectPointer(event) {
-    if (activePointers.delete(event.pointerId)) scheduleRotation();
-  }
-  window.addEventListener("pointerup", releaseProjectPointer, true);
-  window.addEventListener("pointercancel", releaseProjectPointer, true);
-  window.addEventListener("blur", () => {
-    activePointers.clear();
-    scheduleRotation();
-  });
-  projectGrid.addEventListener("focusin", scheduleRotation);
-  projectGrid.addEventListener("focusout", () => queueMicrotask(scheduleRotation));
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) activePointers.clear();
-    scheduleRotation();
-  });
-  motionPreference.addEventListener("change", () => {
-    finishProjectFade(false);
-    scheduleRotation();
-  });
-  if (document.readyState === "complete") {
-    scheduleRotation();
-  } else {
-    window.addEventListener("load", scheduleRotation, { once: true });
-  }
-}
-
 document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) => {
   const contributionList = document.getElementById(contributionToggle.getAttribute("aria-controls"));
   const extraContributions = Array.from(contributionList?.children ?? []).slice(3);
@@ -1129,20 +988,8 @@ document.querySelectorAll(".contribution-toggle").forEach((contributionToggle) =
     contributionToggle.addEventListener("click", () => {
       const expanded = contributionToggle.getAttribute("aria-expanded") !== "true";
       setContributionsExpanded(expanded);
-      if (expanded) extraContributions[0].querySelector("a")?.focus();
+      if (expanded) extraContributions[0].querySelector("a")?.focus({ preventScroll: true });
+      else contributionToggle.scrollIntoView({ block: "nearest", behavior: "instant" });
     });
   }
-});
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: .12 });
-document.querySelectorAll(".reveal").forEach((el, index) => {
-  el.style.transitionDelay = `${Math.min(index % 3, 2) * 70}ms`;
-  observer.observe(el);
 });

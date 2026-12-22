@@ -4,99 +4,104 @@ import { places } from "./travel.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
-// Read the published pages so résumé edits, project links, and contribution updates
-// appear in both layouts on the same deploy.
-const pageHome = read("../dist/portfolio/index.html");
-const experience = read("../dist/experience/index.html");
-const projects = read("../dist/projects/index.html");
-const upstream = read("../dist/upstream/index.html");
-const contact = read("../dist/contact/index.html");
+const layout = read("./layout.html");
+const content = name => read(`./content/${name}.html`).trim();
 
-function extract(html, pattern, name) {
-  const match = html.match(pattern);
-  if (!match) throw new Error("Résumé build could not find " + name + ".");
-  return match[1].trim();
+function render(template, fields) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+    if (!Object.hasOwn(fields, key)) throw new Error("Missing template field " + key);
+    return fields[key];
+  });
 }
 
-function entries(html, pattern, name) {
-  const matches = [...html.matchAll(pattern)];
-  if (!matches.length) throw new Error("Résumé build found no " + name + ".");
-  return matches;
+const sections = { experience: "Experience", projects: "Projects", upstream: "Upstream", contact: "Contact" };
+function writePage({ slug = "", title, titleZh, description, socialDescription = description, body }) {
+  const navigation = Object.entries(sections).map(([id, label]) => {
+    if (slug === id) return `<a href="#top" aria-current="page">${label}</a>`;
+    const href = !slug ? "#" + id : ["projects", "upstream"].includes(id) ? `/${id}/` : "/#" + id;
+    return `<a href="${href}">${label}</a>`;
+  }).join("\n          ");
+  const path = slug ? slug + "/" : "";
+  const html = render(layout, {
+    title, titleZh, description, socialDescription, path, navigation,
+    home: slug ? "/" : "#top",
+    content: body,
+    person: slug ? "" : content("person"),
+    homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',
+  });
+  // Preserve the original résumé URL as an alias with the homepage canonical URL.
+  for (const folder of slug ? [path] : ["", "resume/"]) {
+    const directory = new URL("../dist/" + folder, import.meta.url);
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(new URL("index.html", directory), html);
+  }
 }
 
-// Share the page view's title, social cards and Person data with the homepage.
-const profileMeta = extract(pageHome, /(<meta name="description"[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>)/, "profile metadata")
-  .replace('property="og:url" content="https://jonzhang.dev/portfolio/"', 'property="og:url" content="https://jonzhang.dev/"');
+const projects = content("projects").match(/<details\b[^>]*>[\s\S]*?<\/details>/g);
+const groups = [
+  { id: "merged-prs", list: "merged-pr-list", label: "Merged Pull Requests" },
+  { id: "open-prs", list: "open-pr-list", label: "Open Pull Requests" },
+  { id: "issues-found", list: "issues-found-list", label: "Issues Found" },
+];
+const upstream = content("upstream");
+const rowsByList = new Map(
+  [...upstream.matchAll(/<ul class="contribution-list" id="([^"]+)" role="list">([\s\S]*?)<\/ul>/g)]
+    .map(([, id, html]) => [id, html.match(/<li class="contribution">[\s\S]*?<\/li>/g)])
+);
 
-const headerTools = extract(pageHome, /(<div class="header-tools">[\s\S]*?)\s*<\/header>/, "header controls")
-  .replace('href="/" aria-label="Switch to scroll view"', 'href="/portfolio/" data-resume-return aria-label="Switch to page view"')
-  .replace('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h6"/>', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/>')
-  .replace("Switch to the scrollable résumé.", "Switch to page view.");
-if (!headerTools.includes("data-resume-return")) throw new Error("Résumé build could not set up the return link.");
-
-const introHeading = extract(pageHome, /<div class="home-intro-copy">([\s\S]*?)<div class="home-bio">/, "intro heading");
-const introBio = extract(pageHome, /(<div class="home-bio">[\s\S]*?<\/div>)/, "intro biography");
-// Frame the same ink layers around the head and shoulders in the narrow column.
-const portrait = extract(pageHome, /(<svg class="home-portrait"[\s\S]*?<\/svg>)/, "ink portrait")
-  .replace('viewBox="0 0 1086 1448"', 'viewBox="192 18 720 744"');
-
-function resumeEntry({ id, kind, logo, title, subtitle, meta = "", description, body }) {
-  return `<details class="resume-entry resume-${kind}" id="${id}">
-    <summary>
-      ${logo}
-      <h3>${title}</h3>
-      <span class="resume-subtitle">${subtitle}</span>
-      ${meta}
-      <span class="resume-description">${description}</span>
-    </summary>
-    <div class="resume-details">${body}</div>
-  </details>`;
+function contributionGroup({ id, list, label }, preview = false) {
+  const rows = rowsByList.get(list);
+  if (!rows?.length) throw new Error("Missing contributions in " + list);
+  const repos = new Set(rows.map(row => row.match(/https:\/\/github\.com\/([^/]+\/[^/]+)\//)[1])).size;
+  const issues = id === "issues-found";
+  const summary = `${rows.length} ${issues ? "issues" : "pull requests"} in ${repos} repositories`;
+  const summaryZh = `${repos} 个仓库中的 ${rows.length} 个${issues ? "问题" : "拉取请求"}`;
+  const heading = preview ? "h3" : "h2";
+  const visible = preview ? rows.slice(0, 3) : rows;
+  const group = `<div class="resume-subheading contribution-heading">
+          <${heading} id="${id}-title">${label}</${heading}>
+          <span data-zh="${summaryZh}">${summary}</span>
+        </div>
+        <ul class="contribution-list" id="${list}" role="list">
+          ${visible.join("\n          ")}
+        </ul>`;
+  if (preview) return group;
+  // With JavaScript disabled every contribution remains readable.
+  return `<section class="contribution-section" id="${id}" aria-labelledby="${id}-title">
+        ${group}
+        <button class="text-link contribution-toggle" type="button" aria-controls="${list}" aria-expanded="false" hidden>
+          <span data-collapsed-label>View more</span><span data-expanded-label hidden>Show fewer</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4" /></svg>
+        </button>
+      </section>`;
 }
 
-const career = entries(experience, /<article class="career-entry reveal" id="([^"]+)">([\s\S]*?)<\/article>/g, "experience entries")
-  .map(([, id, html]) => {
-    const meta = extract(html, /<div class="career-meta">([\s\S]*?)<\/div>/, id + " dates and location");
-    const highlights = extract(html, /(<ul class="career-highlights">[\s\S]*?<\/ul>)/, id + " highlights");
-    const impact = extract(html, /(<p class="career-impact">[\s\S]*?<\/p>)/, id + " impact");
-    return resumeEntry({
-      id,
-      kind: "job",
-      logo: extract(html, /(<span class="career-logo">[\s\S]*?<\/span>)/, id + " logo"),
-      title: extract(html, /<h2>([\s\S]*?)<\/h2>/, id + " company"),
-      subtitle: extract(html, /<\/h2><p>([\s\S]*?)<\/p>/, id + " role"),
-      meta: `<span class="career-meta">${meta}</span>`,
-      description: extract(html, /<p class="career-summary">([\s\S]*?)<\/p>/, id + " summary"),
-      body: highlights + "\n" + impact,
-    });
-  }).join("\n");
+function collection(slug, body) {
+  return `<article class="collection">
+        <header class="collection-heading">
+          <h1>${sections[slug]}</h1>
+        </header>
+        ${body}
+        <div class="collection-return">
+          <a class="text-link" data-return href="/#${slug}"><span aria-hidden="true">←</span> Back to portfolio</a>
+        </div>
+      </article>`;
+}
 
-const education = extract(experience, /<div class="education-list">([\s\S]*?)<\/section>/, "education")
-  .replace(/<\/div>\s*$/, "");
-
-// Keep the featured projects in sync with the three initially visible page-view cards.
-const projectById = new Map(entries(projects, /<details class="project-entry[^"]*" id="([^"]+)">([\s\S]*?)<\/details>/g, "projects")
-  .map(([, id, html]) => [id, html]));
-const projectEntries = entries(pageHome, /<a class="project-index-card" href="\/projects\/#([^"]+)"/g, "featured projects")
-  .slice(0, 3)
-  .map(([, id]) => {
-    const html = projectById.get(id);
-    if (!html) throw new Error("Missing featured project " + id);
-    const highlights = extract(html, /(<ul class="project-highlights">[\s\S]*?<\/ul>)/, id + " highlights");
-    const facts = extract(html, /<div class="project-spec">\s*(<dl>[\s\S]*?<\/dl>)/, id + " specifications");
-    const actions = extract(html, /<div class="project-detail-actions">([\s\S]*?)<\/div>/, id + " links")
-      .replace(/class="button button-(?:primary|ghost)"/g, 'class="text-link"');
-    return resumeEntry({
-      id,
-      kind: "project",
-      logo: extract(html, /(<img class="project-logo"[^>]+>)/, id + " logo"),
-      title: extract(html, /class="project-name"><img [^>]+>([^<]+)<\/strong>/, id + " name"),
-      subtitle: extract(html, /class="project-meta"><span>([^<]+)<\/span>/, id + " type"),
-      description: extract(html, /class="project-description">([\s\S]*?)<\/span>/, id + " description"),
-      body: `${highlights}
-        <div class="project-spec">${facts}</div>
-        <div class="resume-project-links">${actions}</div>`,
-    });
-  }).join("\n");
+writePage({
+  slug: "projects",
+  title: "Projects — Jon Zhang",
+  titleZh: "项目 — 张凯淞",
+  description: "Selected projects by Jon Zhang across GenAI, data systems, mobile products, recommendation systems, and developer infrastructure.",
+  body: collection("projects", projects.join("\n")),
+});
+writePage({
+  slug: "upstream",
+  title: "Upstream — Jon Zhang",
+  titleZh: "上游贡献 — 张凯淞",
+  description: "Jon Zhang’s open source pull requests and issue reports, with notes on what changed and what was found.",
+  body: collection("upstream", groups.map(group => contributionGroup(group)).join("\n")),
+});
 
 // Match the profile README's icon groups. Labels stay selectable and the
 // local SVG symbols follow the time of day selected on the portfolio.
@@ -122,29 +127,6 @@ const techStack = stackGroups.map(([category, accent, tools]) => {
         </div>`;
 }).join("\n        ");
 
-const mergedCount = extract(upstream, /id="merged-prs-title">[^<]*<\/h2>\s*<span>([^<]+)<\/span>/, "merged pull request count");
-const mergedList = extract(upstream, /<ul class="contribution-list" id="merged-pr-list"[^>]*>([\s\S]*?)<\/ul>/, "merged pull requests");
-const contributions = entries(mergedList, /(<li class="contribution">[\s\S]*?<\/li>)/g, "merged pull requests")
-  .slice(0, 3)
-  .map(([, row]) => row)
-  .join("\n");
-
-const directory = extract(contact, /<section class="contact-directory[^"]*"[^>]*>([\s\S]*?)<\/section>/, "contact directory");
-const email = extract(directory, /href="mailto:([^"]+)"/, "email address");
-const contactIcon = (html) => extract(html, /(<span class="contact-icon"[\s\S]*?<\/span>)/, "contact icon");
-const emailIcon = contactIcon(extract(directory, /href="mailto:[^"]+">([\s\S]*?)<\/a>/, "email link"));
-// In scroll view, put the résumé first and X last, preserving directory order in between.
-const contactRank = ({ label }) => label === "Résumé" ? -1 : label === "X" ? 1 : 0;
-const contactLinks = entries(directory, /<a\b([^>]*)>([\s\S]*?)<\/a>/g, "contact links")
-  .filter(([, attributes]) => !attributes.includes('href="mailto:'))
-  .map(([, attributes, html]) => {
-    const label = extract(html, /<strong>([\s\S]*?)<\/strong>/, "contact label");
-    return { label, link: "<a" + attributes + ">" + contactIcon(html) + "<span>" + label + "</span></a>" };
-  })
-  .sort((a, b) => contactRank(a) - contactRank(b))
-  .map(({ link }) => link)
-  .join("\n");
-
 // Render individual map links so a destination still opens without JavaScript.
 const placePins = places.map(([name, zh, lat, lon, scene]) => {
   const mapUrl = `https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lon}#map=8/${lat}/${lon}`;
@@ -155,36 +137,20 @@ const placePins = places.map(([name, zh, lat, lon, scene]) => {
     style="left:${left}%;top:calc(50% + ${offset}cqw)"></a>`;
 }).join("\n");
 
-const sections = {
-  ...renderActivity(await getActivity()),
-  profileMeta,
-  placePins,
-  countryCount: new Set(places.map(([, , , , , country]) => country)).size,
-  title: extract(pageHome, /<title>([^<]+)<\/title>/, "homepage title"),
-  titleZh: extract(pageHome, /data-page-title-zh="([^"]+)"/, "Chinese homepage title"),
-  headerTools,
-  introHeading,
-  portrait,
-  introBio,
-  experience: career,
-  education,
-  projects: projectEntries,
-  techStack,
-  contributions,
-  mergedCount,
-  emailIcon,
-  email,
-  meetingUrl: extract(read("../dist/llms.txt"), /\[Book a meeting\]\((https:\/\/[^)\s]+)\)/, "meeting link"),
-  contactLinks,
-};
-
-const html = read("./resume.html").replace(/\{\{(\w+)\}\}/g, (_, name) => {
-  if (!(name in sections)) throw new Error("Unknown résumé template field " + name + ".");
-  return sections[name];
+writePage({
+  title: "Jon Zhang — GenAI / Agentic AI Engineer",
+  titleZh: "张凯淞 — 生成式 AI / 智能体 AI 工程师",
+  description: "Jon Zhang is a GenAI and Agentic AI engineer building AI products, data systems, and developer infrastructure.",
+  socialDescription: "I engineer AI systems that orchestrate agents and automate workflows.",
+  body: render(read("./resume.html").trim(), {
+    intro: content("intro"),
+    experience: content("experience"),
+    projects: projects.slice(0, 3).join("\n"),
+    techStack,
+    contributions: contributionGroup(groups[0], true),
+    ...renderActivity(await getActivity()),
+    placePins,
+    countryCount: new Set(places.map(([, , , , , country]) => country)).size,
+    contact: content("contact"),
+  }),
 });
-
-// Serve the same static document at the root and at existing /resume/ bookmarks.
-const output = new URL("../dist/", import.meta.url);
-mkdirSync(new URL("resume/", output), { recursive: true });
-writeFileSync(new URL("index.html", output), html);
-writeFileSync(new URL("resume/index.html", output), html);

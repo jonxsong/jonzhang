@@ -33,54 +33,57 @@
 
 ## ✦ The experience
 
-The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze** as featured projects. Switch to page view next to the sky control to browse all nine animated previews and explore individual pages.
+The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See upstream contributions**. The link at the bottom of either page takes you back to the section you left.
 
-| Chapter | What visitors can explore |
+| Section | What you’ll find |
 | --- | --- |
-| **[Homepage](https://jonzhang.dev/)** | Scrollable résumé with expandable roles, featured projects, [tech stack](https://jonzhang.dev/#tech-stack), merged contributions, an [interactive travel map](https://jonzhang.dev/#travel) and contact links |
-| **[Page view](https://jonzhang.dev/portfolio/)** | Portrait-led About and three automatically rotating project cards with staggered crossfades |
-| **Experience** | Editorial career timeline with consistent impact callouts, technical highlights, and education |
-| **Projects** | Nine vertically arranged animated case cards using standardized Focus / Stack / Data / Systems / Status details |
-| **[Upstream](https://jonzhang.dev/upstream/)** | Open-source pull requests and bug reports, with GitHub links, statuses, and concise summaries |
-| **Contact** | Meeting CTA plus an icon-led directory for email, LinkedIn, GitHub, résumé, Instagram, X, and Facebook |
-| **Language** | Instant English and Simplified Chinese views with the visitor’s preference remembered locally |
-| **Atmosphere** | A 24-hour interactive sky with continuous motion as visitors move between pages |
+| **[Experience](https://jonzhang.dev/#experience)** | Roles, dates and locations. Expand an entry for highlights and impact. |
+| **[Education](https://jonzhang.dev/#education)** | Degrees from Northwestern University and UC San Diego. |
+| **[Projects](https://jonzhang.dev/#projects)** | **afterglow.** alongside **Axion** and **Omnigaze**. [All nine projects](https://jonzhang.dev/projects/) use the same expandable format with logos, descriptions, technical details and links. |
+| **[Stack](https://jonzhang.dev/#tech-stack)** | The languages, infrastructure and tools I use, grouped by purpose. |
+| **[Upstream](https://jonzhang.dev/#upstream)** | Three recent merged pull requests and my GitHub activity. The [Upstream page](https://jonzhang.dev/upstream/) groups merged pull requests, open pull requests and issues found. Each group starts with three entries and has its own **View more** button. |
+| **[Atlas](https://jonzhang.dev/#travel)** | An interactive map of the places I’ve visited. |
+| **[Contact](https://jonzhang.dev/#contact)** | Email, scheduling, my résumé and social profiles. |
 
 ## ◎ Design details
 
-- Responsive glass-and-gradient visual system
-- GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage and preserve existing `/resume/` links.
+- Switch between English and Simplified Chinese. The browser remembers your language preference.
+- Set the sky to any hour of the day. The background follows that choice across pages.
+- GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage, its `/resume/` alias, and both collection pages as static HTML.
 - The [Upstream calendar](https://jonzhang.dev/#upstream) refreshes from [my public GitHub profile](https://github.com/jonxsong) on each deploy and twice daily at 12:17 a.m. and 6:17 p.m. Pacific time. The grid ends today and covers 35 days. The monthly count covers the latest 30 days, and the total starts on November 11, 2026.
-- Hash-addressable project cards that open directly from page view
-- Portrait-led editorial layout with compact animated project previews
+- Each project covers Focus, Stack, Data, Systems and Status, with a link to its source code.
 - Experience uses compact marks from [Amdocs via CompaniesLogo](https://companieslogo.com/amdocs/logo/), [EIS](https://www.eisgroup.com/), [Pandio](https://pandio.com/) and [Intel](https://github.com/intel).
 - Local project logos and school mascots, with [Northwestern Wildcats](https://www.sportslogos.net/logos/view/2889/Northwestern-Wildcats-Logo/1981/Primary-Logo) and [UC San Diego Tritons](https://www.sportslogos.net/logos/view/681979422018/UC-San-Diego-Tritons-Logo/2018/Secondary-Logo) artwork via [Chris Creamer’s SportsLogos.Net](https://www.sportslogos.net/)
 - Custom `JZ.` browser favicon
-- Mobile layouts tuned independently from desktop
+- Responsive spacing for phones and desktop screens
 - Reduced-motion support for visitors who prefer it
 - The footer draws my signature on scroll and shows local time in San Jose. Click the signature to replay it.
-- A shared counter shows visits and the previous visitor’s country when available. The site stores a timestamp in the browser to avoid counting reloads or layout changes within 30 minutes. The counter keeps a total and a country code, with no city, IP address, or individual visit history.
+- A shared counter shows visits and the previous visitor’s country when available. The site stores a timestamp in the browser to avoid counting reloads or page changes within 30 minutes. The counter keeps a total and a country code, with no city, IP address, or individual visit history.
 - The [tech stack icons](dist/resume/tech-stack.svg) come from [my GitHub profile](https://github.com/jonxsong/jonxsong/tree/289651415ad9ecd46c06359081382a51bd9b3feb/assets/tech-stack) and follow the sky theme. See the [icon credits](dist/resume/THIRD-PARTY-NOTICES.txt).
 - The travel map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries via [world-atlas](https://github.com/topojson/world-atlas), with local illustrations and approximate locations from [scripts/travel.mjs](scripts/travel.mjs).
 - Contribution logos use GitHub organization avatars and the [Claude SEO plugin logo](https://github.com/AgriciDaniel/claude-seo/blob/main/assets/plugin-logo.png).
-- No application framework or runtime dependencies
+- Static HTML, CSS and vanilla JavaScript in the browser
 
 ## ⌁ Architecture
 
-The portfolio is structured to answer four questions in order: **Who is Jon? What does he build? Where has he created impact? How can I connect?**
+The homepage, Projects and Upstream share the same narrow reading column and navigation. The two collection pages let you explore the details and return to the matching section of the résumé.
 
 ```mermaid
-flowchart LR
-  A["01 · Discover<br/>About + positioning"] --> B["02 · Explore<br/>Experience + projects"]
-  B --> C["03 · Validate<br/>Tech stack + upstream PRs"]
-  C --> D["04 · Connect<br/>Meeting + professional links"]
+flowchart TB
+  H["Portfolio · jonzhang.dev"]
+  H <--> P["All projects · /projects/"]
+  H <--> U["All contributions · /upstream/"]
+  P --> S["Products and source code"]
+  U --> G["Pull requests and issues on GitHub"]
 
-  classDef stage fill:#F5F7FF,stroke:#3367FF,color:#111827,stroke-width:2px;
-  class A,B,C,D stage;
-  linkStyle default stroke:#7C8DB5,stroke-width:2px;
+  classDef home fill:#3367FF,stroke:#3367FF,color:#FFFFFF
+  classDef collection fill:#F5F7FF,stroke:#3367FF,color:#111827
+  classDef destination fill:#F6F8FA,stroke:#7C8DB5,color:#111827
+  class H home
+  class P,U collection
+  class S,G destination
+  linkStyle default stroke:#7C8DB5,stroke-width:2px
 ```
-
-The homepage gives a concise overview, then guides visitors toward detailed projects, work experience, and contributions. The Upstream page connects each summary to the original GitHub discussion.
 
 ## ⌘ Project map
 
@@ -99,20 +102,24 @@ jon-portfolio/
 │   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
 │   │   ├── jon-portrait.png  # Original portrait photo
 │   │   └── logos/            # Company, school, project and contribution logos
-│   ├── app.js                # Language, time controls and preview animations
-│   ├── sky.js                # Shared sky palette, clock and cursor glow
-│   ├── resume/               # Scroll view styles, tech icons and travel map
-│   ├── contact/index.html    # Meeting and contact directory
-│   ├── experience/index.html # Experience route
-│   ├── upstream/index.html   # Upstream contributions
-│   ├── portfolio/index.html  # Page view with rotating previews
-│   ├── projects/index.html   # Project case-card route
-│   ├── index.html            # Scrollable homepage, generated on deploy
-│   └── styles.css            # Layout and visual system
+│   ├── app.js                # Language, sky controls and interactions
+│   ├── footer.js             # Signature, San Jose clock and visit count
+│   ├── sky.js                # Shared sky palette and cursor glow
+│   ├── resume/               # Shared styles, stack icons, calendar and map
+│   ├── contact/index.html    # Redirect to /#contact
+│   ├── experience/index.html # Redirect to /#experience
+│   ├── portfolio/index.html  # Redirect to /
+│   ├── projects/index.html   # Generated project collection
+│   ├── upstream/index.html   # Generated contribution groups
+│   ├── index.html            # Generated homepage
+│   └── styles.css            # Typography, colors and shared components
 ├── scripts/
-│   ├── build-resume.mjs      # Generate the scroll view from the portfolio
+│   ├── build-resume.mjs      # Generate the portfolio pages
+│   ├── content/              # Shared portfolio content
 │   ├── github-activity.mjs   # Fetch, validate and render GitHub activity
-│   ├── resume.html           # One-page template
+│   ├── layout.html           # Shared navigation, metadata and footer
+│   ├── portfolio.test.mjs    # Generated page checks
+│   ├── resume.html           # Homepage template
 │   └── travel.mjs            # Destinations and map coordinates
 ├── docs/
 │   └── readme-hero.svg       # Repository artwork
@@ -121,18 +128,18 @@ jon-portfolio/
 
 ## ↗ Links
 
-- **Portfolio:** [jonzhang.dev](https://jonzhang.dev) · [source](https://github.com/jonxsong/jonzhang)
-- **Omnigaze:** [omnigaze.jonzhang.dev](https://omnigaze.jonzhang.dev) · [source](https://github.com/jonxsong/omnigaze)
-- **afterglow.** [Web app](https://afterglow.jonzhang.dev) · [App Store](https://apps.apple.com/us/app/afterglow-sunset-forecast/id6836620328) · [source](https://github.com/jonxsong/afterglow.)
-- **CourtVision:** [courtvision.jonzhang.dev](https://courtvision.jonzhang.dev) · [source](https://github.com/jonxsong/courtvision)
-- **Orbit:** [orbit.jonzhang.dev](https://orbit.jonzhang.dev) · [source](https://github.com/jonxsong/orbit)
-- **Affinity:** [affinity.jonzhang.dev](https://affinity.jonzhang.dev) · [source](https://github.com/jonxsong/Affinity)
-- **Relay:** [relay.jonzhang.dev](https://relay.jonzhang.dev) · [source](https://github.com/jonxsong/Relay)
-- **Axion:** [axion.jonzhang.dev](https://axion.jonzhang.dev) · [source](https://github.com/jonxsong/Axion)
-- **DataCurrent:** [datacurrent.jonzhang.dev](https://datacurrent.jonzhang.dev) · [source](https://github.com/jonxsong/DataCurrent)
-- **Frasi:** [frasi-jazz-studio.perkyaisle4.chatgpt.site](https://frasi-jazz-studio.perkyaisle4.chatgpt.site) · [source](https://github.com/jonxsong/Frasi)
-- **GitHub:** [github.com/jonxsong](https://github.com/jonxsong)
-- **LinkedIn:** [linkedin.com/in/jonxsong](https://www.linkedin.com/in/jonxsong/)
+- **Portfolio** · [jonzhang.dev](https://jonzhang.dev) · [source](https://github.com/jonxsong/jonzhang)
+- **Omnigaze** · [omnigaze.jonzhang.dev](https://omnigaze.jonzhang.dev) · [source](https://github.com/jonxsong/omnigaze)
+- **afterglow.** · [Web app](https://afterglow.jonzhang.dev) · [App Store](https://apps.apple.com/us/app/afterglow-sunset-forecast/id6836620328) · [source](https://github.com/jonxsong/afterglow.)
+- **CourtVision** · [courtvision.jonzhang.dev](https://courtvision.jonzhang.dev) · [source](https://github.com/jonxsong/courtvision)
+- **Orbit** · [orbit.jonzhang.dev](https://orbit.jonzhang.dev) · [source](https://github.com/jonxsong/orbit)
+- **Affinity** · [affinity.jonzhang.dev](https://affinity.jonzhang.dev) · [source](https://github.com/jonxsong/Affinity)
+- **Relay** · [relay.jonzhang.dev](https://relay.jonzhang.dev) · [source](https://github.com/jonxsong/Relay)
+- **Axion** · [axion.jonzhang.dev](https://axion.jonzhang.dev) · [source](https://github.com/jonxsong/Axion)
+- **DataCurrent** · [datacurrent.jonzhang.dev](https://datacurrent.jonzhang.dev) · [source](https://github.com/jonxsong/DataCurrent)
+- **Frasi** · [frasi-jazz-studio.perkyaisle4.chatgpt.site](https://frasi-jazz-studio.perkyaisle4.chatgpt.site) · [source](https://github.com/jonxsong/Frasi)
+- **GitHub** · [github.com/jonxsong](https://github.com/jonxsong)
+- **LinkedIn** · [linkedin.com/in/jonxsong](https://www.linkedin.com/in/jonxsong/)
 
 ---
 

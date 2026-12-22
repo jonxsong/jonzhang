@@ -34,8 +34,11 @@ jobs:
       - name: Test the contribution calendar
         run: node --test scripts/github-activity.test.mjs
 
-      - name: Render the scrollable résumé
+      - name: Render the portfolio pages
         run: node scripts/build-resume.mjs
+
+      - name: Check generated pages
+        run: node --test scripts/portfolio.test.mjs
 
       - name: Upload portfolio
         uses: actions/upload-pages-artifact@v4

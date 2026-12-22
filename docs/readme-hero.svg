@@ -36,7 +36,7 @@
       <path d="M28 112H292" stroke="#151a22" stroke-opacity=".18"/>
       <text x="28" y="150" fill="#11141a" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Projects</text>
       <path d="M28 168H292" stroke="#151a22" stroke-opacity=".18"/>
-      <text x="28" y="206" fill="#11141a" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Roadmap</text>
+      <text x="28" y="206" fill="#11141a" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Upstream</text>
       <circle cx="278" cy="86" r="11" fill="#7de7dd"/><circle cx="278" cy="142" r="11" fill="#b8b8ff"/><circle cx="278" cy="198" r="11" fill="#3367ff"/>
     </g>
   </g>

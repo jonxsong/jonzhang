@@ -58,9 +58,7 @@
       </div>
     </div>`;
   strip.prepend(signature);
-  const footer = document.querySelector(".resume-footer, .site-footer");
-  if (footer.classList.contains("resume-footer")) footer.querySelector("strong").replaceWith(strip);
-  else footer.prepend(strip);
+  document.querySelector(".resume-footer strong").replaceWith(strip);
 
   if ("IntersectionObserver" in window && !reduced.matches) {
     signature.classList.add("waiting");
