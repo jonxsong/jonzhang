@@ -867,7 +867,10 @@ tooltipControls.forEach((control) => {
   const allowTooltip = () => control.removeAttribute("data-tooltip-dismissed");
   control.addEventListener("pointerleave", allowTooltip);
   control.addEventListener("focusout", (event) => {
-    if (!control.contains(event.relatedTarget)) allowTooltip();
+    if (!control.contains(event.relatedTarget)) {
+      control.classList.remove("open");
+      allowTooltip();
+    }
   });
 });
 document.addEventListener("keydown", (event) => {
