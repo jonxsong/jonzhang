@@ -101,7 +101,7 @@
   document.addEventListener("visibilitychange", updateClock);
 
   // A visit spans page changes and reloads. The timestamp isn't sent to the server.
-  const endpoint = document.currentScript.dataset.visits;
+  const endpoint = "https://jonzhang-visits.perkyaisle4.chatgpt.site/visits";
   const visits = strip.querySelector(".footer-visits");
   const visitKey = "jon-portfolio-visit";
   const visitWindow = 30 * 60 * 1000;
@@ -109,22 +109,22 @@
 
   function showVisits() {
     if (!lastVisit) return;
-    const { total, city, country } = lastVisit;
+    const { total, country } = lastVisit;
     const zh = document.documentElement.lang.startsWith("zh");
     const locale = zh ? "zh-CN" : "en-US";
     let area = "";
     if (country && /^[A-Z]{2}$/.test(country)) {
       area = new Intl.DisplayNames([locale], { type: "region" }).of(country);
     }
-    const place = [...new Set([city, area].filter(Boolean))].join(" · ");
+    const article = !zh && ["AE", "GB", "NL", "PH", "US"].includes(country) ? "the " : "";
     const label = zh ? " 次访问" : total === 1 ? " visit" : " visits";
-    const detail = place ? (zh ? " · 上次访问来自 " : " · last from ") + place : "";
+    const detail = area ? (zh ? " · 上次访问来自 " : " · last from ") + article + area : "";
     visits.querySelector("span").textContent = total.toLocaleString(locale) + label + detail;
     visits.hidden = false;
   }
 
   async function loadVisits() {
-    if (!endpoint || location.origin !== "https://jonzhang.dev") return;
+    if (location.origin !== "https://jonzhang.dev") return;
     let record = false;
     try {
       const last = Number(localStorage.getItem(visitKey)) || 0;
@@ -138,7 +138,7 @@
       });
       if (!response.ok) return;
       const data = await response.json();
-      if (!Number.isSafeInteger(data.total) || data.total < 1) return;
+      if (!Number.isSafeInteger(data.total) || data.total < 0) return;
       lastVisit = data;
       showVisits();
       if (record) localStorage.setItem(visitKey, String(Date.now()));

@@ -58,6 +58,8 @@ The homepage opens in scroll view with **afterglow.**, **Axion**, and **Omnigaze
 - Custom `JZ.` browser favicon
 - Mobile layouts tuned independently from desktop
 - Reduced-motion support for visitors who prefer it
+- The footer draws my signature on scroll and shows local time in San Jose. Click the signature to replay it.
+- A shared counter shows visits and the previous visitor’s country when available. The site stores a timestamp in the browser to avoid counting reloads or layout changes within 30 minutes. The counter keeps a total and a country code, with no city, IP address, or individual visit history.
 - The [tech stack icons](dist/resume/tech-stack.svg) come from [my GitHub profile](https://github.com/jonxsong/jonxsong/tree/289651415ad9ecd46c06359081382a51bd9b3feb/assets/tech-stack) and follow the sky theme. See the [icon credits](dist/resume/THIRD-PARTY-NOTICES.txt).
 - The travel map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries via [world-atlas](https://github.com/topojson/world-atlas), with local illustrations and approximate locations from [scripts/travel.mjs](scripts/travel.mjs).
 - Contribution logos use GitHub organization avatars and the [Claude SEO plugin logo](https://github.com/AgriciDaniel/claude-seo/blob/main/assets/plugin-logo.png).
