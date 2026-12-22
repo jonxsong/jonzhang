@@ -21,12 +21,13 @@
   const signature = document.createElement("button");
   signature.className = "footer-signature";
   signature.type = "button";
-  signature.setAttribute("aria-label", "Replay Jon Zhang’s signature");
-  signature.dataset.labelZh = "重播张凯淞的签名";
+  signature.setAttribute("aria-label", "Click to sign — replay Jon Zhang’s signature");
+  signature.dataset.labelZh = "点击签名，重播张凯淞的签名";
   signature.innerHTML = `<svg viewBox="369 974 321 245" fill="none" stroke="currentColor"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     ${strokes.map(([, , weight, d]) => `<path pathLength="1" stroke-width="${weight}" d="${d}"/>`).join("")}
-  </svg>`;
+  </svg>
+  <span class="signature-hint" data-zh="点击签名">click to sign</span>`;
 
   const lines = Array.from(signature.querySelectorAll("path"));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");

@@ -669,6 +669,7 @@ body.night .contact-icon { background:rgba(255,255,255,.04); }
   font: 500 12px/1.55 "Manrope", sans-serif;
 }
 .footer-signature {
+  position: relative;
   display: block;
   flex: none;
   width: 114px;
@@ -682,6 +683,23 @@ body.night .contact-icon { background:rgba(255,255,255,.04); }
 }
 .footer-signature svg { width: 100%; display: block; }
 .footer-signature.waiting svg { visibility: hidden; }
+.signature-hint {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  color: var(--muted);
+  font: 400 10px/1.2 "DM Mono", monospace;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signature-hint { transition: opacity .18s ease; }
+}
+@media (hover: hover) {
+  .footer-signature:hover .signature-hint { opacity: 1; }
+}
+.footer-signature:focus-visible .signature-hint { top: calc(100% + 7px); opacity: 1; }
 .footer-signature:is(:hover, :focus-visible) { color: var(--resume-accent, var(--ink)); }
 .footer-signature:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .footer-details { display: grid; gap: 8px; min-width: 0; }
