@@ -40,6 +40,40 @@ test("the sky slider runs from sunrise through midnight on every page", () => {
   }
 });
 
+test("Jade Lake controls follow the time control on every page", () => {
+  for (const html of [home, projects, upstream]) {
+    assert.match(html, /<script defer src="\/jade\.js[^"]*"><\/script>/);
+    assert.ok(html.includes('<div class="jade-lake" aria-hidden="true"></div>'));
+    assert.match(html, /id="time-button"[\s\S]*?<button class="lake-toggle" type="button" aria-label="Jade Lake" data-label-zh="翡翠湖" aria-pressed="false">/);
+  }
+});
+
+test("Jade Lake keeps daylight independent of the Pacific hour and only announces a change once", () => {
+  const stored = new Map([["jon-sky-hour", "22"]]);
+  const classes = new Set();
+  const events = [];
+  const sky = runInNewContext(read("../dist/sky.js") + "\nportfolioSky", {
+    localStorage: { getItem: key => stored.get(key) ?? null },
+    Event,
+    document: {
+      documentElement: { style: { setProperty() {} } },
+      body: { classList: { toggle: (key, on) => on ? classes.add(key) : classes.delete(key) } },
+      dispatchEvent: event => events.push(event.type)
+    }
+  });
+  const restore = () => sky.apply(sky.readHour(), sky.readJade());
+  assert.equal(restore(), true);
+  stored.set("jon-landscape", "jade");
+  assert.equal(restore(), false);
+  assert.deepEqual([...classes], ["jade"]);
+  assert.equal(sky.readHour(), 22);
+  assert.equal(restore(), false);
+  stored.set("jon-landscape", "pacific");
+  assert.equal(restore(), true);
+  assert.deepEqual([...classes], ["night"]);
+  assert.deepEqual(events, ["landscapechange", "landscapechange"]);
+});
+
 test("the Pacific clock and previous overnight preferences have valid endpoints", () => {
   const theme = read("../dist/sky.js");
   const props = new Map();

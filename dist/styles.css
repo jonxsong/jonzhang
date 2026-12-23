@@ -101,7 +101,7 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .header-tools { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
 .header-tools .time-theme-control { flex:0 0 40px; }
 .header-tools .time-button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
-.control-tooltip, .section-menu summary::after, .language-toggle::after {
+.control-tooltip, .section-menu summary::after, .language-toggle::after, .lake-toggle::after {
   position:absolute;
   top:calc(100% + 9px);
   right:0;

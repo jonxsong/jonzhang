@@ -48,6 +48,7 @@ The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or 
 ## ◎ Design details
 
 - Switch between English and Simplified Chinese. The browser remembers your language preference.
+- Select the leaf beside the time control to visit **Jade Lake**. Swallows cross the sky above the pines, clouds drift over the ridges, and ripples catch the light. The lake stays in daylight. Select the leaf again to restore the previous Pacific Ridges hour.
 - Slide from 6 AM to midnight. The sun rises on the left, the moon rises on the right, and the GitHub calendar follows the changing light. Clouds, stars and valley mist stay in sync across pages and settle when reduced motion is enabled.
 - GitHub Pages runs `node scripts/build-resume.mjs` to generate the homepage, its `/resume/` alias, and both collection pages as static HTML.
 - The [Upstream calendar](https://jonzhang.dev/#upstream) refreshes from [my public GitHub profile](https://github.com/jonxsong) on each deploy and twice daily at 12:17 a.m. and 6:17 p.m. Pacific time. The grid ends today and covers 35 days. The monthly count covers the latest 30 days, and the total starts on November 11, 2026.
@@ -106,6 +107,7 @@ jon-portfolio/
 │   ├── app.js                # Language, sky controls and interactions
 │   ├── footer.js             # Signature, San Jose clock and visit count
 │   ├── sky.js                # Shared sky palette and cursor glow
+│   ├── jade.js               # Jade Lake motion and reflections
 │   ├── resume/               # Shared styles, stack icons, calendar and map
 │   ├── contact/index.html    # Redirect to /#contact
 │   ├── experience/index.html # Redirect to /#experience

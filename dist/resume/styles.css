@@ -154,6 +154,88 @@
   .pacific-ridges { mask-image: none; opacity: .61; width: 164%; left: -24%; }
 }
 
+/* Jade Lake is a separate daylight scene. Keep the Pacific clock intact. */
+.resume-page.jade {
+  --ink: #15241f;
+  --muted: #304940;
+  --line: rgb(21 58 42 / 19%);
+  --paper: #eff4ed;
+  --blue: #15594b;
+  --resume-accent: #15594b;
+  --activity-high: #15594b;
+  --activity-mid: #87bba8;
+  --sky-mid: #d4e4d9;
+  --sky-base: #e5efdf;
+}
+.jade .home-thesis { --signal: var(--resume-accent); }
+.jade .sky {
+  --orb-two: #fffee7;
+  --veil: #f2f6ec;
+  background: #dae6dc;
+}
+.jade .sky :is(.pacific, .orb) { display: none; }
+.jade .sky::after {
+  background: linear-gradient(90deg, transparent 7%, var(--veil) var(--gutter) calc(100% - var(--gutter)), transparent 93%);
+  mask-image: linear-gradient(#0007, #0009 57%, #000b);
+}
+.jade .sky-halo { opacity: .09; }
+.jade-lake { display: none; }
+.jade .jade-lake {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: url("../assets/jade-lake.webp") center / 100% 100% no-repeat;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lake-flight { position: absolute; inset: 0 0 auto; width: 100%; height: 132px; pointer-events: none; }
+.jade-lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* High clouds pass the ridge at a different speed from the valley mist. */
+  .jade .jade-lake::before, .jade .jade-lake::after {
+    content: "";
+    position: absolute;
+    inset: -7% -24% 60%;
+    background: linear-gradient(175deg, #fff5d2, #fffced 68%, transparent);
+    mask: url("../assets/cumulus.webp") center / 82% 100% repeat-x;
+    animation: lake-clouds 27s -7s ease-in-out infinite alternate;
+    opacity: .49;
+  }
+  .jade .jade-lake::after {
+    inset: 20% -24% 35%;
+    background: linear-gradient(transparent, #fffff0 40%, #f7fff7 80%, transparent);
+    mask-image: url("../assets/cirrus.webp");
+    animation-duration: 19s;
+    animation-delay: -7s;
+    opacity: .46;
+  }
+}
+@keyframes lake-clouds { from { transform: translate(-14%, 1%); } to { transform: translate(14%, -3%); } }
+@media (max-width: 1000px) {
+  .jade .sky { --gutter: max(5%, (100% - var(--reading-width)) / 2); }
+  .jade .sky::after {
+    background: linear-gradient(90deg, transparent, var(--veil) var(--gutter) calc(100% - var(--gutter)), transparent);
+    mask-image: linear-gradient(#0009, #000b 45%, #000c);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  /* Keep both shorelines in frame on phones. Fade the upper sky into the lake. */
+  .jade .sky {
+    background: linear-gradient(#d5e7db66, #edf2e7 min(50vw, 36%), #e2eddf),
+      url("../assets/jade-lake.webp") center top / 188vw auto no-repeat;
+  }
+  .jade .jade-lake {
+    top: auto;
+    height: min(88vw, 79%);
+    mask-image: linear-gradient(transparent, black 34%);
+  }
+  .jade .sky::after {
+    background: linear-gradient(90deg, transparent, var(--veil) 4% 96%, transparent);
+    mask-image: linear-gradient(#0003, #0008 55%, #000c 95%);
+  }
+  .jade.at-intro .sky::after { mask-image: linear-gradient(#0005, #0008 57%, #000b); }
+}
+
 .resume-bar {
   --inset: clamp(14px, 1.7vw, 24px);
   --glass: color-mix(in srgb, var(--paper) 74%, var(--sky-mid) 14%);
@@ -195,7 +277,7 @@
   --icon-offset: -5px;
   --icon-events: none;
 }
-.resume-bar :is(.monogram, .section-menu summary, .language-toggle, .time-theme-control) {
+.resume-bar :is(.monogram, .section-menu summary, .language-toggle, .time-theme-control, .lake-toggle) {
   opacity: var(--icon-opacity, 1);
   filter: var(--icon-filter, none);
   translate: 0 var(--icon-offset, 0px);
@@ -205,14 +287,17 @@
   .section-menu summary { --delay: 24ms; }
   .language-toggle { --delay: 48ms; }
   .time-theme-control { --delay: 72ms; }
+  .lake-toggle { --delay: 96ms; }
+  .lake-toggle svg { transition: transform .26s ease; }
+  .lake-toggle:hover svg { transform: rotate(-10deg); }
   .resume-bar:not(:has(:focus-visible))::after { transition: opacity .24s ease; }
-  .resume-bar:not(:has(:focus-visible)) :is(.monogram, .section-menu summary, .language-toggle, .time-theme-control) {
+  .resume-bar:not(:has(:focus-visible)) :is(.monogram, .section-menu summary, .language-toggle, .time-theme-control, .lake-toggle) {
     transition: opacity .2s ease var(--delay, 0s), filter .23s ease var(--delay, 0s),
       translate .24s ease var(--delay, 0s), color .15s ease, flex-basis .32s cubic-bezier(.2,.8,.2,1);
   }
   .section-menu summary path, .language-toggle path { transition: transform .22s ease; }
 }
-.resume-bar :is(.monogram, .section-menu summary, .language-toggle) {
+.resume-bar :is(.monogram, .section-menu summary, .language-toggle, .lake-toggle) {
   position: relative;
   display: flex;
   align-items: center;
@@ -227,10 +312,18 @@
   font-size: 30px;
   line-height: 1;
 }
+.lake-toggle[aria-pressed="true"] { color: var(--resume-accent); }
+.lake-toggle[aria-pressed="true"] path:first-child { fill: color-mix(in srgb, currentColor 22%, transparent); }
+.jade .resume-bar .time-theme-body { display: none; }
+.jade .resume-bar .time-theme-control:is(:hover, :focus-within, .open) .time-theme-panel {
+  width: 40px;
+  background: transparent;
+  border-color: transparent;
+}
 .resume-bar .monogram span { color: var(--activity-high); }
 .resume-bar .header-tools { margin-right: -8px; gap: 6px; }
-.language-toggle { border: 0; background: none; padding: 0; cursor: pointer; }
-.section-menu summary svg, .language-toggle svg, .resume-bar .time-button svg {
+.language-toggle, .lake-toggle { border: 0; background: none; padding: 0; cursor: pointer; }
+.section-menu summary svg, .language-toggle svg, .lake-toggle svg, .resume-bar .time-button svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -257,7 +350,7 @@
 .resume-bar #time-slider { accent-color: var(--activity-high); }
 .resume-bar .time-theme-control:has(#time-slider:focus) .control-tooltip { visibility: hidden; }
 @media (min-width: 551px) {
-  .resume-bar .time-theme-control:is(:hover, :focus-within, .open) { flex-basis: 238px; }
+  .resume-page:not(.jade) .resume-bar .time-theme-control:is(:hover, :focus-within, .open) { flex-basis: 238px; }
 }
 @media (max-width: 550px) {
   .resume-bar .time-theme-control .time-theme-panel {
@@ -296,11 +389,11 @@
 .section-menu summary path, .language-toggle path { transform-origin: center; }
 .section-menu[open] summary path:first-child { transform: rotate(45deg) translateY(3.5px); }
 .section-menu[open] summary path:last-child { transform: rotate(-45deg) translateY(-3.5px); }
-.section-menu summary::after, .language-toggle::after { content: attr(aria-label); }
+.section-menu summary::after, .language-toggle::after, .lake-toggle::after { content: attr(aria-label); }
 .section-menu summary::after { left: 50%; right: auto; transform: translateX(-50%); }
 @media (hover: hover) {
-  .resume-bar :is(.monogram, .section-menu summary, .language-toggle, .time-button):hover { color: var(--resume-accent); }
-  .section-menu:not([open]) summary:hover::after, .language-toggle:hover::after {
+  .resume-bar :is(.monogram, .section-menu summary, .language-toggle, .lake-toggle, .time-button):hover { color: var(--resume-accent); }
+  .section-menu:not([open]) summary:hover::after, .language-toggle:hover::after, .lake-toggle:hover::after {
     opacity: 1;
     visibility: visible;
     transition-delay: .35s;
@@ -345,7 +438,7 @@
   background: currentColor;
 }
 .resume-navigation a { transition: background-color .14s ease, color .14s ease; }
-.resume-bar :is(.monogram, .section-menu summary, .language-toggle):focus-visible { outline: 2px solid var(--resume-accent); outline-offset: 2px; }
+.resume-bar :is(.monogram, .section-menu summary, .language-toggle, .lake-toggle):focus-visible { outline: 2px solid var(--resume-accent); outline-offset: 2px; }
 .resume-navigation a:focus-visible { outline: 2px solid var(--resume-accent); outline-offset: 1px; }
 @media (hover: hover) {
   .resume-navigation a:hover { background: var(--highlight); color: var(--ink); }

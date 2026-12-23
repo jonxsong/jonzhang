@@ -20,7 +20,15 @@ const portfolioSky = (() => {
     hour, palette: row.split(" ").map(hex => hex.match(/../g).map(c => parseInt(c, 16)))
   }));
 
-  function apply(hour) {
+  let lakeActive = false;
+
+  function readJade() {
+    return localStorage.getItem("jon-landscape") === "jade";
+  }
+
+  function apply(hour, jade = lakeActive) {
+    // Use daylight underneath the lake without touching the saved Pacific hour.
+    if (jade) hour = 12;
     const nextIndex = stops.findIndex(stop => stop.hour >= hour);
     const next = stops[nextIndex];
     const prev = stops[Math.max(0, nextIndex - 1)];
@@ -37,6 +45,11 @@ const portfolioSky = (() => {
     style.setProperty("--moon-height", (47 - Math.max(0, hour - 19) * 5.5) + "%");
     style.setProperty("--starlight", Math.min(1, Math.max(0, (hour - 19) / 3)));
     document.body.classList.toggle("night", night);
+    if (lakeActive !== jade) {
+      lakeActive = jade;
+      document.body.classList.toggle("jade", jade);
+      document.dispatchEvent(new Event("landscapechange"));
+    }
     return night;
   }
 
@@ -109,11 +122,12 @@ const portfolioSky = (() => {
       }
     });
 
-    apply(readHour());
+    apply(readHour(), readJade());
     restoreHalo();
     syncBreathing();
+    document.addEventListener("landscapechange", syncBreathing);
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", syncBreathing);
   }
 
-  return { start, apply, readHour };
+  return { start, apply, readHour, readJade };
 })();

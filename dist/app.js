@@ -627,6 +627,7 @@ const attributeTranslationsZh = {
   "Quick links": "快捷链接",
   "Time of day": "一天中的时间",
   "Choose time of day": "选择一天中的时间",
+  "Switch to Pacific Ridges": "切换至太平洋山脊",
   "Résumé sections": "简历章节",
   "Jon Zhang on Instagram": "张凯淞的 Instagram",
   "Jon Zhang on Facebook": "张凯淞的 Facebook",
@@ -715,6 +716,11 @@ const timeControl = document.querySelector("#time-theme-control");
 const timeButton = document.querySelector("#time-button");
 const timeSlider = document.querySelector("#time-slider");
 const timeOutput = document.querySelector("#time-output");
+const timeBody = document.querySelector(".time-theme-body");
+const skyTooltip = document.querySelector("#sky-tooltip");
+const lakeToggle = document.querySelector(".lake-toggle");
+const timeLabel = timeButton.getAttribute("aria-label");
+const timeHint = skyTooltip.textContent;
 const portrait = document.querySelector(".home-portrait");
 
 // Track the last turning point so deliberate slow swipes count and minor
@@ -759,9 +765,9 @@ function describeHour(hour) {
   return "night";
 }
 
-function setSkyTime(hour) {
+function setSkyTime(hour, jade) {
   if (typeof portfolioSky === "undefined") return;
-  const night = portfolioSky.apply(hour);
+  const night = portfolioSky.apply(hour, jade);
   if (portrait) portrait.dataset.lighting = night ? "night" : "day";
   const label = formatHour(hour);
   timeOutput.textContent = label;
@@ -770,10 +776,28 @@ function setSkyTime(hour) {
 
 function syncTimeControl() {
   if (typeof portfolioSky === "undefined" || !timeSlider || !timeOutput) return;
+  const jade = portfolioSky.readJade();
   const hour = portfolioSky.readHour();
   timeSlider.value = hour;
-  setSkyTime(hour);
+  timeSlider.disabled = timeBody.hidden = jade;
+  if (jade) timeControl.classList.remove("open");
+  lakeToggle.setAttribute("aria-pressed", String(jade));
+
+  const label = jade ? "Switch to Pacific Ridges" : timeLabel;
+  const translated = currentLanguage === "zh" ? attributeTranslationsZh[label] : label;
+  timeButton.setAttribute("aria-label", translated);
+  skyTooltip.textContent = jade ? translated : (currentLanguage === "zh" ? translationsZh[timeHint] : timeHint);
+  if (jade) timeButton.removeAttribute("aria-describedby");
+  else timeButton.setAttribute("aria-describedby", skyTooltip.id);
+  setSkyTime(hour, jade);
 }
+
+function selectLandscape(name) {
+  localStorage.setItem("jon-landscape", name);
+  syncTimeControl();
+}
+
+setLanguage(currentLanguage, false);
 syncTimeControl();
 window.addEventListener("pageshow", event => {
   if (event.persisted) {
@@ -781,18 +805,22 @@ window.addEventListener("pageshow", event => {
     syncTimeControl();
   }
 });
-setLanguage(currentLanguage, false);
 document.querySelector(".language-toggle").addEventListener("click", () => {
   setLanguage(currentLanguage === "en" ? "zh" : "en");
-  if (timeSlider) setSkyTime(Number(timeSlider.value));
+  syncTimeControl();
+});
+lakeToggle.addEventListener("click", () => {
+  selectLandscape(document.body.classList.contains("jade") ? "pacific" : "jade");
 });
 timeSlider?.addEventListener("input", () => {
+  if (timeSlider.disabled) return;
   setSkyTime(timeSlider.valueAsNumber);
   localStorage.setItem("jon-sky-hour", timeSlider.value);
 });
 timeButton?.addEventListener("click", () => {
-  const isOpen = timeControl?.classList.toggle("open");
-  if (isOpen) timeSlider?.focus();
+  if (document.body.classList.contains("jade")) selectLandscape("pacific");
+  const isOpen = timeControl.classList.toggle("open");
+  if (isOpen) timeSlider.focus({ preventScroll: true });
 });
 document.addEventListener("click", (event) => {
   if (timeControl && !timeControl.contains(event.target)) timeControl.classList.remove("open");
