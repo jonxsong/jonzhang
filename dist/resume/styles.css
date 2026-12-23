@@ -176,7 +176,7 @@
 .jade .sky :is(.pacific, .orb) { display: none; }
 .jade .sky::after {
   background: linear-gradient(90deg, transparent 7%, var(--veil) var(--gutter) calc(100% - var(--gutter)), transparent 93%);
-  mask-image: linear-gradient(#0007, #0009 57%, #000b);
+  mask-image: linear-gradient(#0004, #0005 57%, #0007);
 }
 .jade .sky-halo { opacity: .09; }
 .jade-lake { display: none; }
@@ -190,32 +190,12 @@
 }
 .lake-flight { position: absolute; inset: 0 0 auto; width: 100%; height: 132px; pointer-events: none; }
 .jade-lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  /* High clouds pass the ridge at a different speed from the valley mist. */
-  .jade .jade-lake::before, .jade .jade-lake::after {
-    content: "";
-    position: absolute;
-    inset: -7% -24% 60%;
-    background: linear-gradient(175deg, #fff5d2, #fffced 68%, transparent);
-    mask: url("../assets/cumulus.webp") center / 82% 100% repeat-x;
-    animation: lake-clouds 27s -7s ease-in-out infinite alternate;
-    opacity: .49;
-  }
-  .jade .jade-lake::after {
-    inset: 20% -24% 35%;
-    background: linear-gradient(transparent, #fffff0 40%, #f7fff7 80%, transparent);
-    mask-image: url("../assets/cirrus.webp");
-    animation-duration: 19s;
-    animation-delay: -7s;
-    opacity: .46;
-  }
-}
-@keyframes lake-clouds { from { transform: translate(-14%, 1%); } to { transform: translate(14%, -3%); } }
+.jade-lake .lake-water { top: auto; height: calc(100% * 352 / 992); }
 @media (max-width: 1000px) {
   .jade .sky { --gutter: max(5%, (100% - var(--reading-width)) / 2); }
   .jade .sky::after {
     background: linear-gradient(90deg, transparent, var(--veil) var(--gutter) calc(100% - var(--gutter)), transparent);
-    mask-image: linear-gradient(#0009, #000b 45%, #000c);
+    mask-image: linear-gradient(#0006, #0007 45%, #0009);
   }
 }
 @media (max-aspect-ratio: 1/1) {
@@ -231,9 +211,9 @@
   }
   .jade .sky::after {
     background: linear-gradient(90deg, transparent, var(--veil) 4% 96%, transparent);
-    mask-image: linear-gradient(#0003, #0008 55%, #000c 95%);
+    mask-image: linear-gradient(#0002, #0006 55%, #0009 95%);
   }
-  .jade.at-intro .sky::after { mask-image: linear-gradient(#0005, #0008 57%, #000b); }
+  .jade.at-intro .sky::after { mask-image: linear-gradient(#0003, #0006 57%, #0008); }
 }
 
 .resume-bar {
