@@ -396,6 +396,8 @@ const translationsZh = {
   "Dec 2026": "2026 年 12 月",
   "When Supermemory hit a rate limit, get_document could tell an agent to try a different ID.": "Supermemory 触发限流时，get_document 可能会误导智能体改用其他 ID。",
   "Preserves the API status and retry delay during memory ID lookups so agents know when to retry.": "查询记忆 ID 时保留 API 状态码和重试等待时间，让智能体知道何时可以重试。",
+  "When speech synthesis failed, the Agents SDK could end a voice trace before its speech group closed.": "语音合成失败时，Agents SDK 可能在语音分组关闭前就结束整条语音追踪。",
+  "Reproduced the missing parent span with both static and streamed audio. PR #6967 fixed the callback order.": "使用静态和流式音频输入时，均复现了导出记录缺少父级 span 的问题。拉取请求 #6967 修复了回调顺序。",
   "Supermemory’s MCP server reported a missing document even when the API denied access.": "即使 API 拒绝访问，Supermemory 的 MCP 服务器也会误报文档不存在。",
   "Reproduced the same message for 401, 403, 429, and 503 responses and traced it to the fallback lookup.": "在 401、403、429 和 503 响应下复现了同一条错误提示，并将原因定位到回退查询。",
   "Astryx’s Banner migration could alter a local component and leave a deprecated prop on an aliased Core Banner.": "Astryx 的 Banner 迁移可能误改本地组件，同时在通过别名导入的 Core Banner 上保留已弃用的属性。",

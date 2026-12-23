@@ -48,7 +48,7 @@
     [233, 537, 82, 39, 244, 552, .039]
   ];
   const shoreline = new Path2D("M0 712L327 701 330 641H1586V992H0Z");
-  let branches, clearSky, departure, water;
+  let branches, clearSky, departure, clouds, water;
   function prepareScene() {
     branches = pines.map(([x, y, w, h, jointX, jointY, bend]) => ({
       bough: patch(x, y, w, h), x, y, jointX, jointY, bend
@@ -56,6 +56,7 @@
     // Use a neighboring patch of open sky behind the free-flying swallows.
     clearSky = patch(1284, 20, 115, 74);
     lake.append(canvas);
+    clouds = createClouds();
     water = createWater();
     lake.after(flight);
     sync();
@@ -63,7 +64,6 @@
 
   // Two passes through the mountains. Cut each cloud off at the crest of
   // the ridge in front of it so that trees and rock faces stay in the clear.
-  const cloudArt = new Image();
   const upperPass = new Path2D(
     "M750 0H1586V202L1579 207 1573 205 1570 212 1567 207 1563 213 1561 207 " +
     "1558 216 1554 213 1548 220 1544 219 1540 229 1536 225 1531 233 1527 230 " +
@@ -81,31 +81,116 @@
     "1340 532 1303 566 1276 576 1257 590 1215 591 1111 624 750 634Z"
   );
 
-  function clouds(t) {
-    if (!cloudArt.naturalWidth) return;
-    const elapsed = t - departure;
-    function bank(crest, spacing, speed, offset, height, slope, strength) {
+  // A seamless field of large billows and smaller eddies. Generate it only
+  // when Jade Lake is animated, then sample it at different speeds and scales.
+  function turbulence() {
+    let seed = 814;
+    function random() {
+      seed = (Math.imul(1664525, seed) + 1013904223) | 0;
+      return seed / 2147483648;
+    }
+    const field = new Float32Array(512 * 512);
+    const ease = u => u * u * (3 - 2 * u);
+    for (let size = 64, weight = 1; size >= 2; size /= 2, weight *= .59) {
+      const n = 512 / size;
+      const nodes = Float32Array.from({ length: n * n }, random);
+      for (let y = 0; y < 512; y++) {
+        const row = Math.floor(y / size) * n;
+        const next = (row + n) % nodes.length;
+        const v = ease((y % size) / size);
+        for (let x = 0; x < 512; x++) {
+          const a = Math.floor(x / size), b = (a + 1) % n;
+          const u = ease((x % size) / size);
+          const top = nodes[row + a] * (1 - u) + nodes[row + b] * u;
+          const bottom = nodes[next + a] * (1 - u) + nodes[next + b] * u;
+          field[y * 512 + x] += weight * (top * (1 - v) + bottom * v);
+        }
+      }
+    }
+    return (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const u = x - ix, v = y - iy;
+      const a = ix & 511, b = (ix + 1) & 511;
+      const row = (iy & 511) * 512, next = ((iy + 1) & 511) * 512;
+      return (field[row + a] * (1 - u) + field[row + b] * u) * (1 - v)
+           + (field[next + a] * (1 - u) + field[next + b] * u) * v;
+    };
+  }
+
+  function createClouds() {
+    const noise = turbulence();
+    const width = lake.clientWidth < 760 ? 320 : 512;
+    const height = width * 11 / 16, scale = 640 / width;
+    const left = W - 640, top = 102;
+    const buffer = document.createElement("canvas");
+    buffer.width = width;
+    buffer.height = height;
+    const brush = buffer.getContext("2d");
+    const image = brush.createImageData(width, height);
+    const density = new Float32Array(width * height);
+    const clamp = v => Math.min(1, Math.max(0, v));
+    // Trace the passes in the painting. Each profile follows the land, then
+    // opens into the valley. The lower bank thins out in front of the crag.
+    const passes = [
+      { crest: upperPass, speed: 12, phase: 37, opacity: .91, profile: x => [
+        346 - 170 / (1 + Math.exp((1322 - x) / 82)),
+        33 + 8 * sin(.019 * x + 2), 1
+      ] },
+      { crest: lowerPass, speed: 15.5, phase: 236, opacity: .72, profile: x => [
+        464 - .090 * (x - 1120) - 9 * sin(.021 * x),
+        21 + 6 * cos(.016 * x), 1 - .76 * Math.exp(-(((x - 1300) / 65) ** 2))
+      ] }
+    ];
+    for (const bank of passes) {
+      bank.columns = Array.from({ length: width }, (_, i) => {
+        const x = left + i * scale;
+        const [center, radius, cover] = bank.profile(x);
+        return { center: (center - top) / scale, radius: radius / scale, cover: cover * clamp(i * scale / 170) };
+      });
+    }
+    function paint(bank, elapsed) {
+      const { columns, speed, phase, opacity, crest } = bank;
+      const shift = elapsed * speed;
+      const data = image.data;
+      density.fill(0);
+      data.fill(0);
+      for (let i = 10; i < width; i++) {
+        const { center, radius, cover } = columns[i];
+        const x = i * scale + shift;
+        const lift = noise(x * .52, phase + elapsed * 1.4);
+        const from = Math.max(14, Math.floor(center - radius * 2));
+        const to = Math.min(height, Math.ceil(center + radius * 2));
+        for (let j = from; j < to; j++) {
+          const y = (j - center) * scale;
+          const fine = noise(x * 2.6 + 4 * elapsed, y * 3.25 + phase);
+          const body = noise(x * .72 + fine * 6, y * .98 + phase + 11 * lift + elapsed * 1.8);
+          const curl = noise(x * 1.54 - 3 * elapsed, y * 1.74 + phase + body * 9);
+          const level = (j - center) / radius + lift * .53;
+          const amount = .51 - .76 * level * level + .73 * body + .35 * curl + .24 * fine;
+          const d = clamp((amount + .2) * .89);
+          if (d === 0) continue;
+          const index = j * width + i;
+          density[index] = d;
+          // Look toward the light in the upper left. Thick cloud above
+          // shades the interior while newly forming edges catch warm light.
+          const shade = .54 * density[index - 4 * width - 3] + .46 * density[index - 14 * width - 10];
+          const light = clamp(.64 + .62 * d - .84 * shade);
+          const k = index * 4;
+          data[k] = 179 + 76 * light;
+          data[k + 1] = 196 + 56 * light;
+          data[k + 2] = 187 + 53 * light;
+          data[k + 3] = 255 * opacity * cover * d * d * (3 - 2 * d);
+        }
+      }
+      brush.putImageData(image, 0, 0);
       ctx.save();
       ctx.clip(crest);
-      const length = spacing * 3;
-      for (let i = 0; i < 3; i++) {
-        const x = 1820 - ((offset + speed * elapsed + i * spacing) % length);
-        const fade = Math.min(1, Math.max(0, (x - 917) / 246));
-        if (fade === 0) continue;
-        const y = height + slope * (1380 - x) + 7 * sin(elapsed * .18 + 2 * i);
-        const width = spacing * (1.21 + .07 * sin(elapsed * .13 + i));
-        const depth = width * (.285 + .016 * cos(elapsed * .23 + i));
-        ctx.save();
-        ctx.globalAlpha = strength * fade;
-        ctx.translate(x, y);
-        ctx.rotate(-.12);
-        ctx.drawImage(cloudArt, 0, i * 200, 640, 200, -width / 2, -depth / 2, width, depth);
-        ctx.restore();
-      }
+      ctx.drawImage(buffer, left, top, width * scale, height * scale);
       ctx.restore();
     }
-    bank(upperPass, 372, 15, 95, 240, .315, .95);
-    bank(lowerPass, 339, 21, 318, 468, .26, .87);
+    return time => {
+      for (const bank of passes) paint(bank, time);
+    };
   }
 
   function wind(t) {
@@ -344,7 +429,7 @@
     const mobile = lake.clientWidth <= 780;
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(clearSky, 1394, 20);
-    clouds(t);
+    clouds(t - departure);
     trees(t);
     birds(t, mobile);
     if (water) water.draw(t);
@@ -376,7 +461,6 @@
     if (!branches) {
       if (!art.src) {
         art.onload = prepareScene;
-        cloudArt.src = "/assets/ridge-clouds.webp";
         art.src = "/assets/jade-lake.webp";
       }
       return;
