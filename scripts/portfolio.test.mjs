@@ -134,6 +134,21 @@ test("each collection has a link from home and a return link to its section", ()
   }
 });
 
+test("Daily Drivers identifies Grok Build and explains the rename in both languages", () => {
+  const stack = home.split('id="tech-stack"')[1].split("</section>")[0];
+  const drivers = stack.split("Daily Drivers</h3>")[1];
+  assert.match(drivers, /Codex<\/li>[\s\S]*Claude<\/li>[\s\S]*Grok Build/);
+  assert.doesNotMatch(drivers, />Cursor<\/li>/);
+  const note = drivers.match(/<li [^>]*tabindex="0"[^>]*aria-describedby="([^"]+)"[^>]*>[\s\S]*?Grok Build([\s\S]*?)<\/li>/);
+  assert.ok(note);
+  assert.ok(note[2].includes('id="' + note[1] + '"'));
+  assert.match(note[2], /role="tooltip" data-zh="原名 Cursor">Formerly Cursor</);
+  const symbols = read("../dist/resume/tech-stack.svg");
+  for (const [, id] of stack.matchAll(/tech-stack\.svg#([^"]+)/g)) {
+    assert.ok(symbols.includes('<symbol id="' + id + '"'), "missing Stack icon " + id);
+  }
+});
+
 test("all projects have expandable details and the first three also appear on home", () => {
   const cards = html => html.match(/<details class="resume-entry resume-project"[^>]*>[\s\S]*?<\/details>/g) ?? [];
   const all = cards(projects);

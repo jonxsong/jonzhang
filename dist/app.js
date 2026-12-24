@@ -882,7 +882,7 @@ sectionMenu.addEventListener("keydown", event => {
   menuLinks[next % menuLinks.length].focus();
 });
 
-const tooltipControls = document.querySelectorAll(".header-tools .time-theme-control");
+const tooltipControls = document.querySelectorAll(".header-tools .time-theme-control, .stack-note");
 tooltipControls.forEach((control) => {
   const allowTooltip = () => control.removeAttribute("data-tooltip-dismissed");
   control.addEventListener("pointerleave", allowTooltip);

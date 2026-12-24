@@ -138,13 +138,20 @@ const stackGroups = [
   ["Data", "#FF9671", ["PostgreSQL", "Redis", "Snowflake", "Fivetran", "dbt"]],
   ["Cloud &amp; CI", "#679DFF", ["AWS", "Azure", "Cloudflare", "Docker", "GitHub Actions"]],
   ["Tests &amp; Evals", "#E5B657", ["Langfuse", "RAGAS", "pytest"]],
-  ["Daily Drivers", "#B49AFF", ["Codex", "Claude", "Cursor"]],
+  ["Daily Drivers", "#B49AFF", ["Codex", "Claude", "Grok Build"]],
 ];
-const sharedMarks = { "React Native": "react", Claude: "claude-agent-sdk" };
+// Grok Build kept the Cursor cube when the editor was renamed.
+const sharedMarks = { "React Native": "react", Claude: "claude-agent-sdk", "Grok Build": "cursor" };
 const techStack = stackGroups.map(([category, accent, tools]) => {
   const badges = tools.map(name => {
     const icon = sharedMarks[name] ?? name.toLowerCase().replaceAll(".", "").replaceAll(" ", "-");
-    return `<li><svg aria-hidden="true" width="16" height="16"><use href="/resume/tech-stack.svg#${icon}"/></svg>${name}</li>`;
+    const badge = `<svg aria-hidden="true" width="16" height="16"><use href="/resume/tech-stack.svg#${icon}"/></svg>${name}`;
+    if (name === "Grok Build") {
+      return `<li class="stack-note" tabindex="0" aria-describedby="grok-build-tip">${badge}
+              <span class="control-tooltip" id="grok-build-tip" role="tooltip" data-zh="原名 Cursor">Formerly Cursor</span>
+            </li>`;
+    }
+    return `<li>${badge}</li>`;
   });
   return `<div class="stack-row" style="--stack-accent: ${accent}">
           <h3>${category}</h3>
