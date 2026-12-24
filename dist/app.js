@@ -402,8 +402,6 @@ const translationsZh = {
   "Reproduced the same message for 401, 403, 429, and 503 responses and traced it to the fallback lookup.": "在 401、403、429 和 503 响应下复现了同一条错误提示，并将原因定位到回退查询。",
   "Astryx’s Banner migration could alter a local component and leave a deprecated prop on an aliased Core Banner.": "Astryx 的 Banner 迁移可能误改本地组件，同时在通过别名导入的 Core Banner 上保留已弃用的属性。",
   "Resolves the import binding at each JSX site to migrate the Core Banner prop and preserve local components.": "在每处 JSX 用法解析导入绑定，迁移 Core Banner 的属性，同时保留本地组件。",
-  "Editable Frame titles on Huabu’s Canvas could shrink to just a few pixels when zooming out.": "缩小 Huabu 画布时，画框的可编辑标题可能缩至几个像素大小。",
-  "Keeps titles readable at low zoom and adjusts their spacing so they stay clear of Frame contents.": "让标题在低缩放比例下保持清晰可读，并调整间距以免遮挡画框内容。",
   "An Agents SDK model-input filter could change stored structured tool output, causing later runs to replay the filtered result.": "Agents SDK 的模型输入过滤器可能改写已记录的结构化工具输出，导致后续运行重放过滤后的结果。",
   "Copies structured tool output before applying the model-input filter, preserving the original for replay. I reported the bug and co-authored the fix.": "应用模型输入过滤器前先复制结构化工具输出，保留原始结果供重放使用。我报告了该问题，并参与编写了修复。",
   "Confirmed the behavior in both replay modes. PR #6806 fixed it by preserving the recorded output for later runs.": "在两种重放模式中均确认了该行为。拉取请求 #6806 通过保留已记录的输出供后续运行使用，修复了该问题。",
