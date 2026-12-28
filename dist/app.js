@@ -356,7 +356,6 @@ const translationsZh = {
   "CONTACT": "联系",
   "JON ZHANG": "张凯淞",
   "ENGINEER · BUILDER": "工程师 · 构建者",
-  "GENAI  ·  AGENTIC AI ENGINEER": "生成式 AI  ·  智能体 AI 工程师",
   "I engineer AI systems that": "我构建 AI 系统，用于",
   "orchestrate agents": "编排智能体",
   "and": "和",
@@ -726,11 +725,12 @@ const portrait = document.querySelector(".home-portrait");
 // Track the last turning point so deliberate slow swipes count and minor
 // trackpad reversals don't flicker the controls. Ignore overscroll at either end.
 const resumeBar = document.querySelector(".resume-bar");
+const hasIntro = document.querySelector(".resume-intro") !== null;
 let scrollPivot = 0;
 function updateHeader() {
   const limit = document.documentElement.scrollHeight - innerHeight;
   const y = Math.max(0, Math.min(scrollY, limit));
-  if (portrait) document.body.classList.toggle("at-intro", y < 18);
+  if (hasIntro) document.body.classList.toggle("at-intro", y < 18);
 
   const retracted = resumeBar.classList.contains("is-retracted");
   scrollPivot = retracted ? Math.max(scrollPivot, y) : Math.min(scrollPivot, y);
@@ -826,60 +826,69 @@ document.addEventListener("click", (event) => {
   if (timeControl && !timeControl.contains(event.target)) timeControl.classList.remove("open");
 });
 
-const sectionMenu = document.querySelector(".section-menu");
-const menuTrigger = sectionMenu.querySelector("summary");
-const menuLinks = [...sectionMenu.querySelectorAll("nav a")];
+const sectionNav = document.getElementById("section-links");
+const sectionLinks = [...sectionNav.querySelectorAll("a")];
+const collectionLink = sectionNav.querySelector('[aria-current="page"]');
+const sectionTargets = collectionLink ? [] : sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 
-// Collection pages already mark their active page. On the résumé, follow
-// the reading position, including the short Contact section at the bottom.
-if (!sectionMenu.querySelector('[aria-current="page"]')) {
-  const targets = menuLinks.map(link => document.getElementById(link.hash.slice(1)));
-  function markSection() {
-    const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const index = targets.findLastIndex(el => el.getBoundingClientRect().top <= Math.max(112, innerHeight * .22));
-    let current = menuLinks[Math.max(0, index)];
-    if (atEnd) {
-      // Multiple short sections may share the last possible scroll position.
-      const selected = menuLinks.findIndex(link => link.hash === location.hash);
-      const anchored = selected >= 0 && targets[selected].getBoundingClientRect().top >= 109;
-      current = anchored ? menuLinks[selected] : menuLinks.at(-1);
-    }
-    if (current.hasAttribute("aria-current")) return;
-    sectionMenu.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    current.setAttribute("aria-current", "location");
+function readingPosition() {
+  if (collectionLink) return collectionLink;
+  // The last few anchors can share the same scroll position on tall screens.
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    const selected = sectionLinks.findIndex(link => link.hash === location.hash);
+    if (selected >= 0 && sectionTargets[selected].getBoundingClientRect().top >= 109) return sectionLinks[selected];
+    return sectionLinks.at(-1);
   }
-  sectionMenu.addEventListener("toggle", () => {
-    if (sectionMenu.open) {
-      markSection();
-      window.addEventListener("scroll", markSection, { passive: true });
-    } else {
-      window.removeEventListener("scroll", markSection);
-    }
-  });
+  const line = Math.min(300, Math.max(120, innerHeight * .36));
+  // Let the penultimate section register before Contact even on tall displays.
+  const remaining = document.documentElement.scrollHeight - scrollY - innerHeight;
+  if (remaining < 150) return sectionLinks.at(-2);
+  const index = sectionTargets.findLastIndex(el => el.getBoundingClientRect().top <= line);
+  return sectionLinks[Math.max(0, index)];
 }
 
-document.addEventListener("click", event => {
-  if (sectionMenu.open && (!sectionMenu.contains(event.target) || event.target.closest("a"))) {
-    sectionMenu.open = false;
+let sectionFrame;
+let activeLink;
+function markSection() {
+  sectionFrame = 0;
+  const current = readingPosition();
+  if (current === activeLink) return;
+  activeLink = current;
+  if (!collectionLink) {
+    sectionNav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "location");
   }
-});
-document.addEventListener("focusin", event => {
-  if (!sectionMenu.contains(event.target)) sectionMenu.open = false;
-});
-document.addEventListener("keydown", event => {
-  if (sectionMenu.open && event.key === "Escape") {
-    event.preventDefault();
-    sectionMenu.open = false;
-    menuTrigger.focus({ preventScroll: true });
+  // In the narrow, horizontal layout, reveal the link without moving the page.
+  if (sectionNav.scrollWidth > sectionNav.clientWidth) {
+    sectionNav.scrollTo({ left: current.offsetLeft + (current.offsetWidth - sectionNav.clientWidth) / 2 });
   }
-});
-sectionMenu.addEventListener("keydown", event => {
-  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+}
+
+function scheduleSection() {
+  if (!sectionFrame) sectionFrame = requestAnimationFrame(markSection);
+}
+function refreshSections() {
+  activeLink = null;
+  scheduleSection();
+}
+if (!collectionLink) {
+  window.addEventListener("scroll", scheduleSection, { passive: true });
+  window.addEventListener("hashchange", scheduleSection);
+}
+window.addEventListener("pageshow", refreshSections);
+window.addEventListener("resize", refreshSections);
+const sectionSizes = new ResizeObserver(refreshSections);
+for (const element of [...sectionTargets, ...sectionLinks]) sectionSizes.observe(element);
+markSection();
+
+sectionNav.addEventListener("keydown", event => {
+  const horizontal = getComputedStyle(sectionNav).display === "flex";
+  const previous = horizontal ? "ArrowLeft" : "ArrowUp";
+  const next = horizontal ? "ArrowRight" : "ArrowDown";
+  if (event.key !== next && event.key !== previous) return;
   event.preventDefault();
-  sectionMenu.open = true;
-  const index = menuLinks.indexOf(event.target);
-  const next = event.key === "ArrowDown" ? index + 1 : index <= 0 ? menuLinks.length - 1 : index - 1;
-  menuLinks[next % menuLinks.length].focus();
+  const index = sectionLinks.indexOf(event.target) + (event.key === next ? 1 : -1);
+  sectionLinks.at(index % sectionLinks.length).focus();
 });
 
 const tooltipControls = document.querySelectorAll(".header-tools .time-theme-control, .stack-note");

@@ -63,8 +63,7 @@ a { color: inherit; text-decoration: none; }
 
 .grain { position: absolute; inset: 0; opacity: .18; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E"); }
 
-.monogram { font-family: "Newsreader", serif; font-size: 42px; font-style: italic; font-weight: 500; letter-spacing: -3px; }
-.monogram span, .period { color: var(--blue); }
+.period { color: var(--blue); }
 .time-theme-control { position: relative; width: 40px; height: 40px; z-index: 4; }
 .time-theme-panel { position: absolute; right: 0; top: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: flex-end; overflow: hidden; border-radius: 12px; background: rgba(255,255,255,.48); border: 1px solid rgba(255,255,255,.62); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 28px rgba(29,61,115,.08); backdrop-filter: blur(16px); transition: width .32s cubic-bezier(.2,.8,.2,1), background .2s ease; }
 .time-theme-control:hover .time-theme-panel, .time-theme-control:focus-within .time-theme-panel, .time-theme-control.open .time-theme-panel { width: 238px; background: rgba(255,255,255,.72); }
@@ -76,8 +75,6 @@ a { color: inherit; text-decoration: none; }
 .icon-button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.62); border-radius: 12px; background: rgba(255,255,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); cursor: pointer; backdrop-filter: blur(12px); transition: transform .2s ease, background .2s ease; }
 .icon-button:hover { transform: translateY(-2px) rotate(-2deg); background: rgba(255,255,255,.72); }
 .icon-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.eyebrow { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .12em; }
-.eyebrow { margin: 0 0 20px; color: var(--blue); }
 h1 { font-size: clamp(44px, 6vw, 74px); line-height: 1.02; letter-spacing: -.05em; margin: 0 0 26px; font-weight: 600; }
 .status-dot, .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #28a68f; box-shadow: 0 0 0 4px rgba(40,166,143,.13); }
 html[lang="zh-CN"] body { font-family:"Manrope","Noto Sans SC","Microsoft YaHei",sans-serif; }
@@ -101,7 +98,7 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
 .header-tools { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
 .header-tools .time-theme-control { flex:0 0 40px; }
 .header-tools .time-button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
-.control-tooltip, .section-menu summary::after, .language-toggle::after, .lake-toggle::after {
+.control-tooltip, .language-toggle::after, .lake-toggle::after {
   position:absolute;
   top:calc(100% + 9px);
   right:0;

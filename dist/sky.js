@@ -67,6 +67,12 @@ const portfolioSky = (() => {
   }
 
   function start() {
+    // Keep the first frame blank until the portrait's drawing mask is ready.
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("portrait-pending");
+      window.addEventListener("load", () => document.documentElement.classList.remove("portrait-pending"), { once: true });
+    }
+
     // Keep the sky and mountain mist in phase between pages, preserving CSS delays.
     // A new document and a restored history entry can have different timelines.
     const sky = document.querySelector(".sky");

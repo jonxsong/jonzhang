@@ -101,25 +101,40 @@ test("the Pacific clock and previous overnight preferences have valid endpoints"
   assert.equal(ramps.size, 4);
 });
 
-test("the JZ menu lists every section in order and routes between collections", () => {
+test("the homepage pairs the workspace with the name and two-line statement", () => {
+  const intro = home.match(/<section class="resume-intro"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(intro, /class="home-workspace"/);
+  assert.match(intro, /<h1 id="intro-title">Jon Zhang<span class="period">\.<\/span><\/h1>/);
+  assert.doesNotMatch(intro, /class="home-portrait"|\beyebrow\b|GENAI\s*·\s*AGENTIC AI ENGINEER/i);
+  const thesis = intro.match(/<p class="home-thesis"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const lines = thesis.split(/<br\s*\/?>/).map(line => line.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+  assert.deepEqual(lines, ["I engineer AI systems that orchestrate agents", "and automate workflows."]);
+});
+
+test("the section navigation lists all links in order and marks only the current destination", () => {
   const labels = ["Home", "Experience", "Education", "Projects", "Stack", "Upstream", "Atlas", "Contact"];
   for (const [page, current, hrefs] of [
-    [home, null, ["#top", "#experience", "#education", "#projects", "#tech-stack", "#upstream", "#travel", "#contact"]],
+    [home, "Home", ["#top", "#experience", "#education", "#projects", "#tech-stack", "#upstream", "#travel", "#contact"]],
     [projects, "Projects", ["/", "/#experience", "/#education", "#top", "/#tech-stack", "/upstream/", "/#travel", "/#contact"]],
     [upstream, "Upstream", ["/", "/#experience", "/#education", "/projects/", "/#tech-stack", "#top", "/#travel", "/#contact"]],
   ]) {
-    const menu = page.match(/<details class="section-menu"[^>]*>([\s\S]*?)<\/details>/)?.[1] ?? "";
-    const monogram = page.match(/<a class="monogram" href="([^"]+)"[^>]*>JZ<span>\.<\/span><\/a>/);
-    assert.equal(monogram?.[1], hrefs[0], "JZ should have the same destination as Home");
-    assert.match(menu, /<summary[^>]+aria-controls="section-links"[^>]+aria-label="Menu"[^>]+data-label-zh="菜单"/);
+    assert.doesNotMatch(page, /<details class="section-menu"|<summary[^>]*aria-controls="section-links"/);
+    const header = page.match(/<header class="resume-bar"[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+    const portraitLink = header.match(/<a class="portrait-link" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    assert.equal(portraitLink?.[1], hrefs[0], "The portrait should have the same destination as Home");
+    assert.match(portraitLink[2], /<svg class="home-portrait"/);
+    assert.match(portraitLink[2], /class="portrait-last-pass"/);
+    assert.equal(page.match(/class="home-portrait"/g)?.length, 1);
     assert.match(page, /<button class="language-toggle"[^>]+aria-label="Switch to Chinese [^"]+" data-label-zh="切换至英文 [^"]+"/);
     assert.match(page, /<button[^>]+id="time-button"[^>]*>\s*<svg class="sun-icon"[\s\S]*?<svg class="moon-icon"/);
-    assert.doesNotMatch(menu, /class="monogram"/);
-    const nav = menu.match(/<nav class="resume-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    const nav = page.match(/<nav class="resume-navigation"[^>]*id="section-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+    assert.doesNotMatch(nav, /class="portrait-link"/);
     const links = [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
     assert.deepEqual(links.map(([, , text]) => text.replace(/<[^>]*>/g, "").trim()), labels);
     assert.deepEqual(links.map(([, attrs]) => attrs.match(/href="([^"]+)"/)?.[1]), hrefs);
-    if (current) assert.match(links[labels.indexOf(current)][1], /aria-current="page"/);
+    const active = links.map(([, attrs]) => attrs.match(/aria-current="([^"]+)"/)?.[1]);
+    const mode = current === "Home" ? "location" : "page";
+    assert.deepEqual(active, labels.map(label => label === current ? mode : undefined));
   }
 });
 

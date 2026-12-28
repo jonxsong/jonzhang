@@ -33,7 +33,7 @@
 
 ## ✦ The experience
 
-The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See all open source contributions**. On either page, select **JZ.** to go home or use the link at the bottom to return to the section you left.
+The [portfolio](https://jonzhang.dev/) is a scrollable résumé. The section index follows you as you scroll. Select a section to jump directly to it. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See all open source contributions**. On either page, select the hand-drawn portrait in the top left to go home or use the link at the bottom to return to the section you left.
 
 | Section | What you’ll find |
 | --- | --- |
@@ -100,7 +100,7 @@ jon-portfolio/
 │   ├── CNAME                 # jonzhang.dev custom domain
 │   ├── assets/
 │   │   ├── favicon.svg       # JZ. site mark
-│   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
+│   │   ├── jon-portrait-ink.webp # Header face and hair illustration
 │   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
 │   │   ├── jon-portrait.png  # Original portrait photo
 │   │   └── logos/            # Company, school, project and contribution logos
