@@ -105,7 +105,13 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   const intro = home.match(/<section class="resume-intro"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
   assert.match(intro, /class="home-workspace"/);
   assert.match(intro, /<h1 id="intro-title">Jon Zhang<span class="period">\.<\/span><\/h1>/);
-  assert.doesNotMatch(intro, /class="home-portrait"|\beyebrow\b|GENAI\s*·\s*AGENTIC AI ENGINEER/i);
+  assert.doesNotMatch(intro, /\beyebrow\b|GENAI\s*·\s*AGENTIC AI ENGINEER/i);
+  const replay = intro.match(/<button [^>]*class="portrait-replay"[^>]*>[\s\S]*?<\/button>/)?.[0] ?? "";
+  assert.match(replay, /aria-label="Redraw Jon Zhang’s portrait"/);
+  assert.match(replay, /class="home-portrait"/);
+  assert.match(replay, /class="portrait-last-pass"/);
+  assert.ok(intro.indexOf(replay) < intro.indexOf("<h1"));
+  assert.match(intro, /href="\/assets\/workspace-ink.webp"/);
   const thesis = intro.match(/<p class="home-thesis"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
   const lines = thesis.split(/<br\s*\/?>/).map(line => line.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
   assert.deepEqual(lines, ["I engineer AI systems that orchestrate agents", "and automate workflows."]);
@@ -119,12 +125,8 @@ test("the section navigation lists all links in order and marks only the current
     [upstream, "Upstream", ["/", "/#experience", "/#education", "/projects/", "/#tech-stack", "#top", "/#travel", "/#contact"]],
   ]) {
     assert.doesNotMatch(page, /<details class="section-menu"|<summary[^>]*aria-controls="section-links"/);
-    const header = page.match(/<header class="resume-bar"[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
-    const portraitLink = header.match(/<a class="portrait-link" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
-    assert.equal(portraitLink?.[1], hrefs[0], "The portrait should have the same destination as Home");
-    assert.match(portraitLink[2], /<svg class="home-portrait"/);
-    assert.match(portraitLink[2], /class="portrait-last-pass"/);
-    assert.equal(page.match(/class="home-portrait"/g)?.length, 1);
+    assert.doesNotMatch(page, /class="portrait-link"/);
+    assert.equal(page.match(/class="home-portrait"/g)?.length ?? 0, page === home ? 1 : 0);
     assert.match(page, /<button class="language-toggle"[^>]+aria-label="Switch to Chinese [^"]+" data-label-zh="切换至英文 [^"]+"/);
     assert.match(page, /<button[^>]+id="time-button"[^>]*>\s*<svg class="sun-icon"[\s\S]*?<svg class="moon-icon"/);
     const nav = page.match(/<nav class="resume-navigation"[^>]*id="section-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";

@@ -1046,27 +1046,61 @@ if (returnLink) {
   }
 }
 
-const portraitPreview = new URLSearchParams(window.location.search).get("portrait") === "play";
-const portraitMotion = matchMedia("(prefers-reduced-motion: reduce)");
-if (portrait && (portraitPreview || !portraitMotion.matches)) {
-  portrait.classList.toggle("portrait-preview", portraitPreview);
-  portrait.classList.add("is-loading");
-  const portraitLayers = [...portrait.querySelectorAll("image")].map((layer) => {
+const portraitReplay = document.querySelector(".portrait-replay");
+if (portrait && portraitReplay) {
+  const preview = new URLSearchParams(window.location.search).get("portrait") === "play";
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const lastPass = portrait.querySelector(".portrait-last-pass");
+  let activePass;
+
+  function drawPortrait(explicit) {
+    if (activePass) {
+      portrait.classList.remove("is-drawing");
+      lastPass.getAnimations(); // Flush the previous strokes before restarting them.
+    }
+    portrait.classList.toggle("portrait-preview", explicit);
+    portrait.classList.add("is-drawing");
+    const [pass] = lastPass.getAnimations();
+    activePass = pass;
+    const finish = () => {
+      if (activePass !== pass) return; // A new drawing superseded this one.
+      activePass = null;
+      portrait.classList.remove("is-drawing", "portrait-preview");
+    };
+    if (pass) pass.finished.then(finish, finish);
+    else finish();
+  }
+
+  if (preview || !reducedMotion.matches) portrait.classList.add("is-loading");
+  const layers = [...portrait.querySelectorAll("image")].map(layer => {
     const artwork = new Image();
     artwork.src = layer.getAttribute("href");
     return artwork.decode();
   });
-  const finishDrawing = () => portrait.classList.remove("is-loading", "is-drawing", "portrait-preview");
-  Promise.all(portraitLayers).then(() => {
-    if (portraitMotion.matches && !portraitPreview) {
-      finishDrawing();
-      return;
-    }
-    const lastPass = portrait.querySelector(".portrait-last-pass");
-    lastPass.addEventListener("animationend", finishDrawing, { once: true });
-    lastPass.addEventListener("animationcancel", finishDrawing, { once: true });
-    portrait.classList.replace("is-loading", "is-drawing");
-  }, finishDrawing);
+  const portraitReady = Promise.all(layers);
+  portraitReady.then(() => {
+    portrait.classList.remove("is-loading");
+    portraitReplay.addEventListener("click", () => drawPortrait(true));
+    portraitReplay.disabled = false;
+    if (preview || !reducedMotion.matches) drawPortrait(preview);
+  }, () => portrait.classList.remove("is-loading"));
+
+  // The desk sketches in once, independently of any portrait replays.
+  const workspace = document.querySelector(".home-workspace");
+  if (workspace && !reducedMotion.matches) {
+    workspace.classList.add("is-loading");
+    const sketch = new Image();
+    sketch.src = workspace.querySelector("image").getAttribute("href");
+    Promise.all([portraitReady, sketch.decode()]).then(() => {
+      workspace.classList.remove("is-loading");
+      if (reducedMotion.matches) return;
+      workspace.classList.add("is-sketching");
+      const [shade] = workspace.querySelector(".desk-shade").getAnimations();
+      const finish = () => workspace.classList.remove("is-sketching");
+      if (shade) shade.finished.then(finish, finish);
+      else finish();
+    }, () => workspace.classList.remove("is-loading"));
+  }
 }
 document.documentElement.classList.remove("portrait-pending");
 

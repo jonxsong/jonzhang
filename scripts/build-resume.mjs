@@ -36,10 +36,6 @@ function writePage({ slug = "", title, titleZh, description, socialDescription =
   const path = slug ? slug + "/" : "";
   const html = render(layout, {
     title, titleZh, description, socialDescription, path, navigation, ridges,
-    homeHref: sectionLink(slug, "top"),
-    portrait: content("portrait"),
-    homeLabel: slug ? "Jon Zhang — return to homepage" : "Jon Zhang — back to top",
-    homeLabelZh: slug ? "张凯淞 — 返回首页" : "张凯淞 — 返回顶部",
     content: body,
     person: slug ? "" : content("person"),
     homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',
@@ -165,7 +161,7 @@ writePage({
   description: "Jon Zhang is a GenAI and Agentic AI engineer building AI products, data systems, and developer infrastructure.",
   socialDescription: "I engineer AI systems that orchestrate agents and automate workflows.",
   body: render(read("./resume.html").trim(), {
-    intro: render(content("intro"), { workspace: content("workspace") }),
+    intro: render(content("intro"), { portrait: content("portrait"), workspace: content("workspace") }),
     experience: content("experience"),
     projects: projects.slice(0, 3).join("\n"),
     techStack,
