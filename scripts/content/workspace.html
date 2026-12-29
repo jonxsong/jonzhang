@@ -60,11 +60,6 @@
         <feFuncB type="table" tableValues=".016 .074 .19 .33 .455 .555 .665 .78 .87 .945 1"/>
       </feComponentTransfer>
     </filter>
-    <filter id="desk-sweater" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.375 -1.252 -.133 1.385 0" result="folds"/>
-      <feFlood class="desk-ink" flood-color="#151820"/>
-      <feComposite in2="folds" operator="in"/>
-    </filter>
     <!-- The seat and casters stay fixed. Split the trousers at natural folds
          so the knee and the slipper can turn around different joints. -->
     <!-- Let the printed folds run into the moving leg without hard cut lines. -->
@@ -165,11 +160,6 @@
     <linearGradient id="desk-paper" x1="0" y1="1" x2=".2" y2="0">
       <stop stop-color="#a7a4a4"/><stop offset=".4" stop-color="#ece9e8"/><stop offset="1" stop-color="#d8d6d6"/>
     </linearGradient>
-    <linearGradient id="desk-cloth" x1="0" y1="1" x2=".55" y2=".14">
-      <stop stop-color="currentColor" stop-opacity=".27"/>
-      <stop offset=".42" stop-color="currentColor" stop-opacity=".11"/>
-      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-    </linearGradient>
     <linearGradient id="desk-mouse" x1=".3" y1="0" x2=".7" y2=".8">
       <stop stop-color="#f1efed"/><stop offset=".53" stop-color="#767477"/><stop offset="1" stop-color="#26262b"/>
     </linearGradient>
@@ -179,7 +169,7 @@
       <path d="M4 3h4" stroke="#5d5a5b" stroke-width="2"/>
     </pattern>
     <pattern id="desk-pencil" width="6" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-      <path d="M1 0L.5 13m4-9L4 11" stroke="currentColor" opacity=".7" stroke-width="1.4"/>
+      <path d="M1 0L.5 13m4-9L4 11" stroke="currentColor" opacity=".27" stroke-width="1.4"/>
     </pattern>
     <!-- The fingers pivot at the first knuckle, overlapping the palm. -->
     <clipPath id="desk-near-palm"><path d="M839 949L913 904L942 841H979L996 936L920 1010L885 1011Z"/></clipPath>
@@ -236,7 +226,7 @@
           </g>
         </g>
         <path id="desk-back-line" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-        <path id="desk-left-edge" fill="url(#desk-cloth)" stroke="currentColor" stroke-width="2.4"/>
+        <path id="desk-left-edge" fill="none" stroke="currentColor" stroke-width="2.4"/>
         <g id="desk-left-hand">
           <g transform="rotate(16) scale(.51) translate(-687 -892)" filter="url(#desk-paper-tone)">
             <use href="#desk-study" clip-path="url(#desk-far-palm)"/>
@@ -259,12 +249,11 @@
       </g>
       <!-- Only the outer contour is stroked. The back and shoulder share the same folds. -->
       <g clip-path="url(#desk-clothing)">
-        <use href="#desk-torso" fill="url(#desk-cloth)" opacity=".29" mask="url(#desk-arm-space)"/>
-        <use id="desk-back-weave" opacity=".89" href="#desk-study" mask="url(#desk-back-blend)" filter="url(#desk-sweater)"/>
+        <!-- The back study is slightly paler. Balance it before applying the same graphite as the trousers. -->
+        <use id="desk-back-weave" href="#desk-study" mask="url(#desk-back-blend)" filter="brightness(.94) url(#desk-graphite)"/>
         <g clip-path="url(#desk-arm-fabric)">
-          <use id="desk-upper-weave" opacity=".76" href="#desk-study" mask="url(#desk-upper-blend)" filter="url(#desk-sweater)"/>
-          <use id="desk-lower-weave" opacity=".93" href="#desk-study" mask="url(#desk-lower-blend)" filter="url(#desk-sweater)"/>
-          <path id="desk-underarm" fill="currentColor" opacity=".09"/>
+          <use id="desk-upper-weave" href="#desk-study" mask="url(#desk-upper-blend)" filter="url(#desk-graphite)"/>
+          <use id="desk-lower-weave" href="#desk-study" mask="url(#desk-lower-blend)" filter="url(#desk-graphite)"/>
         </g>
       </g>
       <path id="desk-silhouette" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/>
@@ -272,7 +261,7 @@
       <g id="desk-head">
         <g transform="translate(111 0) scale(.514 .5)">
           <use href="#desk-study" clip-path="url(#desk-neck)" filter="url(#desk-paper-tone)"/>
-          <use href="#desk-study" clip-path="url(#desk-neck-rib)" filter="url(#desk-sweater)"/>
+          <use href="#desk-study" clip-path="url(#desk-neck-rib)" filter="url(#desk-graphite)"/>
         </g>
         <path d="M224 219Q248 228 286 224Q317 219 341 234L344 245Q324 230 283 238Q241 244 212 231Z" stroke="currentColor" opacity=".91" stroke-width="2.6" fill="none"/>
       </g>

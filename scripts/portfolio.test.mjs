@@ -126,6 +126,13 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   assert.deepEqual(lines, ["I engineer AI systems that orchestrate agents", "and automate workflows."]);
 });
 
+test("the animated shirt and trousers share the same graphite shading", () => {
+  for (const part of ["desk-tint", "desk-back-weave", "desk-upper-weave", "desk-lower-weave", "desk-neck-rib"]) {
+    const layer = home.match(new RegExp('<use [^>]*\\b' + part + '\\b[^>]*>'))?.[0] ?? "";
+    assert.match(layer, /filter="[^"]*url\(#desk-graphite\)"/, part);
+  }
+});
+
 test("the mouse reach shifts the whole seated figure and respects reduced motion", () => {
   let frame, onMotionChange;
   const motion = { matches: false, addEventListener(_, listener) { onMotionChange = listener; } };

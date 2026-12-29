@@ -19,7 +19,6 @@
   };
   const torso = path("torso"), back = path("back-line");
   const sleeve = path("sleeve"), silhouette = path("silhouette"), cuff = path("cuff");
-  const underarm = path("underarm");
   const backWeave = get("back-weave"), upperWeave = get("upper-weave"), lowerWeave = get("lower-weave");
   const farSleeve = path("left-sleeve"), farEdge = path("left-edge"), farCuff = path("left-cuff");
   const num = x => Math.round(x * 10) / 10;
@@ -81,8 +80,6 @@
       Q${A(.72,-61)} ${A(.58,-58)}`;
     silhouette(edge);
     sleeve(edge + ` Q${A(.02,-76)} ${neck(2,28)}Z`);
-    underarm(`M${A(.57,-58)} Q${A(.87,-5)} ${F(.88,-16)}L${F(.85,-34)}
-      Q${F(.48,-53)} ${F(.09,-52)}Q${A(1.12,-55)} ${A(.57,-58)}Z`);
     const upperAngle = Math.atan2(sx-ex,ey-sy)*180/PI;
     const lowerAngle = Math.atan2(y-ey,x-ex)*180/PI;
     upperWeave.setAttribute("transform",
