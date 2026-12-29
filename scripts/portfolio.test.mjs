@@ -124,6 +124,48 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   assert.deepEqual(lines, ["I engineer AI systems that orchestrate agents", "and automate workflows."]);
 });
 
+test("the mouse reach moves the head, torso and sleeve with the hand and respects reduced motion", () => {
+  let frame, onMotionChange;
+  const motion = { matches: false, addEventListener(_, listener) { onMotionChange = listener; } };
+  const element = () => ({
+    style: {},
+    getAttribute(key) { return this[key] ?? ""; },
+    setAttribute(key, value) { this[key] = String(value); },
+  });
+  const parts = new Map([...home.matchAll(/id="(desk-[^"]+)"/g)].map(([, id]) => ["#" + id, element()]));
+  const desk = {
+    querySelector: selector => selector.startsWith("#") ? parts.get(selector) : element(),
+    querySelectorAll: () => Array.from({ length: 8 }, element),
+  };
+  runInNewContext(read("../dist/resume/workspace.js"), {
+    document: { querySelector: () => desk, addEventListener() {} },
+    matchMedia: () => motion,
+    IntersectionObserver: class {
+      constructor(callback) { this.observe = () => callback([{ isIntersecting: true }]); }
+    },
+    requestAnimationFrame(callback) { frame = callback; return 1; },
+    cancelAnimationFrame() { frame = undefined; },
+  });
+
+  let typing, reaching;
+  for (let ms = 40; ms <= 10000; ms += 40) {
+    frame(ms);
+    const pose = {
+      head: parts.get("#desk-head").transform, torso: parts.get("#desk-torso").d,
+      sleeve: parts.get("#desk-sleeve").d, hand: parts.get("#desk-right-hand").transform,
+    };
+    assert.doesNotMatch(Object.values(pose).join(" "), /NaN|Infinity/);
+    const opacity = Number(parts.get("#desk-pointer").style.opacity);
+    if (opacity === 0) typing ??= pose;
+    if (opacity === 1) reaching ??= pose;
+  }
+  assert.ok(typing && reaching, "the animation should include keyboard and mouse poses");
+  for (const key of Object.keys(typing)) assert.notEqual(typing[key], reaching[key], key);
+  motion.matches = true;
+  onMotionChange();
+  assert.equal(frame, undefined, "reduced motion should stop animation frames");
+});
+
 test("the section navigation lists all links in order and marks only the current destination", () => {
   const labels = ["Home", "Experience", "Education", "Projects", "Stack", "Upstream", "Atlas", "Contact"];
   for (const [page, current, hrefs] of [
