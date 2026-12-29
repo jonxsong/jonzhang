@@ -112,7 +112,7 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   assert.match(replay, /class="portrait-last-pass"/);
   assert.match(replay, /class="portrait-pencil"/);
   assert.ok(intro.indexOf(replay) < intro.indexOf("<h1"));
-  assert.match(intro, /href="\/assets\/workspace-ink\.webp\?v=2"/);
+  assert.match(intro, /href="\/assets\/workspace-ink\.webp\?v=3"/);
   assert.match(home, /<script src="\/resume\/workspace\.js/);
   for (const id of ["desk-left-hand", "desk-right-hand", "desk-mouse-device", "desk-pointer", "desk-fabric"]) {
     assert.ok(intro.includes('id="' + id + '"'), id);
