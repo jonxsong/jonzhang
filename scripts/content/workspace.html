@@ -43,9 +43,16 @@
     <clipPath id="desk-station">
       <path d="M0 1243V682H58V510L116 512C90 457 49 362 120 366L154 295L222 233L193 0H1430V1243Z"/>
     </clipPath>
+    <!-- The screen sits inside the printed bezel, behind the moving shoulder. -->
+    <linearGradient id="desk-screen" x1="0" y1="0" x2=".93" y2="1">
+      <stop stop-color="#243858"/>
+      <stop offset=".53" stop-color="#192844"/>
+      <stop offset="1" stop-color="#162039"/>
+    </linearGradient>
     <g id="desk-still" clip-path="url(#desk-station)">
       <use href="#desk-print" mask="url(#desk-solid)"/>
       <use href="#desk-print" clip-path="url(#desk-tint)" filter="url(#desk-graphite)"/>
+      <path d="M452 107L1041 84L1034 404L449 379Z" fill="url(#desk-screen)" opacity=".91"/>
     </g>
     <clipPath id="desk-backdrop">
       <path d="M0 0H183V193L211 227C180 262 110 263 119 365C262 366 313 363 330 427C338 466 331 482 351 546L370 599Q391 591 410 603L435 615L554 590L587 557L858 538L910 519L789 490L592 451L439 432V0H1430V1243H0Z"/>
@@ -266,29 +273,44 @@
         <path d="M224 219Q248 228 286 224Q317 219 341 234L344 245Q324 230 283 238Q241 244 212 231Z" stroke="currentColor" opacity=".91" stroke-width="2.6" fill="none"/>
       </g>
     </g>
-    <!-- Pencil marks on the monitor follow the perspective of the screen. -->
-    <g transform="translate(-48 28) scale(.95 1.02)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-      <g opacity=".32" stroke-width="5">
-        <path d="M564 105l564-18M619 126l-6 184M934 119l-7 202" />
-        <path d="M563 139h23m-23 27h29m-30 27h20m-21 27h29m-30 27h22" />
+    <!-- A small syntax-highlighted editor, drawn in the monitor's perspective. -->
+    <g transform="translate(-48 28) scale(.95 1.02)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M564 105l564-18M619 126l-6 184M934 119l-7 202" stroke="#94b4de" stroke-width="4" opacity=".4"/>
+      <path d="M563 139h23m-23 27h29m-30 27h20m-21 27h29m-30 27h22" stroke="#88abd5" stroke-width="6" opacity=".68"/>
+      <g stroke-width="12">
+        <path d="M570 86h1" stroke="#ff807a"/>
+        <path d="M588 85.5h1" stroke="#ffd07a"/>
+        <path d="M606 85h1" stroke="#69dbaf"/>
       </g>
-      <path d="M570 86h1m16-.5h1m16-.5h1" stroke-width="10" opacity=".76" />
-      <g stroke-width="10">
-        <path d="M646 137l38-1m19 0 77-2m24-1h20M671 173l58-1m26-1 38-1M696 206h49m23 0h48m23 0h32" opacity=".82" />
-        <path d="M641 172h7m171-2h56M647 206h23" opacity=".48" />
-        <path class="desk-line" d="M694 240h37m19 0 53 1m18 0h39" />
-        <path class="desk-line" d="M670 273h49m22 1 76 1" />
-        <path class="desk-line" d="M643 307h37m21 1 33 1" />
-        <path class="desk-caret" d="M755 300v17" />
+      <g stroke-width="10.5">
+        <path d="M646 137l38-1M671 173l58-1" stroke="#e1a4ff"/>
+        <path d="M703 136l77-2M696 206h49" stroke="#78ceff"/>
+        <path d="M804 133h20M755 171l38-1M839 206h32" stroke="#ffd18b"/>
+        <path d="M819 170h56M768 206h48" stroke="#75e2c2"/>
+        <path d="M641 172h7M647 206h23" stroke="#c6d8f4"/>
+        <g class="desk-line">
+          <path d="M694 240h37" stroke="#78ceff"/>
+          <path d="M750 240l53 1" stroke="#75e2c2"/>
+          <path d="M821 241h39" stroke="#ffd18b"/>
+        </g>
+        <g class="desk-line">
+          <path d="M670 273h49" stroke="#e1a4ff"/>
+          <path d="M741 274l76 1" stroke="#78ceff"/>
+        </g>
+        <g class="desk-line">
+          <path d="M643 307h37" stroke="#ff9a9d"/>
+          <path d="M701 308l33 1" stroke="#c6d8f4"/>
+        </g>
+        <path class="desk-caret" d="M755 300v17" stroke="#eff7ff" stroke-width="7"/>
       </g>
       <g stroke-width="6">
-        <path d="M988 160q31 9 55 56m-57-2 57 2m-60 57q39-12 60-57h40" opacity=".53" />
-        <g fill="#eee" stroke="none">
-          <circle cx="986" cy="160" r="11" /><circle cx="984" cy="214" r="11" /><circle cx="982" cy="273" r="11" />
-          <circle cx="1043" cy="216" r="10"/>
-        </g>
-        <circle cx="1104" cy="217" r="25" opacity=".72" />
-        <path class="desk-check" d="m1093 218 8 8 15-18" pathLength="1" />
+        <path d="M988 160q31 9 55 56m-57-2 57 2m-60 57q39-12 60-57h40" stroke="#a0c3f5" opacity=".75"/>
+        <circle cx="986" cy="160" r="12" fill="#e1a4ff"/>
+        <circle cx="984" cy="214" r="12" fill="#78ceff"/>
+        <circle cx="982" cy="273" r="12" fill="#ffd18b"/>
+        <circle cx="1043" cy="216" r="11" fill="#d9eaff"/>
+        <circle cx="1104" cy="217" r="25" stroke="#64dfb8" fill="#174852"/>
+        <path class="desk-check" d="m1093 218 8 8 15-18" stroke="#92ffcf" pathLength="1"/>
       </g>
     </g>
     <path id="desk-pointer" opacity="0" fill="white" stroke="black" stroke-width="3" d="M0 0l6 61 13-14 12 21 12-7-13-21 19-2Z"/>
