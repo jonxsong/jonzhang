@@ -1089,9 +1089,12 @@ if (portrait && portraitReplay) {
   const workspace = document.querySelector(".home-workspace");
   if (workspace && !reducedMotion.matches) {
     workspace.classList.add("is-loading");
-    const sketch = new Image();
-    sketch.src = workspace.querySelector("image").getAttribute("href");
-    Promise.all([portraitReady, sketch.decode()]).then(() => {
+    const sketches = Array.from(workspace.querySelectorAll("image"), layer => {
+      const page = new Image();
+      page.src = layer.getAttribute("href");
+      return page.decode();
+    });
+    Promise.all([portraitReady, ...sketches]).then(() => {
       workspace.classList.remove("is-loading");
       if (reducedMotion.matches) return;
       workspace.classList.add("is-sketching");

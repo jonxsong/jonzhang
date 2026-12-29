@@ -1,10 +1,10 @@
-<svg class="home-workspace" viewBox="0 -24 1430 1267" role="img" aria-label="Jon at his desk with a Selmer Mark VI tenor saxophone and basketball nearby" data-label-zh="张凯淞在电脑前工作，身旁有 Selmer Mark VI 次中音萨克斯和篮球">
+<svg class="home-workspace" viewBox="-141 -24 1571 1267" role="img" aria-label="Jon at his desk with a bonsai, Selmer Mark VI tenor saxophone and basketball nearby" data-label-zh="张凯淞在电脑前工作，身旁有盆景、Selmer Mark VI 次中音萨克斯和篮球">
   <defs>
     <linearGradient id="desk-ink-edge" gradientUnits="userSpaceOnUse" x2="0" y2="190">
       <stop stop-color="white" stop-opacity="0"/>
       <stop offset="1" stop-color="white"/>
     </linearGradient>
-    <mask id="desk-drawing" maskUnits="userSpaceOnUse" x="0" y="-24" width="1430" height="1267" mask-type="alpha">
+    <mask id="desk-drawing" maskUnits="userSpaceOnUse" x="-141" y="-24" width="1571" height="1267" mask-type="alpha">
       <!-- Trace the chair, desk and figure just ahead of the shading. -->
       <g fill="none" stroke="white" stroke-linecap="round">
         <path d="M125 1176 340 1100 480 1209M327 1100 267 1215M347 1100V890" pathLength="1" stroke-width="41" style="--at:0s"/>
@@ -13,12 +13,12 @@
         <path d="M1169 1186L1275 1166L1398 1186M1263 1158Q1276 1044 1413 880L1354 726C1194 830 1253 1165 1114 1121Q1055 1091 1112 955L1334 399C1385 252 1207 350 1100 286" pathLength="1" stroke-width="37" style="--at:.15s"/>
         <path d="M95 421Q82 357 255 391C365 403 304 489 356 610S192 941 468 826L599 800M381 872Q109 867 156 754T95 421" pathLength="1" stroke-width="50" style="--at:.31s"/>
         <path d="M520 1117Q672 1102 597 1011L544 732Q765 554 765 857L774 1075 851 1149" pathLength="1" stroke-width="49" style="--at:.34s"/>
-        <path d="M108 795 114 463 51 447 232 385M64 571Q128 256 17 259Q122 115 279 199" pathLength="1" stroke-width="32" style="--at:.48s"/>
+        <path d="M73 905V494L-101 478L34 420M-64 459H71L13 408Q-54 375 -8 349T-59 245L35 221" pathLength="1" stroke-width="32" style="--at:.48s"/>
         <path d="M193 383Q244 254 310 276Q536 308 561 481Q641 578 716 454M489 340 615 416 664 442" pathLength="1" stroke-width="45" style="--at:.62s"/>
         <path d="M222 257 242 179C103-36 407-36 394 102L362 200 332 242" pathLength="1" stroke-width="51" style="--at:.79s"/>
         <path d="M766 453 764 411 448 390 447 101 1065 76 1053 421 770 413" pathLength="1" stroke-width="36" style="--at:.85s"/>
       </g>
-      <path class="desk-shade" d="M0 53Q255-18 533 62T1047 34L1430 8V1520H0Z" fill="url(#desk-ink-edge)"/>
+      <path class="desk-shade" d="M-141 53Q255-18 533 62T1047 34L1430 8V1520H-141Z" fill="url(#desk-ink-edge)"/>
     </mask>
     <!-- Only these surfaces let the scenery through. Leave the face, hands and desk opaque. -->
     <image id="desk-print" href="/assets/workspace-ink.webp?v=3" width="1430" height="1243"/>
@@ -40,18 +40,118 @@
       <use href="#desk-fabric" fill="black"/>
     </mask>
     <!-- Cut around the chair, the leaves and the monitor. Their position never follows the sitter. -->
-    <g id="desk-still">
+    <clipPath id="desk-station">
+      <path d="M0 1243V682H58V510L116 512C90 457 49 362 120 366L154 295L222 233L193 0H1430V1243Z"/>
+    </clipPath>
+    <g id="desk-still" clip-path="url(#desk-station)">
       <use href="#desk-print" mask="url(#desk-solid)"/>
       <use href="#desk-print" clip-path="url(#desk-tint)" filter="url(#desk-graphite)"/>
     </g>
     <clipPath id="desk-backdrop">
       <path d="M0 0H183V193L211 227C180 262 110 263 119 365C262 366 313 363 330 427C338 466 331 482 351 546L370 599Q391 591 410 603L435 615L554 590L587 557L858 538L910 519L789 490L592 451L439 432V0H1430V1243H0Z"/>
     </clipPath>
+    <!-- One pencil study supplies the head, skin, knit fabric and fingers.
+         Only fabric receives the theme ink. Skin keeps the portrait's paper tone. -->
+    <image id="desk-study" href="/assets/workspace-figure.webp" width="1095" height="1437"/>
+    <filter id="desk-paper-tone" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 .061 .18 .315 .44 .54 .65 .764 .855 .928 .985"/>
+        <feFuncG type="table" tableValues="0 .06 .175 .31 .435 .535 .645 .76 .85 .925 .985"/>
+        <feFuncB type="table" tableValues=".016 .074 .19 .33 .455 .555 .665 .78 .87 .945 1"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="desk-sweater" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.375 -1.252 -.133 1.385 0" result="folds"/>
+      <feFlood class="desk-ink" flood-color="#151820"/>
+      <feComposite in2="folds" operator="in"/>
+    </filter>
+    <!-- The seat and casters stay fixed. Split the trousers at natural folds
+         so the knee and the slipper can turn around different joints. -->
+    <!-- Let the printed folds run into the moving leg without hard cut lines. -->
+    <radialGradient id="desk-knee-blend" gradientUnits="userSpaceOnUse" cx="748" cy="840" r="165">
+      <stop offset=".81" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="desk-knee" maskUnits="userSpaceOnUse" x="600" y="640" width="230" height="520">
+      <rect x="600" y="640" width="230" height="205" fill="url(#desk-knee-blend)"/>
+      <rect x="600" y="830" width="230" height="330" fill="white"/>
+    </mask>
+    <linearGradient id="desk-calf-blend" gradientUnits="userSpaceOnUse" x1="486" y1="844" x2="488" y2="851">
+      <stop stop-color="black"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="desk-seat-edge" maskUnits="userSpaceOnUse" x="451" y="817" width="190" height="280">
+      <rect x="451" y="817" width="190" height="280" fill="url(#desk-calf-blend)"/>
+    </mask>
+    <linearGradient id="desk-sole-shade" gradientTransform="rotate(77 .5 .5)">
+      <stop offset=".18" stop-color="currentColor" stop-opacity=".45"/>
+      <stop offset=".61" stop-color="currentColor" stop-opacity=".9"/>
+      <stop offset=".7" stop-color="currentColor" stop-opacity=".6"/>
+      <stop offset=".76" stop-color="currentColor"/>
+    </linearGradient>
+    <mask id="desk-seat" maskUnits="userSpaceOnUse" x="0" y="0" width="1430" height="1243">
+      <rect width="1430" height="1243" fill="white"/>
+      <path fill="black" mask="url(#desk-knee)" d="M630 642H820V850H622L621 811L623 804L627 784Z"/>
+      <path fill="black" d="M621 839H820L898 1168L640 1175L634 1057L619 875Z M486 848Q534 835 615 824L625 1059L568 1070L494 1058Z"/>
+    </mask>
+    <clipPath id="desk-under-seat">
+      <path d="M477 847Q532 831 614 820L635 855V1105H471Z"/>
+    </clipPath>
+    <clipPath id="desk-far-calf-clip">
+      <path d="M469 843L619 810L628 1067Q590 1083 494 1066Z"/>
+    </clipPath>
+    <clipPath id="desk-shin-clip">
+      <path d="M607 683L685 646L770 657L804 1101Q791 1093 775 1101C729 1131 683 1119 651 1140L638 1063L620 862L620 806L616 795Z"/>
+    </clipPath>
+    <clipPath id="desk-slide-clip">
+      <path d="M651 1130C698 1115 730 1122 775 1094L809 1094L875 1118V1166H650Z"/>
+    </clipPath>
     <clipPath id="desk-neck">
-      <path d="M190 0H418V232H344Q324 216 287 225Q249 232 224 220H219V164H190Z"/>
+      <path d="M175 0H563V473L447 468Q389 433 318 449Q256 458 218 437H175Z"/>
+    </clipPath>
+    <clipPath id="desk-neck-rib">
+      <path d="M197 461L218 436Q256 458 318 448Q389 432 447 466L453 489Q405 461 318 473Q237 489 197 461Z"/>
     </clipPath>
     <path id="desk-torso"/>
     <path id="desk-sleeve"/>
+    <clipPath id="desk-clothing">
+      <use href="#desk-torso"/>
+      <use href="#desk-sleeve"/>
+    </clipPath>
+    <clipPath id="desk-arm-fabric"><use href="#desk-sleeve"/></clipPath>
+    <linearGradient id="desk-fade-up" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".28" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="desk-fade-across">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="desk-inner-elbow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="black"/>
+      <stop offset="1" stop-color="black" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="desk-shoulder-edge">
+      <stop stop-color="black"/>
+      <stop offset=".17" stop-color="black" stop-opacity="0"/>
+      <stop offset=".81" stop-color="black" stop-opacity="0"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="desk-upper-blend" maskUnits="userSpaceOnUse" x="370" y="551" width="298" height="619">
+      <rect x="370" y="551" width="298" height="614" fill="url(#desk-fade-up)"/>
+      <rect x="370" y="551" width="298" height="614" fill="url(#desk-shoulder-edge)"/>
+    </mask>
+    <mask id="desk-lower-blend" maskUnits="userSpaceOnUse" x="440" y="924" width="446" height="276">
+      <rect x="440" y="924" width="446" height="276" fill="url(#desk-fade-across)"/>
+      <rect x="440" y="924" width="446" height="76" fill="url(#desk-inner-elbow)"/>
+    </mask>
+    <mask id="desk-back-blend" maskUnits="userSpaceOnUse" x="0" y="477" width="654" height="702">
+      <rect y="477" width="650" height="702" fill="url(#desk-fade-across)"/>
+    </mask>
     <mask id="desk-arm-space" maskUnits="userSpaceOnUse" x="0" y="-24" width="1430" height="1267">
       <rect y="-24" width="1430" height="1267" fill="white"/>
       <use href="#desk-sleeve" fill="black"/>
@@ -70,9 +170,6 @@
       <stop offset=".42" stop-color="currentColor" stop-opacity=".11"/>
       <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="desk-hand" x1=".2" y1="0" x2=".6" y2="1">
-      <stop stop-color="#fffdfb"/><stop offset=".57" stop-color="#edeaed"/><stop offset=".89" stop-color="#ceccce"/><stop offset="1" stop-color="#9b9ca2"/>
-    </linearGradient>
     <linearGradient id="desk-mouse" x1=".3" y1="0" x2=".7" y2=".8">
       <stop stop-color="#f1efed"/><stop offset=".53" stop-color="#767477"/><stop offset="1" stop-color="#26262b"/>
     </linearGradient>
@@ -84,26 +181,46 @@
     <pattern id="desk-pencil" width="6" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
       <path d="M1 0L.5 13m4-9L4 11" stroke="currentColor" opacity=".7" stroke-width="1.4"/>
     </pattern>
-    <g id="desk-palm" stroke="#2e2b2a" stroke-linejoin="round">
-      <path fill="url(#desk-hand)" stroke-width="3" d="M-13-23 Q9-18 34-29 Q54-38 69-23 Q81-20 73 8 Q67 27 37 26 L-9 24Z"/>
-      <path fill="none" stroke-width="1.5" opacity=".55" d="M4-10q21-6 38-5m-26 8 30-2M-4 15q33 8 48 4M22 3q22-4 29 0"/>
-    </g>
-    <g id="desk-digit">
-      <path fill="url(#desk-hand)" stroke="#2d2c30" stroke-width="2.7" d="M-6-6 Q6-10 21-10Q29-10 33-5L44 11Q46 21 38 20L24 5Q6 7-6 8"/>
-      <path stroke="#969196" stroke-width="1.3" fill="none" d="M12-3l7-2m7 2 3-2m6 17 4-3"/>
-    </g>
-    <g id="desk-hand-shape">
-      <use href="#desk-palm"/>
-      <path d="M20 17Q36 28 55 29L77 28Q89 27 84 21L62 17L48 9" fill="url(#desk-hand)" stroke="#292627" stroke-width="3"/>
-    </g>
+    <!-- The fingers pivot at the first knuckle, overlapping the palm. -->
+    <clipPath id="desk-near-palm"><path d="M839 949L913 904L942 841H979L996 936L920 1010L885 1011Z"/></clipPath>
+    <clipPath id="desk-far-palm"><path d="M676 856L782 780H834L812 861L893 869V921L694 930Z"/></clipPath>
+    <clipPath id="desk-pinky"><path d="M971 910L1003 889L1057 869L1085 938L1038 931L981 948Z"/></clipPath>
+    <clipPath id="desk-ring"><path d="M958 890L987 869L1049 849L1076 901L1030 893L979 924Z"/></clipPath>
+    <clipPath id="desk-middle"><path d="M948 873L1004 833L1044 849L1060 889L1010 877L966 902Z"/></clipPath>
+    <clipPath id="desk-index"><path d="M928 864L971 829H1028L1031 867L997 860L937 893Z"/></clipPath>
+    <clipPath id="desk-far-index"><path d="M804 797H898L910 890L842 849L793 859Z"/></clipPath>
+    <clipPath id="desk-far-middle"><path d="M790 784H900V855L842 828L780 839Z"/></clipPath>
+    <clipPath id="desk-far-ring"><path d="M783 790H851V826L782 840Z"/></clipPath>
+    <clipPath id="desk-far-pinky"><path d="M771 787H804V827L761 841Z"/></clipPath>
   </defs>
   <g class="desk-art">
+    <!-- The desktop projects beyond the left edge of the original print. -->
+    <path d="M-103 478L-19 413L137 423L136 516L-103 501Z" fill="#989696" stroke="#39383a" stroke-width="3"/>
+    <path d="M-103 478L-19 413L137 423L133 495Z" fill="url(#desk-paper)" stroke="#595959" stroke-width="2.5"/>
+    <path d="M-100 480L109 495" stroke="#ebebeb" stroke-width="3"/>
+    <ellipse cx="4" cy="467" rx="83" ry="11" fill="#141318" opacity=".26"/>
+    <image id="desk-pine" href="/assets/workspace-bonsai.webp" x="-137" y="195" width="275" height="275" filter="url(#desk-graphite)"/>
     <!-- The complete print is also the fallback before the first animated frame. -->
     <use id="desk-poster" href="#desk-still"/>
     <g id="desk-figure" display="none">
       <g mask="url(#desk-arm-space)">
         <g mask="url(#desk-body-space)">
-          <use href="#desk-still" clip-path="url(#desk-backdrop)"/>
+          <g mask="url(#desk-seat)">
+            <use href="#desk-still" clip-path="url(#desk-backdrop)"/>
+          </g>
+          <g clip-path="url(#desk-under-seat)" mask="url(#desk-seat-edge)">
+            <g id="desk-far-calf" clip-path="url(#desk-far-calf-clip)">
+              <use href="#desk-still"/>
+            </g>
+          </g>
+          <!-- Tip of the far slipper, revealed when the near foot moves. -->
+          <path id="desk-far-sole" fill="url(#desk-sole-shade)" stroke="currentColor" stroke-width="3"/>
+          <g id="desk-shin">
+            <g id="desk-slide" clip-path="url(#desk-slide-clip)">
+              <use href="#desk-still"/>
+            </g>
+            <use href="#desk-still" clip-path="url(#desk-shin-clip)" mask="url(#desk-knee)"/>
+          </g>
           <!-- Desktop, keyboard, pad and mouse behind the moving wrist. -->
           <path d="M425 439L619 450 777 482 828 501 918 519 862 565 651 564 547 558 425 553Z" fill="url(#desk-paper)"/>
           <path d="M425 548L598 561 598 594 425 584Z" fill="#888484"/>
@@ -118,41 +235,46 @@
             <path d="M-15 9q29-18 23-32m-4 12 9-11" fill="none" stroke="#393738" stroke-width="2.2"/>
           </g>
         </g>
-        <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-          <use href="#desk-torso" fill="url(#desk-cloth)" stroke="none"/>
-          <path id="desk-drape" fill="currentColor" stroke="none" opacity=".16"/>
-          <path id="desk-back-line"/>
-          <path id="desk-shirt-shade" fill="url(#desk-pencil)" stroke="none" opacity=".74"/>
-          <path id="desk-shirt-folds" stroke-width="2.5" opacity=".56"/>
-          <g id="desk-head">
-            <use href="#desk-print" clip-path="url(#desk-neck)" stroke="none"/>
-            <path d="M224 219Q249 232 287 225Q323 216 343 231L350 245Q320 232 290 239Q248 247 211 232Z" fill="url(#desk-pencil)" stroke-width="2.8"/>
-            <path d="M209 237Q237 251 289 244Q319 238 347 250" opacity=".58" stroke-width="2"/>
+        <path id="desk-back-line" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+        <path id="desk-left-edge" fill="url(#desk-cloth)" stroke="currentColor" stroke-width="2.4"/>
+        <g id="desk-left-hand">
+          <g transform="rotate(16) scale(.51) translate(-687 -892)" filter="url(#desk-paper-tone)">
+            <use href="#desk-study" clip-path="url(#desk-far-palm)"/>
+            <use class="digit" href="#desk-study" clip-path="url(#desk-far-pinky)" transform="translate(776 817)"/>
+            <use class="digit" href="#desk-study" clip-path="url(#desk-far-ring)" transform="translate(790 817)"/>
+            <use class="digit" href="#desk-study" clip-path="url(#desk-far-middle)" transform="translate(803 819)"/>
+            <use class="digit" href="#desk-study" clip-path="url(#desk-far-index)" transform="translate(818 828)"/>
           </g>
-          <path id="desk-left-edge"/>
         </g>
-        <g id="desk-left-hand" transform="translate(462 499) rotate(-13)">
-          <use href="#desk-hand-shape"/>
-          <use class="digit" href="#desk-digit" transform="translate(45 -24) scale(.86)"/>
-          <use class="digit" href="#desk-digit" transform="translate(55 -16)"/>
-          <use class="digit" href="#desk-digit" transform="translate(59 -6)"/>
-          <use class="digit" href="#desk-digit" transform="translate(57 5) scale(.92)"/>
+        <path id="desk-left-cuff" fill="url(#desk-pencil)" stroke="currentColor" stroke-width="2"/>
+      </g>
+      <g id="desk-right-hand">
+        <g transform="rotate(25) scale(.49) translate(-871 -968)" filter="url(#desk-paper-tone)">
+          <use href="#desk-study" clip-path="url(#desk-near-palm)"/>
+          <use class="digit" href="#desk-study" clip-path="url(#desk-index)" transform="translate(955 867)"/>
+          <use class="digit" href="#desk-study" clip-path="url(#desk-middle)" transform="translate(977 872)"/>
+          <use class="digit" href="#desk-study" clip-path="url(#desk-ring)" transform="translate(989 888)"/>
+          <use class="digit" href="#desk-study" clip-path="url(#desk-pinky)" transform="translate(996 903)"/>
         </g>
-        <path id="desk-left-cuff" fill="url(#desk-pencil)" stroke="currentColor" stroke-width="3"/>
       </g>
-      <g id="desk-right-hand" transform="translate(582 537) rotate(-23)">
-        <use href="#desk-hand-shape"/>
-          <use class="digit" href="#desk-digit" transform="translate(45 -24) scale(.86)"/>
-          <use class="digit" href="#desk-digit" transform="translate(55 -16)"/>
-          <use class="digit" href="#desk-digit" transform="translate(59 -6)"/>
-          <use class="digit" href="#desk-digit" transform="translate(57 5) scale(.92)"/>
+      <!-- Only the outer contour is stroked. The back and shoulder share the same folds. -->
+      <g clip-path="url(#desk-clothing)">
+        <use href="#desk-torso" fill="url(#desk-cloth)" opacity=".29" mask="url(#desk-arm-space)"/>
+        <use id="desk-back-weave" opacity=".89" href="#desk-study" mask="url(#desk-back-blend)" filter="url(#desk-sweater)"/>
+        <g clip-path="url(#desk-arm-fabric)">
+          <use id="desk-upper-weave" opacity=".76" href="#desk-study" mask="url(#desk-upper-blend)" filter="url(#desk-sweater)"/>
+          <use id="desk-lower-weave" opacity=".93" href="#desk-study" mask="url(#desk-lower-blend)" filter="url(#desk-sweater)"/>
+          <path id="desk-underarm" fill="currentColor" opacity=".09"/>
+        </g>
       </g>
-      <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-        <use href="#desk-sleeve" fill="url(#desk-cloth)"/>
-        <path id="desk-arm-shadow" fill="currentColor" stroke="none" opacity=".17"/>
-        <path id="desk-arm-hatching" fill="url(#desk-pencil)" stroke="none" opacity=".83"/>
-        <path id="desk-arm-folds" opacity=".78" stroke-width="2.8"/>
-        <path id="desk-cuff" fill="url(#desk-pencil)" stroke-width="3"/>
+      <path id="desk-silhouette" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="desk-cuff" fill="url(#desk-pencil)" stroke="currentColor" stroke-width="2.4"/>
+      <g id="desk-head">
+        <g transform="translate(111 0) scale(.514 .5)">
+          <use href="#desk-study" clip-path="url(#desk-neck)" filter="url(#desk-paper-tone)"/>
+          <use href="#desk-study" clip-path="url(#desk-neck-rib)" filter="url(#desk-sweater)"/>
+        </g>
+        <path d="M224 219Q248 228 286 224Q317 219 341 234L344 245Q324 230 283 238Q241 244 212 231Z" stroke="currentColor" opacity=".91" stroke-width="2.6" fill="none"/>
       </g>
     </g>
     <!-- Pencil marks on the monitor follow the perspective of the screen. -->

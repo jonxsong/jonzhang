@@ -117,6 +117,8 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   for (const id of ["desk-left-hand", "desk-right-hand", "desk-mouse-device", "desk-pointer", "desk-fabric"]) {
     assert.ok(intro.includes('id="' + id + '"'), id);
   }
+  assert.match(intro, /workspace-bonsai\.webp/);
+  assert.match(intro, /workspace-figure\.webp/);
   assert.equal((intro.match(/class="digit"/g) ?? []).length, 8);
   for (const collection of [upstream, projects]) assert.doesNotMatch(collection, /workspace\.js/);
   const thesis = intro.match(/<p class="home-thesis"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
@@ -124,7 +126,7 @@ test("the homepage pairs the workspace with the name and two-line statement", ()
   assert.deepEqual(lines, ["I engineer AI systems that orchestrate agents", "and automate workflows."]);
 });
 
-test("the mouse reach moves the head, torso and sleeve with the hand and respects reduced motion", () => {
+test("the mouse reach shifts the whole seated figure and respects reduced motion", () => {
   let frame, onMotionChange;
   const motion = { matches: false, addEventListener(_, listener) { onMotionChange = listener; } };
   const element = () => ({
@@ -153,6 +155,8 @@ test("the mouse reach moves the head, torso and sleeve with the hand and respect
     const pose = {
       head: parts.get("#desk-head").transform, torso: parts.get("#desk-torso").d,
       sleeve: parts.get("#desk-sleeve").d, hand: parts.get("#desk-right-hand").transform,
+      knee: parts.get("#desk-shin").transform, ankle: parts.get("#desk-slide").transform,
+      farLeg: parts.get("#desk-far-calf").transform,
     };
     assert.doesNotMatch(Object.values(pose).join(" "), /NaN|Infinity/);
     const opacity = Number(parts.get("#desk-pointer").style.opacity);
