@@ -1,30 +1,129 @@
-<svg class="home-workspace" viewBox="0 0 1374 1145" role="img" aria-label="Jon at his desk with a saxophone and basketball nearby" data-label-zh="张凯淞在电脑前工作，身旁有萨克斯和篮球">
+<svg class="home-workspace" viewBox="0 0 1266 1243" role="img" aria-label="Jon at his desk with a tenor saxophone and basketball nearby" data-label-zh="张凯淞在电脑前工作，身旁有次中音萨克斯和篮球">
   <defs>
     <linearGradient id="desk-ink-edge" gradientUnits="userSpaceOnUse" x2="0" y2="190">
       <stop stop-color="white" stop-opacity="0"/>
       <stop offset="1" stop-color="white"/>
     </linearGradient>
-    <mask id="desk-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="1374" height="1145" mask-type="alpha">
+    <mask id="desk-drawing" maskUnits="userSpaceOnUse" x="0" y="0" width="1266" height="1243" mask-type="alpha">
       <!-- Trace the chair, desk and figure just ahead of the shading. -->
       <g fill="none" stroke="white" stroke-linecap="round">
-        <path d="M189 1058 434 969 605 1097M431 982 342 1129M435 968V859" pathLength="1" stroke-width="41" style="--at:0s"/>
-        <path d="M123 989C7 991 9 790 135 810S245 999 123 989" pathLength="1" stroke-width="28" style="--at:.07s"/>
-        <path d="M1062 1110V574L650 536M1065 575 1243 446" pathLength="1" stroke-width="43" style="--at:.08s"/>
-        <path d="M1088 1070 1222 1019 1333 1055M1219 1020 1287 774M1350 782Q1281 707 1298 759C1217 1080 1102 1043 1138 902L1293 487Q1339 440 1184 402" pathLength="1" stroke-width="37" style="--at:.15s"/>
+        <path d="M125 1176 340 1100 480 1209M327 1100 267 1215M347 1100V890" pathLength="1" stroke-width="41" style="--at:0s"/>
+        <path d="M90 1134C-31 1122 6 947 100 966S244 1121 90 1134" pathLength="1" stroke-width="28" style="--at:.07s"/>
+        <path d="M970 1210V605L602 570M981 602 1124 507" pathLength="1" stroke-width="43" style="--at:.08s"/>
+        <path d="M1009 1170 1108 1121 1232 1157M1120 1124 1186 752M1254 743Q1170 613 1168 692C1103 1096 965 1141 1031 928L1216 328Q1250 260 1080 257" pathLength="1" stroke-width="37" style="--at:.15s"/>
         <path d="M159 430Q100 339 390 449C522 499 343 763 391 864Q240 847 213 710L155 422" pathLength="1" stroke-width="50" style="--at:.31s"/>
-        <path d="M576 981Q726 949 709 907L623 683Q892 431 815 850L863 909 917 978" pathLength="1" stroke-width="49" style="--at:.34s"/>
+        <path d="M520 1117Q672 1102 597 1011L544 732Q765 554 765 857L774 1075 851 1149" pathLength="1" stroke-width="49" style="--at:.34s"/>
         <path d="M108 795 114 463 51 447 232 385M64 571Q128 256 17 259Q122 115 279 199" pathLength="1" stroke-width="32" style="--at:.48s"/>
         <path d="M193 383Q244 254 310 276Q536 308 561 481Q641 578 716 454M489 340 615 416 664 442" pathLength="1" stroke-width="45" style="--at:.62s"/>
-        <path d="M300 275 319 205C138-71 594-15 491 141L429 239 401 306" pathLength="1" stroke-width="51" style="--at:.79s"/>
-        <path d="M831 418 858 365 527 341 535 70 1165 43 1151 375 862 360" pathLength="1" stroke-width="36" style="--at:.85s"/>
+        <path d="M222 257 242 179C103-36 407-36 394 102L362 200 332 242" pathLength="1" stroke-width="51" style="--at:.79s"/>
+        <path d="M766 453 764 411 448 390 447 101 1065 76 1053 421 770 413" pathLength="1" stroke-width="36" style="--at:.85s"/>
       </g>
-      <path class="desk-shade" d="M0 53Q255-18 533 62T1047 34L1374 8V1520H0Z" fill="url(#desk-ink-edge)"/>
+      <path class="desk-shade" d="M0 53Q255-18 533 62T1047 34L1266 8V1520H0Z" fill="url(#desk-ink-edge)"/>
     </mask>
+    <!-- Only these surfaces let the scenery through. Leave the face, hands and desk opaque. -->
+    <image id="desk-print" href="/assets/workspace-ink.webp?v=2" width="1266" height="1243"/>
+    <path id="desk-fabric" fill-rule="evenodd" d="
+      M0 153H213L231 217Q293 243 324 222L435 278L449 430L431 598L449 644Q363 663 363 692Q362 718 411 708L389 788L315 785L316 758Q354 762 342 706Q349 617 337 500Q329 426 148 425L133 426Q126 405 122 373L93 374Q109 394 98 429L73 404L71 462L59 489V663H0Z
+      M442 796L480 690L575 657L779 641L815 1093L872 1120L885 1171L658 1172L642 1071L614 806Q594 780 442 796Z
+      M494 845L605 826L610 803L638 1091L649 1128L520 1137L482 1025Z
+      M532 1082Q564 1102 601 1101L570 1118Q513 1122 532 1082Z M687 1137Q744 1139 773 1114L739 1153Q670 1164 687 1137Z M0 1046A96 96 0 1 1 161 1124L142 1154H0Z
+      M1066 244L1266 244V770L1198 785L1142 1055L1096 1088L1043 1086L980 1040L980 987L1061 649L1115 521L1131 442L1195 329L1189 309L1066 276Z"/>
+    <clipPath id="desk-tint"><use href="#desk-fabric" clip-rule="evenodd"/></clipPath>
+    <filter id="desk-graphite" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 -1.85 -.2 1.76 0" result="strokes"/>
+      <feFlood class="desk-ink" flood-color="#151820"/>
+      <feComposite in2="strokes" operator="in"/>
+    </filter>
+    <mask id="desk-solid" maskUnits="userSpaceOnUse" x="0" y="0" width="1266" height="1243">
+      <rect width="1266" height="1243" fill="white"/>
+      <use href="#desk-fabric" fill="black"/>
+    </mask>
+    <!-- Reserve space for the articulated arm and keyboard. -->
+    <clipPath id="desk-backdrop">
+      <path clip-rule="evenodd" d="M0 0H1266V1243H0Z M320 406Q332 467 347 530L380 590L433 617L557 609L568 555L858 538L910 519L789 490L592 451L424 430L411 400Z"/>
+    </clipPath>
+    <path id="desk-sleeve" d="M319 411 Q328 471 357 553 Q381 607 425 595 Q507 601 595 563L581 513 Q493 543 455 504 Q442 453 435 407Z"/>
+    <mask id="desk-arm-space" maskUnits="userSpaceOnUse" x="0" y="0" width="1266" height="1243">
+      <rect width="1266" height="1243" fill="white"/>
+      <use href="#desk-sleeve" fill="black"/>
+      <path fill="black" d="M375 469L469 476L478 521L378 558Z"/>
+    </mask>
+    <linearGradient id="desk-paper" x1="0" y1="1" x2=".2" y2="0">
+      <stop stop-color="#a7a4a4"/><stop offset=".4" stop-color="#ece9e8"/><stop offset="1" stop-color="#d8d6d6"/>
+    </linearGradient>
+    <linearGradient id="desk-hand" x1=".2" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fffdfb"/><stop offset=".57" stop-color="#edeaed"/><stop offset=".89" stop-color="#ceccce"/><stop offset="1" stop-color="#9b9ca2"/>
+    </linearGradient>
+    <linearGradient id="desk-mouse" x1=".3" y1="0" x2=".7" y2=".8">
+      <stop stop-color="#f1efed"/><stop offset=".53" stop-color="#767477"/><stop offset="1" stop-color="#26262b"/>
+    </linearGradient>
+    <pattern id="desk-keycaps" width="18" height="16" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .11 -.7 .91 0 0)">
+      <rect x="1" y="2" width="15" height="12" rx="3" fill="#777679"/>
+      <rect x="1" width="14" height="10" rx="2" fill="#cdcbca"/>
+      <path d="M4 3h4" stroke="#5d5a5b" stroke-width="2"/>
+    </pattern>
+    <pattern id="desk-pencil" width="6" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M1 0L.5 13m4-9L4 11" stroke="currentColor" opacity=".7" stroke-width="1.4"/>
+    </pattern>
+    <g id="desk-palm" stroke="#2e2b2a" stroke-linejoin="round">
+      <path fill="url(#desk-hand)" stroke-width="3" d="M-13-23 Q9-18 34-29 Q54-38 69-23 Q81-20 73 8 Q67 27 37 26 L-9 24Z"/>
+      <path fill="none" stroke-width="1.5" opacity=".55" d="M4-10q21-6 38-5m-26 8 30-2M-4 15q33 8 48 4M22 3q22-4 29 0"/>
+    </g>
+    <g id="desk-digit">
+      <path fill="url(#desk-hand)" stroke="#2d2c30" stroke-width="2.7" d="M-6-6 Q6-10 21-10Q29-10 33-5L44 11Q46 21 38 20L24 5Q6 7-6 8"/>
+      <path stroke="#969196" stroke-width="1.3" fill="none" d="M12-3l7-2m7 2 3-2m6 17 4-3"/>
+    </g>
+    <g id="desk-hand-shape">
+      <use href="#desk-palm"/>
+      <path d="M20 17Q36 28 55 29L77 28Q89 27 84 21L62 17L48 9" fill="url(#desk-hand)" stroke="#292627" stroke-width="3"/>
+    </g>
   </defs>
   <g class="desk-art">
-    <image href="/assets/workspace-ink.webp" width="1374" height="1145" />
+    <g mask="url(#desk-arm-space)">
+      <g clip-path="url(#desk-backdrop)">
+        <use href="#desk-print" mask="url(#desk-solid)"/>
+        <use href="#desk-print" clip-path="url(#desk-tint)" filter="url(#desk-graphite)"/>
+      </g>
+      <!-- Desktop, keyboard, pad and mouse behind the moving wrist. -->
+      <path d="M425 439L619 450 777 482 828 501 918 519 862 565 651 564 547 558 425 553Z" fill="url(#desk-paper)"/>
+      <path d="M425 548L598 561 598 594 425 584Z" fill="#888484"/>
+      <path d="M426 556L615 567M415 442L634 453M429 583L599 594" stroke="#3f3b3b" fill="none" stroke-width="3"/>
+      <path d="M440 528L486 455 781 490 782 511 730 550Z" fill="#292729" stroke="#252426" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M443 506L490 455 780 489 725 536Z" fill="url(#desk-keycaps)" stroke="#282629" stroke-width="3"/>
+      <path d="M554 512l72 8" fill="none" stroke="#d9d8d9" stroke-width="11"/>
+      <path d="M730 557L792 501 918 519 862 569Z" fill="#aaa7a8" stroke="#4d4847" stroke-width="3"/>
+      <path d="M349 528Q391 579 427 571L427 605Q374 600 349 528" fill="url(#desk-pencil)" opacity=".7"/>
+      <path d="M350 535Q377 579 413 584M355 550Q381 596 427 605M428 615Q421 586 425 546" stroke="currentColor" stroke-width="3.6" fill="none"/>
+      <g id="desk-mouse-device" transform="translate(840 531)">
+        <ellipse rx="41" ry="18" transform="rotate(-20)" fill="#252627" opacity=".52"/>
+        <path d="M-31 17C-51 9-20-29 16-25Q50-21 25 3Q-5 29-31 17" fill="url(#desk-mouse)" stroke="#272626" stroke-width="3"/>
+        <path d="M-15 9q29-18 23-32m-4 12 9-11" fill="none" stroke="#393738" stroke-width="2.2"/>
+      </g>
+      <g id="desk-left-hand" transform="translate(462 499) rotate(-13)">
+        <use href="#desk-hand-shape"/>
+        <use class="digit" href="#desk-digit" transform="translate(45 -24) scale(.86)"/>
+        <use class="digit" href="#desk-digit" transform="translate(55 -16)"/>
+        <use class="digit" href="#desk-digit" transform="translate(59 -6)"/>
+        <use class="digit" href="#desk-digit" transform="translate(57 5) scale(.92)"/>
+      </g>
+      <path d="M389 465L464 476Q480 492 478 520L394 544M444 476Q459 489 461 526" stroke="currentColor" stroke-width="4" fill="none"/>
+      <path d="M442 477L464 476Q477 491 478 520L461 526Z" fill="url(#desk-pencil)"/>
+    </g>
+    <g id="desk-right-hand" transform="translate(582 537) rotate(-23)">
+      <use href="#desk-hand-shape"/>
+        <use class="digit" href="#desk-digit" transform="translate(45 -24) scale(.86)"/>
+        <use class="digit" href="#desk-digit" transform="translate(55 -16)"/>
+        <use class="digit" href="#desk-digit" transform="translate(59 -6)"/>
+        <use class="digit" href="#desk-digit" transform="translate(57 5) scale(.92)"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+      <path id="desk-arm-contour" d="M319 411 Q328 471 357 553 Q381 607 425 595 Q507 601 595 563L581 513 Q493 543 455 504 Q442 453 435 407"/>
+      <path id="desk-arm-hatching" d="M331 454Q356 421 414 386Q353 438 345 482M396 596Q503 583 558 542Q509 590 441 597Z" fill="url(#desk-pencil)" stroke-width="1.1" opacity=".64"/>
+      <path id="desk-arm-folds" d="M362 561Q407 527 438 490M401 580L458 533M501 539L465 576" opacity=".78" stroke-width="3"/>
+      <path id="desk-cuff" d="M550 519Q575 539 568 574L595 563Q600 531 581 513Z" fill="url(#desk-pencil)" stroke-width="3"/>
+    </g>
     <!-- Pencil marks on the monitor follow the perspective of the screen. -->
-    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-48 28) scale(.95 1.02)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
       <g opacity=".32" stroke-width="5">
         <path d="M564 105l564-18M619 126l-6 184M934 119l-7 202" />
         <path d="M563 139h23m-23 27h29m-30 27h20m-21 27h29m-30 27h22" />
@@ -48,7 +147,8 @@
         <path class="desk-check" d="m1093 218 8 8 15-18" pathLength="1" />
       </g>
     </g>
-    <g stroke="#fff" stroke-linecap="round" fill="none" stroke-width="7">
+    <path id="desk-pointer" opacity="0" fill="white" stroke="black" stroke-width="3" d="M0 0l6 61 13-14 12 21 12-7-13-21 19-2Z"/>
+    <g transform="translate(-107 42)" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="7">
       <path class="desk-steam" d="M1066 407c-23-29 31-53 3-89q-23-27 0-63" />
       <path class="desk-steam" d="M1087 411c-21-31 20-55 4-81q-21-30 3-62" />
     </g>

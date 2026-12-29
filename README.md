@@ -33,7 +33,7 @@
 
 ## ✦ The experience
 
-The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Select the portrait above my name to replay the drawing. The section index follows you as you scroll. Select a section to jump directly to it. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See all open source contributions**. On either page, select **Home** in the section index or use the link at the bottom to return to the section you left.
+The [portfolio](https://jonzhang.dev/) is a scrollable résumé. Select the portrait above my name to replay the pen strokes. In the workspace sketch, the hands type and reach for the mouse. The ink lets the landscape show through the clothes, leaves, basketball and tenor saxophone. The section index follows you as you scroll. Select a section to jump directly to it. Open a role or project to read the details in place. For the full lists, follow **See all projects** or **See all open source contributions**. On either page, select **Home** in the section index or use the link at the bottom to return to the section you left.
 
 | Section | What you’ll find |
 | --- | --- |
@@ -102,7 +102,7 @@ jon-portfolio/
 │   │   ├── favicon.svg       # JZ. site mark
 │   │   ├── jon-portrait-ink.webp # Homepage face and hair illustration
 │   │   ├── jon-portrait-jacket.webp # Full-torso jacket linework
-│   │   ├── workspace-ink.webp # Desk sketch with animated code and steam
+│   │   ├── workspace-ink.webp # Workspace with transparent ink details
 │   │   ├── jon-portrait.png  # Original portrait photo
 │   │   └── logos/            # Company, school, project and contribution logos
 │   ├── app.js                # Language, sky controls and interactions

@@ -481,10 +481,6 @@
     linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
   mask-composite: intersect;
 }
-/* Start with the shoulders in this head-and-shoulders crop. */
-.portrait-replay .is-drawing :is(.portrait-traces path, .portrait-last-pass) {
-  animation-delay: calc(var(--start) - 1100ms);
-}
 .replay-icon {
   position: absolute;
   width: 17px;
@@ -500,17 +496,19 @@
 .home-workspace {
   display: block;
   grid-area: 1 / 2 / 3;
-  width: 104%;
+  width: 100%;
+  max-width: 238px;
+  justify-self: end;
   height: auto;
   margin-bottom: 4px;
 }
-.night .home-workspace { filter: drop-shadow(0 0 1px #e3ebffb0) drop-shadow(0 0 18px #bdd2ff24); }
+.home-workspace .desk-ink { flood-color: var(--ink); }
 .desk-steam { opacity: .42; }
 .portrait-pending .home-workspace, .home-workspace.is-loading { visibility: hidden; }
 @media (min-width: 960px) and (min-height: 391px) {
   /* The portrait and controls start on the same row. Only the controls stick. */
   .resume-page:has(.resume-intro) .resume-bar { margin-bottom: -52px; }
-  .resume-intro { padding-top: 6px; }
+  .resume-intro { padding-top: 12px; }
 }
 @media (max-width: 570px) {
   .resume-intro-heading { grid-template-columns: 40% minmax(0, 1fr); margin-bottom: 18px; }
@@ -529,27 +527,22 @@
   }
   .home-workspace.is-sketching .desk-shade { animation: desk-shade 1.8s .88s both; }
   @keyframes desk-shade {
-    from { transform: translateY(1145px); }
+    from { transform: translateY(1243px); }
     to { transform: translateY(-205px); }
   }
-  .desk-line { animation: desk-type 7s steps(12) infinite backwards; }
+  .desk-line { animation: desk-type 10s steps(12) infinite backwards; }
   .desk-line + .desk-line { animation-delay: .88s; }
   .desk-line + .desk-line + .desk-line { animation-delay: 1.76s; }
   .desk-caret { animation: terminal-blink 1s steps(2, jump-none) infinite; }
-  .desk-check { stroke-dasharray: 1; animation: desk-run 7s ease-in-out infinite; }
+  .desk-check { stroke-dasharray: 1; }
   .desk-steam { animation: desk-steam 3.6s ease-out infinite; }
   .desk-steam + .desk-steam { animation-delay: -1.8s; }
   @keyframes desk-type {
     0%, 4% { clip-path: inset(-10px 108% -10px -10px); }
-    16%, 84% { clip-path: inset(-10px); opacity: .88; }
+    18%, 79% { clip-path: inset(-10px); opacity: .88; }
     98%, 100% { opacity: 0; }
   }
   @keyframes terminal-blink { to { opacity: 0; } }
-  @keyframes desk-run {
-    0%, 50% { stroke-dashoffset: 1; opacity: 0; }
-    60%, 85% { stroke-dashoffset: 0; opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
-  }
   @keyframes desk-steam {
     0% { transform: translateY(14px); opacity: 0; }
     35% { transform: translate(-8px, -27px); opacity: .68; }

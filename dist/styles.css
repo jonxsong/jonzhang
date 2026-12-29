@@ -188,35 +188,44 @@ body.night { --ink:#f5f7ff; --muted:#9aa7bc; --paper:#080c15; --panel:rgba(17,27
   .portrait-ink-color { transition:flood-color .5s ease, flood-opacity .5s ease; }
 }
 
-.home-portrait[data-lighting="night"] .portrait-feature { opacity:.22; }
 .portrait-pending .portrait-art,
 .home-portrait.is-loading .portrait-art { visibility:hidden; }
+.portrait-pencil { display:none; }
 .home-portrait.is-drawing .portrait-art { mask:url(#portrait-drawing); }
+.home-portrait.is-drawing .portrait-pencil {
+  display:inline;
+  --duration:570ms;
+  animation:portrait-lift var(--duration) ease 3090ms both;
+}
 .home-portrait.is-drawing .portrait-traces path {
   stroke-dasharray:1 2;
-  animation:portrait-trace var(--duration) cubic-bezier(.36,.09,.44,1) var(--start) both;
+  animation:portrait-trace var(--duration) cubic-bezier(.32,.06,.54,.96) var(--start) both;
 }
 .home-portrait.is-drawing .portrait-last-pass {
-  animation:portrait-ink-rise var(--duration) linear var(--start) both;
+  animation:portrait-settle var(--duration) ease var(--start) both;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .home-portrait:not(.portrait-preview).is-loading .portrait-art { visibility:visible; }
   .home-portrait:not(.portrait-preview).is-drawing .portrait-art { mask:none; }
+  .home-portrait:not(.portrait-preview).is-drawing .portrait-pencil { display:none; }
   .home-portrait:not(.portrait-preview) .portrait-traces path,
   .home-portrait:not(.portrait-preview) .portrait-last-pass { animation:none; }
-  .home-portrait.portrait-preview .portrait-traces path,
-  .home-portrait.portrait-preview .portrait-last-pass { animation-duration:var(--duration)!important; }
+  .home-portrait.portrait-preview :is(.portrait-pencil, .portrait-traces path, .portrait-last-pass) {
+    animation-duration:var(--duration)!important;
+  }
 }
 
 @keyframes portrait-trace {
   from { stroke-dashoffset:1.05; }
   to { stroke-dashoffset:0; }
 }
-
-@keyframes portrait-ink-rise {
-  from { transform:translateY(1448px); }
-  to { transform:translateY(-255px); }
+@keyframes portrait-lift {
+  from { opacity:1; stroke:currentColor; }
+  to { opacity:0; stroke:#101318; }
+}
+@keyframes portrait-settle {
+  from { opacity:0; }
+  to { opacity:1; }
 }
 
 .career-logo { width:56px; height:56px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; border:1px solid var(--line); border-radius:13px; background:white; }

@@ -38,7 +38,7 @@ function writePage({ slug = "", title, titleZh, description, socialDescription =
     title, titleZh, description, socialDescription, path, navigation, ridges,
     content: body,
     person: slug ? "" : content("person"),
-    homeScripts: slug ? "" : '<script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',
+    homeScripts: slug ? "" : '<script src="/resume/workspace.js?v=1"></script>\n    <script src="/resume/activity.js?v=2"></script>\n    <script src="/resume/travel.js?v=2"></script>',
   });
   // Preserve the original résumé URL as an alias with the homepage canonical URL.
   for (const folder of slug ? [path] : ["", "resume/"]) {
